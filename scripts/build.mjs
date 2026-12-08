@@ -142,7 +142,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <a class="logo-link" href="/"><span class="symbol" aria-hidden="true"></span><span class="wordmark">${esc(cfg.name)}</span>${cfg.tagline ? `<span class="slogan">${esc(cfg.tagline)}</span>` : ''}</a>
 <nav class="tabs" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 </div></header>
-<main id="main" class="frame">
+<main id="main" class="frame" tabindex="-1">
 ${bc}
 ${body}
 </main>
@@ -199,7 +199,7 @@ function home() {
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
-  const table = `<div class="scroll-x"><table class="grid-cmp"><caption>업체별 쓰임새 순위 한눈에 보기</caption>
+  const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 쓰임새 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
@@ -209,7 +209,7 @@ function home() {
 <p class="summary">${esc(P.desc)}</p>
 </section>
 <div class="notes">${tiles}</div>
-<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.</p>${table}</section>
+<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 순위와 대표번호가 보입니다.</span></p>${table}</section>
 <section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
 <p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
