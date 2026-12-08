@@ -206,7 +206,7 @@ function home() {
 <p class="doc-label">${esc(cfg.name)} · ${Y}년 ${M}월</p>
 <dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓 공개 정보</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
-<p class="summary">${esc(P.desc)}</p>
+<p class="summary">${P.desc.split(/(?<=[.?!])\s+/).map((t) => `<span class="line">${esc(t)}</span>`).join(' ')}</p>
 </section>
 <div class="notes">${tiles}</div>
 <section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 순위와 대표번호가 보입니다.</span></p>${table}</section>

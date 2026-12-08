@@ -35,6 +35,9 @@ main{padding-bottom:56px}
 .stamp{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--key)}
 .intro h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
 .summary{color:var(--sub);font-size:17px;max-width:46em;margin:12px 0 0}
+/* 홈 소개: 문장마다 줄을 나누고, 긴 문장은 두 줄 길이를 고르게(한두 단어만 남지 않게) */
+.cover .summary{max-width:none}
+.summary .line{display:block;text-wrap:balance}
 
 /* 홈: 보고서 표지 */
 .cover{border-bottom:2px solid var(--ink);margin-bottom:34px}
