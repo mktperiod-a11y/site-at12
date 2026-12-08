@@ -103,45 +103,49 @@ const facts = {
 };
 // 1~3위 카드: 쓰임새별로 정해진 칸(항상 같은 순서)과 점수 내역.
 // 홈페이지에서 못 찾은 항목은 "없음"이 아니라 "확인 안 됨"으로 쓴다(스토어 앱 유무만 "없음").
-const fieldList = (rows) => `<dl class="fields">${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>`;
+const fieldList = (rows, cls = '') => `<dl class="fields${cls}">${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>`;
 const pts = (x) => (Number.isInteger(x) ? x : x.toFixed(1));
 const detail = {
   app: (v, s) => {
     const a = appInfo(v.play, v.ios, ref);
     const upd = a.last === Infinity ? '확인 안 됨' : a.last <= 60 ? '두 달 안' : `${Math.round(a.last / 30)}개월 전`;
-    return fieldList([
+    return { rows: [
       ['아이폰', yes(!!v.ios, '있음', '없음')],
       ['안드로이드', yes(!!v.play, '있음', '없음')],
       ['평점', a.cnt ? `★${a.raw.toFixed(1)} <small>(${n(a.cnt)}건)</small>` : yes(false, '')],
       ['최근 업데이트', esc(upd)],
-    ]) + `<p class="breakdown">점수 내역 · 앱 유무 ${pts(s.avail)}/30 · 평점 ${pts(s.rating)}/50 · 업데이트 ${pts(s.care)}/20</p>`;
+    ], note: `점수 내역 · 앱 유무 ${pts(s.avail)}/30 · 평점 ${pts(s.rating)}/50 · 업데이트 ${pts(s.care)}/20`,
+    };
   },
   flat: (v, s) => {
     const sp = v.site.support || {};
-    return fieldList([
+    return { rows: [
       ['정액제 메뉴', yes(true, '있음')],
       ['자동결제·충전', yes(v.site.features.autoPay, '안내 있음')],
       ['앱', v.ios || v.play ? esc([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·')) : yes(false, '', '없음')],
       ['상담 시간', shortHours(sp)],
-    ]) + `<p class="breakdown">점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.nav)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20</p>`;
+    ], note: `점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.nav)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20`,
+    };
   },
   support: (v, s) => {
     const sp = v.site.support || {};
-    return fieldList([
+    return { rows: [
       ['대표번호', sp.phone ? esc(sp.phone) : yes(false, '')],
       ['상담 시간', shortHours(sp)],
       ['점심시간', sp.lunch ? `${hh(sp.lunch[0])}~${hh(sp.lunch[1])}` : yes(false, '')],
       ['1:1 문의', yes(v.site.features?.online24, '24시간·연중무휴')],
-    ]) + `<p class="breakdown">점수 내역 · 대표번호 ${pts(s.phone)}/25 · 시간 안내 ${pts(s.stated)}/15 · 상담 시간 길이 ${pts(s.long)}/35 · 1:1 문의 ${pts(s.online)}/25</p>`;
+    ], note: `점수 내역 · 대표번호 ${pts(s.phone)}/25 · 시간 안내 ${pts(s.stated)}/15 · 상담 시간 길이 ${pts(s.long)}/35 · 1:1 문의 ${pts(s.online)}/25`,
+    };
   },
   easy: (v, s) => {
     const f = v.site.features || {};
-    return fieldList([
+    return { rows: [
       ['SNS 로그인', yes(f.snsLogin, '있음')],
       ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음')],
       ['모바일 웹', yes(!!v.mobileUrl, '있음')],
       ['스토어 앱', yes(!!(v.ios || v.play), '있음', '없음')],
-    ]) + `<p class="breakdown">점수 내역 · SNS ${pts(s.sns)}/35 · 휴대폰 번호 ${pts(s.phone)}/15 · 모바일 웹 ${pts(s.web)}/15 · 앱 ${pts(s.app)}/20 · 상담 안내 ${pts(s.help)}/15</p>`;
+    ], note: `점수 내역 · SNS ${pts(s.sns)}/35 · 휴대폰 번호 ${pts(s.phone)}/15 · 모바일 웹 ${pts(s.web)}/15 · 앱 ${pts(s.app)}/20 · 상담 안내 ${pts(s.help)}/15`,
+    };
   },
 };
 function shortHours(sp) {
@@ -208,13 +212,28 @@ function catPage(c) {
   const P = cfg.pages[c];
   const list = rank[c];
   const left = vendors.filter((v) => !posOf(c, v.id));
-  const rows = list.map(({ v, s, rank: r }) => `<li class="entry${r === 1 ? ' top1' : ''}">
+  // 쓰임새에 맞는 버튼: 앱 순위는 스토어, 문의 응대는 전화. 홈페이지는 늘 함께 둔다.
+  const link = (href, label) => `<a class="visit" href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
+  const buttons = (v) => {
+    const b = [];
+    if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰 앱'));
+    if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드 앱'));
+    const ph = v.site?.support?.phone;
+    if (c === 'support' && ph) b.push(`<a class="visit" href="tel:${ph.replaceAll('-', '')}">전화 ${esc(ph)}</a>`);
+    b.push(out(v));
+    return `<div class="btns">${b.join('')}</div>`;
+  };
+  // 1~3위는 큰 카드(칸 + 점수 내역 + 버튼), 4위부터는 같은 칸을 작게 담은 한 줄 카드
+  const rows = list.map(({ v, s, rank: r }) => {
+    const d = detail[c](v, s), top = r <= 3;
+    return `<li class="entry${r === 1 ? ' top1' : ''}${top ? '' : ' slim'}">
 <span class="pos">${r}<small>위</small></span>
-${icon(v, 52)}
+${icon(v, top ? 52 : 40)}
 <div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
-${r <= 3 && detail[c] ? detail[c](v, s) : `<ul class="chips">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`}</div>
-<div class="act">${bar(s.total, '점')}${out(v)}</div>
-</li>`).join('\n');
+${fieldList(d.rows, top ? '' : ' mini')}${top ? `<p class="breakdown">${d.note}</p>` : ''}</div>
+<div class="act">${bar(s.total, '점')}${top ? buttons(v) : ''}</div>
+</li>`;
+  }).join('\n');
   const body = `<section class="intro k-${c}">
 <p class="stamp">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
 <h1>${esc(P.h1)}</h1>
@@ -222,7 +241,7 @@ ${r <= 3 && detail[c] ? detail[c](v, s) : `<ul class="chips">${facts[c](v).map((
 </section>
 <ol class="board k-${c}">${rows}</ol>
 ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}
-<section class="method"><h2>이렇게 매겼습니다</h2>${formula[c]}<p><a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
+<section class="method"><h2>이렇게 매겼습니다</h2>${formula[c]}<p>점수가 같으면 업체 이름 가나다순입니다. <a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
 }
