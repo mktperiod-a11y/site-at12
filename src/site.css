@@ -76,6 +76,7 @@ main{padding-bottom:56px}
 main:focus{outline:none}
 .mark-text{font-weight:600}
 .k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-easy{--c:var(--easy)}
+.podium.k-app{--tint:#faf6e6;--edge:#e5dec5}.podium.k-flat{--tint:#fff2e9;--edge:#f2d8ca}.podium.k-support{--tint:#edfaed;--edge:#d0e5d0}.podium.k-easy{--tint:#eaf8ff;--edge:#cce1f4}
 .intro[class*=k-] .stamp{color:var(--c)}
 
 .appicon{border-radius:22%;flex:none;background:#fff;box-shadow:0 0 0 1px var(--line)}
@@ -100,19 +101,42 @@ main:focus{outline:none}
 .grid-cmp td.phone{color:var(--sub);font-variant-numeric:tabular-nums}
 .grid-cmp tbody tr:last-child>*{border-bottom:0}
 
-/* 순위 목록 */
-.board{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.entry{display:grid;grid-template-columns:auto auto 1fr;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-.entry.top1{border:2px solid var(--c,var(--key));box-shadow:0 6px 20px -12px rgba(0,0,0,.25)}
-.entry .pos{font-size:26px;font-weight:700;min-width:34px;white-space:nowrap;text-align:center;color:var(--sub);font-variant-numeric:tabular-nums}
-.entry.top1 .pos{color:var(--c,var(--key))}
-.entry h2{font-size:19px}
-.entry h2 a{color:var(--ink);text-decoration:none}
-.entry h2 a:hover{text-decoration:underline}
-.chips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.chips li{font-size:13px;background:var(--bg);border-radius:999px;padding:3px 10px;color:#4a453e}
-.act{grid-column:1/-1;display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
-@media(min-width:720px){.entry{grid-template-columns:auto auto 1fr 220px}.act{grid-column:auto;flex-direction:column;align-items:stretch;border:0;padding:0;margin:0}}
+/* 순위 페이지: 1~3위 시상대 + 4위부터 순위표 */
+.rank-cover{padding-top:22px;margin-bottom:24px}
+.rank-cover .doc-meta{margin:20px 0 22px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:599px){.rank-cover .doc-meta dd{font-size:13px}.rank-cover .doc-meta dt{font-size:11px}.rank-cover .doc-meta div{padding-right:6px}}
+.podium{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.podium-card{background:var(--tint,var(--card));border:1px solid var(--edge,var(--line));border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.podium-card.first{border:2px solid var(--ink)}
+.podium-head{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:12px}
+.medal{margin:0;font-size:15px;font-weight:600;white-space:nowrap;color:var(--sub)}
+.medal b{font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:1px}
+.podium-head h2{font-size:20px}
+.podium-head h2 a,.rank-name a{color:var(--ink);text-decoration:none}
+.podium-head h2 a:hover,.rank-name a:hover{text-decoration:underline}
+.score{margin:0;font-size:14px;color:var(--sub);white-space:nowrap;text-align:right}
+.score b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:1px}
+.gauge{display:block;height:6px;border-radius:6px;background:rgba(0,0,0,.08);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.facts{list-style:none;margin:0;padding:0;font-size:14px;color:#4a453e;display:grid;gap:2px}
+.facts li::before{content:"· ";color:var(--sub)}
+.podium-card .visit{margin-top:auto;align-self:stretch}
+.ranking>h2{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:0}
+.rank-list{list-style:none;margin:0;padding:0}
+.rank-row{display:grid;grid-template-columns:52px auto 1fr 120px auto;grid-template-areas:"rk ic nm sc go" "rk ic fx sc go";align-items:center;gap:2px 14px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.rank-row>.medal{grid-area:rk}.rank-row>.appicon{grid-area:ic}.rank-row>.rank-name{grid-area:nm;align-self:end}.rank-row>.facts-line{grid-area:fx;align-self:start}.rank-row>.score{grid-area:sc}.rank-row>.visit{grid-area:go}
+.rank-row .medal b{font-size:22px}
+.rank-name{font-size:17px}
+.facts-line{margin:0;font-size:13px;color:var(--sub)}
+.rank-row .score{display:grid;gap:6px}
+.rank-row .score b{font-size:20px}
+@media(max-width:719px){
+.rank-row{grid-template-columns:44px auto 1fr auto;grid-template-areas:"rk ic nm sc" ". fx fx fx";gap:4px 12px}
+.rank-row .visit{display:none}
+.rank-row .score .gauge{width:64px}
+.podium-head{grid-template-columns:auto auto 1fr auto;gap:10px}
+.podium-head .appicon,.podium-head .initial{width:44px;height:44px}
+}
 .meter{display:flex;align-items:center;gap:10px;flex:1}
 .meter b{font-size:20px;min-width:2.2em;font-variant-numeric:tabular-nums}
 .meter i{flex:1;height:8px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
@@ -143,13 +167,5 @@ main:focus{outline:none}
 .site-end p{margin:4px 0}
 .initial.s36{width:36px;height:36px}.initial.s48{width:48px;height:48px}.initial.s52{width:52px;height:52px}.initial.s64{width:64px;height:64px}
 /* 터치 영역 44px 이상 */
-.note h2 a,.sect>h2 a,.note li a,.grid-cmp a,.trail a,.entry h2 a,.standings a,.info td a,.method p a,.missing a{display:inline-flex;align-items:center;min-height:44px}
+.note h2 a,.sect>h2 a,.note li a,.grid-cmp a,.trail a,.podium-head h2 a,.rank-name a,.standings a,.info td a,.method p a,.missing a{display:inline-flex;align-items:center;min-height:44px}
 .jump{min-height:44px;display:inline-flex;align-items:center}
-/* 좁은 화면: 순위·아이콘·이름을 한 줄에, 근거는 카드 전체 폭으로 */
-@media(max-width:479px){
-.entry{grid-template-columns:auto auto 1fr;padding:14px}
-.entry .info-col{display:contents}
-.entry .chips{grid-column:1/-1;margin:0}
-.entry .chips li{white-space:nowrap}
-.entry .appicon{width:40px;height:40px}
-}
