@@ -106,6 +106,7 @@ main:focus{outline:none}
 .entry.top1{border:2px solid var(--c,var(--key));box-shadow:0 6px 20px -12px rgba(0,0,0,.25)}
 .entry .pos{font-size:26px;font-weight:700;min-width:34px;white-space:nowrap;text-align:center;color:var(--sub);font-variant-numeric:tabular-nums}
 .entry.top1 .pos{color:var(--c,var(--key))}
+.entry .pos small,.meter b small{font-size:13px;font-weight:600;color:var(--sub);margin-left:1px}
 .entry h2{font-size:19px}
 .entry h2 a{color:var(--ink);text-decoration:none}
 .entry h2 a:hover{text-decoration:underline}

@@ -58,7 +58,7 @@ const wordmark = (v) => {
   return `<img class="mark" src="/wordmark/${v.id}.png" width="${Math.round(sz[0] * k)}" height="${Math.round(sz[1] * k)}" alt="${esc(v.name)}" loading="lazy">`;
 };
 const out = (v, label = '홈페이지') => `<a class="visit" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
-const bar = (t) => `<span class="meter" aria-label="${t}점"><b>${t}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
+const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
 
 function hoursText(s) {
@@ -162,11 +162,11 @@ function catPage(c) {
   const list = rank[c];
   const left = vendors.filter((v) => !posOf(c, v.id));
   const rows = list.map(({ v, s, rank: r }) => `<li class="entry${r === 1 ? ' top1' : ''}">
-<span class="pos">${r}</span>
+<span class="pos">${r}<small>위</small></span>
 ${icon(v, 52)}
 <div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
 <ul class="chips">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
-<div class="act">${bar(s.total)}${out(v)}</div>
+<div class="act">${bar(s.total, '점')}${out(v)}</div>
 </li>`).join('\n');
   const body = `<section class="intro k-${c}">
 <p class="stamp">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
