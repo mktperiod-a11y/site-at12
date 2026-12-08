@@ -17,6 +17,12 @@ test('오전·오후 표기와 저작권 책임자 번호를 구분한다', () =
   assert.deepStrictEqual(s.hours, [10, 18]);
 });
 
+test('고객상담실 표기도 읽는다', () => {
+  const s = support('고객상담실 - 080-8282-580 - 상담시간 평일 오전9시부터 오후 6시까지');
+  assert.strictEqual(s.phone, '080-8282-580');
+  assert.deepStrictEqual(s.hours, [9, 18]);
+});
+
 test('서비스 항목만 본다', () => {
   const f = features('포인트 충전 정액제 충전 카카오로 시작하기 (1:1 문의 24시간 운영)');
   assert.ok(f.flatRate && f.snsLogin && f.online24 && !f.autoPay && !f.phoneLogin);
@@ -38,7 +44,7 @@ test('빌드: 제외 업체 없음, 내부 링크가 모두 실제 파일로 이
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);
   for (const f of walk('_site')) {
     const h = readFileSync(f, 'utf8');
-    for (const b of ['파일보고', '티플', '피디팝']) assert.ok(!h.includes(b), `${f}: ${b}`);
+    for (const b of ['티플', '피디팝']) assert.ok(!h.includes(b), `${f}: ${b}`);
     for (const [, href] of h.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
       assert.ok(href.startsWith('/p/'), `${f}: 경로 접두사 ${href}`);
       const local = '_site' + href.slice(2);

@@ -30,10 +30,7 @@
      10,
      18
     ],
-    "lunch": [
-     12.5,
-     13.5
-    ],
+    "lunch": null,
     "weekdayOnly": true
    },
    "features": {
@@ -42,6 +39,29 @@
     "snsLogin": true,
     "phoneLogin": true,
     "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filebogo": {
+   "readable": true,
+   "support": {
+    "phone": "1800-4505",
+    "hours": [
+     10,
+     17.5
+    ],
+    "lunch": [
+     12.5,
+     13.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": true
    },
    "checkedAt": "2026-12-08"
   },
@@ -69,15 +89,40 @@
    "checkedAt": "2026-12-08"
   },
   "wedisk": {
-   "readable": false,
-   "support": null,
-   "features": null,
+   "readable": true,
+   "support": {
+    "phone": "080-8282-580",
+    "hours": [
+     9,
+     18
+    ],
+    "lunch": null,
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
    "checkedAt": "2026-12-08"
   },
   "filenori": {
-   "readable": false,
-   "support": null,
-   "features": null,
+   "readable": true,
+   "support": {
+    "phone": "080-080-8152",
+    "hours": null,
+    "lunch": null,
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
    "checkedAt": "2026-12-08"
   },
   "filekuki": {
@@ -187,9 +232,26 @@
    "checkedAt": "2026-12-08"
   },
   "ssadafile": {
-   "readable": false,
-   "support": null,
-   "features": null,
+   "readable": true,
+   "support": {
+    "phone": "1555-1326",
+    "hours": [
+     9.5,
+     17.5
+    ],
+    "lunch": [
+     12.5,
+     13.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": false
+   },
    "checkedAt": "2026-12-08"
   },
   "filecity": {

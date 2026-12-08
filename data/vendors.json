@@ -16,6 +16,14 @@
   "playId": "com.kdisk.mobileapp5"
  },
  {
+  "id": "filebogo",
+  "name": "파일보고",
+  "url": "https://www.filebogo.com/",
+  "mobileUrl": "https://m.filebogo.com/",
+  "iosAppId": "6766728476",
+  "playId": "com.winpeople.filebogo"
+ },
+ {
   "id": "yesfile",
   "name": "예스파일",
   "url": "https://www.yesfile.com/",
@@ -29,7 +37,7 @@
   "url": "https://www.wedisk.co.kr/",
   "mobileUrl": "https://m.wedisk.co.kr/",
   "iosAppId": null,
-  "playId": null
+  "playId": "com.WeGoGoGoGo"
  },
  {
   "id": "filenori",

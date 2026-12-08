@@ -20,8 +20,8 @@
    "rating": 3.52,
    "ratingCount": 4036,
    "installs": 100000,
-   "updated": "2026-07-23",
-   "collectedAt": "2026-12-07"
+   "updated": "2026-07-24",
+   "collectedAt": "2026-12-08"
   },
   "yesfile": {
    "rating": 3.8,
@@ -112,6 +112,13 @@
    "ratingCount": 82,
    "installs": 50000,
    "updated": "2026-08-19",
+   "collectedAt": "2026-12-08"
+  },
+  "wedisk": {
+   "rating": 3.52,
+   "ratingCount": 265,
+   "installs": 100000,
+   "updated": "2026-11-11",
    "collectedAt": "2026-12-08"
   }
  }

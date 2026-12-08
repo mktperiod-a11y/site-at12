@@ -16,7 +16,7 @@ export function toText(html) {
     .replace(/\s+/g, ' ');
 }
 
-const PHONE = /(1[5-9]\d\d-\d{4}|0\d{1,2}-\d{3,4}-\d{4})/;
+const PHONE = /(1[5-9]\d\d-\d{4}|0\d{1,2}-\d{3,4}-\d{3,4})/;
 const T = '(\\d{1,2})\\s*(?::\\s*(\\d{2})|시)?\\s*(?:분)?';
 const RANGE = new RegExp(`(?:오전\\s*)?${T}\\s*(?:~|-|부터)\\s*(?:오후\\s*)?${T}`);
 const hm = (h, m) => Number(h) + (Number(m) || 0) / 60;
@@ -33,7 +33,7 @@ function range(s) {
 // 고객센터: 전화번호는 "고객센터/대표번호" 바로 뒤에 붙은 번호, 시간은 "상담·운영·업무시간/평일/월~금" 뒤의 범위
 export function support(text) {
   const phones = {};
-  for (const a of text.matchAll(/(?:고객센터|대표번호|평일상담)\s*[:(]?\s*/g)) {
+  for (const a of text.matchAll(/(?:고객센터|고객상담실|대표번호|평일상담)\s*[:(-]?\s*/g)) {
     const p = text.slice(a.index + a[0].length, a.index + a[0].length + 16).match(PHONE);
     if (p && p.index === 0) phones[p[0]] = (phones[p[0]] || 0) + 1;
   }

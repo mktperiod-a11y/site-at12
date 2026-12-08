@@ -179,7 +179,9 @@ function home() {
 <a class="more" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
 </section>`).join('\n');
   const cell = (c, v) => { const p = posOf(c, v.id); return p ? `<td><b>${p.rank}</b>위</td>` : '<td class="na">–</td>'; };
-  const order = [...vendors].sort((a, b) => CATS.filter((c) => posOf(c, b.id)).length - CATS.filter((c) => posOf(c, a.id)).length || a.name.localeCompare(b.name, 'ko'));
+  const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
+  const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
+  const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="tw"><table class="cmp"><caption>업체별 쓰임새 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">고객센터</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${esc(v.name)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="tel">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
@@ -191,7 +193,7 @@ function home() {
 <div class="tiles">${tiles}</div>
 <section class="block"><h2>한눈에 비교</h2><p class="sub">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.</p>${table}</section>
 <section class="block note"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
-<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다. 저작권 침해 자료를 내세워 홍보하는 업체는 싣지 않습니다.</p></section>`;
+<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
 }
 
@@ -236,7 +238,7 @@ function criteria() {
 <li><b>Google Play</b>: 한국 스토어 공개 페이지의 평점, 설치 수 구간, 업데이트 날짜</li></ul></section>
 ${CATS.map((c) => `<section class="block cat-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
 <section class="block"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
-<p>저작권 침해 자료를 내세워 홍보하는 업체는 순위에 싣지 않습니다. 홈페이지 첫 화면을 스크립트로만 그리는 업체는 자동으로 읽을 수 없어 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
+<p>홈페이지 첫 화면을 자동으로 읽을 수 없는 업체는 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
   return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });
 }
 
