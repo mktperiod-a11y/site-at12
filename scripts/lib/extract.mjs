@@ -1,0 +1,66 @@
+// 업체 홈페이지 HTML에서 서비스 정보만 뽑는다.
+// 콘텐츠 목록(자료 제목)은 읽지도 저장하지도 않는다: 고객센터·결제 방식·로그인 방식만 본다.
+
+export function decode(buf, contentType = '') {
+  const head = buf.subarray(0, 5000).toString('latin1');
+  const cs = (contentType.match(/charset=([\w-]+)/i) || head.match(/charset=["']?([\w-]+)/i) || [])[1] || 'utf-8';
+  try { return new TextDecoder(cs.toLowerCase()).decode(buf); } catch { return new TextDecoder('utf-8').decode(buf); }
+}
+
+export function toText(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ');
+}
+
+const PHONE = /(1[5-9]\d\d-\d{4}|0\d{1,2}-\d{3,4}-\d{4})/;
+const T = '(\\d{1,2})\\s*(?::\\s*(\\d{2})|시)?\\s*(?:분)?';
+const RANGE = new RegExp(`(?:오전\\s*)?${T}\\s*(?:~|-|부터)\\s*(?:오후\\s*)?${T}`);
+const hm = (h, m) => Number(h) + (Number(m) || 0) / 60;
+
+function range(s) {
+  const m = s.match(RANGE);
+  if (!m) return null;
+  let a = hm(m[1], m[2]), b = hm(m[3], m[4]);
+  if (b <= 12 && b < a) b += 12; // "10시 ~ 6시" 같은 표기
+  if (a < 6 || a > 15 || b <= a || b > 24) return null;
+  return [a, b];
+}
+
+// 고객센터: 전화번호는 "고객센터/대표번호" 바로 뒤에 붙은 번호, 시간은 "상담·운영·업무시간/평일/월~금" 뒤의 범위
+export function support(text) {
+  const phones = {};
+  for (const a of text.matchAll(/(?:고객센터|대표번호|평일상담)\s*[:(]?\s*/g)) {
+    const p = text.slice(a.index + a[0].length, a.index + a[0].length + 16).match(PHONE);
+    if (p && p.index === 0) phones[p[0]] = (phones[p[0]] || 0) + 1;
+  }
+  const phone = Object.entries(phones).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
+  let hours = null, lunch = null, weekdayOnly = false;
+  for (const a of text.matchAll(/상담시간|운영시간|업무시간|평일|월~금/g)) {
+    const win = text.slice(a.index, a.index + 120);
+    const h = range(win.slice(0, 40));
+    if (!h || h[0] > 12) continue;
+    hours = h;
+    const l = win.match(/점심(?:시간)?\s*:?\s*([^)/|]{0,30})/);
+    lunch = l ? range(l[1]) : null;
+    weekdayOnly = /평일|월~금|주말.{0,12}휴무/.test(win);
+    break;
+  }
+  if (!phone && !hours) return null;
+  return { phone, hours, lunch, weekdayOnly };
+}
+
+export function features(text) {
+  return {
+    flatRate: /정액제|정액관|정액권/.test(text),
+    autoPay: /자동결제|자동충전/.test(text),
+    snsLogin: /카카오(?:톡)?\s*(?:로|계정으로)?\s*(?:시작|로그인)|네이버\s*(?:로|계정으로)?\s*(?:시작|로그인)|SNS\s*(?:계정|간편)/.test(text),
+    phoneLogin: /휴대폰\s*번호로\s*로그인/.test(text),
+    online24: /(1:1|채팅|카톡)[^0-9]{0,20}(24시간|연중무휴)|(24시간|연중무휴)[^0-9]{0,12}(1:1|문의)|1:1\s*문의\s*24시/.test(text),
+  };
+}
+
+export const netHours = (s) => (s?.hours ? s.hours[1] - s.hours[0] - (s.lunch ? s.lunch[1] - s.lunch[0] : 0) : 0);

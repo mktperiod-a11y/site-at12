@@ -1,0 +1,299 @@
+{
+ "checkedAt": "2026-12-08",
+ "source": "업체 홈페이지 PC·모바일 첫 화면",
+ "sites": {
+  "ondisk": {
+   "readable": true,
+   "support": {
+    "phone": "1599-6221",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": null,
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": true,
+    "snsLogin": true,
+    "phoneLogin": true,
+    "online24": true
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "kdisk": {
+   "readable": true,
+   "support": {
+    "phone": "1599-6227",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     12.5,
+     13.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": true,
+    "snsLogin": true,
+    "phoneLogin": true,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "yesfile": {
+   "readable": true,
+   "support": {
+    "phone": "1599-9052",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     13,
+     14
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": true
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "wedisk": {
+   "readable": false,
+   "support": null,
+   "features": null,
+   "checkedAt": "2026-12-08"
+  },
+  "filenori": {
+   "readable": false,
+   "support": null,
+   "features": null,
+   "checkedAt": "2026-12-08"
+  },
+  "filekuki": {
+   "readable": true,
+   "support": {
+    "phone": "080-800-1020",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": null,
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": true,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filesun": {
+   "readable": true,
+   "support": {
+    "phone": "1600-6093",
+    "hours": [
+     9,
+     18
+    ],
+    "lunch": [
+     12,
+     13
+    ],
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filejo": {
+   "readable": true,
+   "support": {
+    "phone": "1588-2943",
+    "hours": null,
+    "lunch": null,
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filemong": {
+   "readable": true,
+   "support": {
+    "phone": "1833-4725",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     12,
+     13.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": true
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filemaru": {
+   "readable": true,
+   "support": {
+    "phone": "1660-0751",
+    "hours": [
+     10,
+     17
+    ],
+    "lunch": [
+     12.5,
+     13.5
+    ],
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": true
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "ssadafile": {
+   "readable": false,
+   "support": null,
+   "features": null,
+   "checkedAt": "2026-12-08"
+  },
+  "filecity": {
+   "readable": true,
+   "support": {
+    "phone": "1666-2169",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     13,
+     14
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": true
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "todisk": {
+   "readable": true,
+   "support": {
+    "phone": "1644-7879",
+    "hours": null,
+    "lunch": null,
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "filestar": {
+   "readable": true,
+   "support": {
+    "phone": "1644-4743",
+    "hours": null,
+    "lunch": null,
+    "weekdayOnly": false
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "geniefile": {
+   "readable": true,
+   "support": {
+    "phone": "1551-5772",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     13,
+     14.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": false,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  },
+  "bigfile": {
+   "readable": true,
+   "support": {
+    "phone": "1688-0818",
+    "hours": [
+     9,
+     18
+    ],
+    "lunch": [
+     12,
+     13
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": false,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": false
+   },
+   "checkedAt": "2026-12-08"
+  }
+ }
+}

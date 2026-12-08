@@ -1,0 +1,260 @@
+// 정적 사이트 생성: node scripts/build.mjs [--base-url https://example.com/path]
+// 주소는 배포 단계(GitHub Pages)가 넘겨주는 값을 쓴다. 도메인을 연결하면 자동으로 그 주소가 된다.
+import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { SCORERS, appInfo } from './lib/score.mjs';
+import { netHours } from './lib/extract.mjs';
+
+const arg = process.argv.indexOf('--base-url');
+const BASE = (arg > -1 ? process.argv[arg + 1] : process.env.BASE_URL || 'https://example.invalid').replace(/\/$/, '');
+const ROOT = new URL(BASE).pathname.replace(/\/$/, '');
+const OUT = '_site';
+const read = async (f) => JSON.parse(await readFile(f, 'utf8'));
+
+const cfg = await read('data/site.json');
+const vendorsRaw = await read('data/vendors.json');
+const ios = (await read('data/appstore.json')).apps;
+const playData = await read('data/play.json');
+const sitesData = await read('data/sites.json');
+const ref = sitesData.checkedAt > playData.collectedAt ? sitesData.checkedAt : playData.collectedAt;
+const [Y, M] = ref.split('-').map(Number);
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fill = (s, o = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (_, k) => ({ Y, M, site: cfg.name, ...o })[k] ?? '');
+const dot = (d) => (d ? d.replaceAll('-', '.') : '');
+const n = (x) => x.toLocaleString('ko-KR');
+const inst = (x) => (x >= 1e6 ? `${(x / 1e4).toLocaleString('ko-KR')}만` : x >= 1e4 ? `${x / 1e4}만` : n(x)) + '+';
+const hh = (x) => `${Math.floor(x)}:${String(Math.round((x % 1) * 60)).padStart(2, '0')}`;
+const josa = (w, a, b) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
+
+// ---------- 데이터 ----------
+const vendors = vendorsRaw.map((v) => ({ ...v, ios: ios[v.id] || null, play: playData.apps[v.id] || null, site: sitesData.sites[v.id] || null }));
+const CATS = ['app', 'flat', 'support', 'easy'];
+const rank = {};
+for (const c of CATS) {
+  const scored = vendors.map((v) => ({ v, s: SCORERS[c](v, ref) })).filter((x) => x.s);
+  scored.sort((a, b) => b.s.total - a.s.total || a.v.name.localeCompare(b.v.name, 'ko'));
+  scored.forEach((x, i) => { x.rank = i + 1; });
+  rank[c] = scored;
+}
+const posOf = (c, id) => rank[c].find((x) => x.v.id === id);
+
+// ---------- 공통 조각 ----------
+const icon = (v, s = 48) => existsSync(`src/logo/${v.id}.png`)
+  ? `<img class="ic" src="/logo/${v.id}.png" width="${s}" height="${s}" alt="" loading="lazy">`
+  : `<span class="ic ph" style="width:${s}px;height:${s}px" aria-hidden="true">${esc(v.name[0])}</span>`;
+const out = (v, label = '홈페이지') => `<a class="out" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="sr"> (새 창)</span> ↗</a>`;
+const bar = (t) => `<span class="score" aria-label="${t}점"><b>${t}</b><i style="--w:${t}%"></i></span>`;
+const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'y' : 'n'}">${on ? a : b}</span>`;
+
+function hoursText(s) {
+  if (!s?.hours) return null;
+  const base = `${s.weekdayOnly ? '평일 ' : ''}${hh(s.hours[0])}~${hh(s.hours[1])}`;
+  return s.lunch ? `${base} (점심 ${hh(s.lunch[0])}~${hh(s.lunch[1])})` : base;
+}
+
+// 쓰임새별로 순위 줄에 보여 줄 근거
+const facts = {
+  app: (v) => {
+    const a = appInfo(v.play, v.ios, ref), t = [];
+    t.push([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·') + ' 앱');
+    if (a.cnt) t.push(`평가 ${n(a.cnt)}건 ★${a.raw.toFixed(1)}`);
+    if (v.play?.installs) t.push(`설치 ${inst(v.play.installs)}`);
+    if (a.last !== Infinity) t.push(a.last <= 60 ? '최근 두 달 안에 업데이트' : `마지막 업데이트 ${Math.round(a.last / 30)}개월 전`);
+    return t;
+  },
+  flat: (v) => {
+    const t = ['정액제 메뉴 있음'];
+    if (v.site.features.autoPay) t.push('자동결제·자동충전 안내');
+    if (v.ios || v.play) t.push([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·') + ' 앱');
+    const h = hoursText(v.site.support); if (h) t.push(`상담 ${h}`);
+    return t;
+  },
+  support: (v) => {
+    const s = v.site.support || {}, t = [];
+    t.push(s.phone ? `☎ ${s.phone}` : '전화번호 확인 안 됨');
+    t.push(hoursText(s) ? `상담 ${hoursText(s)}` : '상담 시간 확인 안 됨');
+    if (v.site.features?.online24) t.push('1:1 문의 24시간·연중무휴');
+    return t;
+  },
+  easy: (v) => {
+    const f = v.site.features || {}, t = [];
+    if (f.snsLogin) t.push('SNS 간편 로그인');
+    if (f.phoneLogin) t.push('휴대폰 번호 로그인');
+    if (v.mobileUrl) t.push('모바일 웹');
+    if (v.ios || v.play) t.push('스토어 앱');
+    if (!t.length) t.push('간편 로그인 확인 안 됨');
+    return t;
+  },
+};
+const why = {
+  app: '앱이 없는 곳',
+  flat: '홈페이지 첫 화면에서 정액제 메뉴가 확인되지 않은 곳',
+  support: '홈페이지 첫 화면을 읽을 수 없었던 곳',
+  easy: '홈페이지 첫 화면을 읽을 수 없었던 곳',
+};
+
+function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false }) {
+  const url = BASE + path;
+  const full = title + fill(cfg.titleSuffix);
+  const nav = [['/', '전체'], ...CATS.map((c) => [`/${c}/`, cfg.pages[c].nav]), ['/criteria/', cfg.pages.criteria.nav]];
+  const bc = crumbs.length ? `<nav class="bc" aria-label="위치"><a href="/">홈</a>${crumbs.map(([h, t]) => h ? ` › <a href="${h}">${esc(t)}</a>` : ` › <span>${esc(t)}</span>`).join('')}</nav>` : '';
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${url}">`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(cfg.name)}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span class="nm">${esc(cfg.name)}</span><span class="tg">${esc(cfg.tagline)}</span></a>
+<nav class="menu" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
+</div></header>
+<main id="main" class="wrap">
+${bc}
+${body}
+</main>
+<footer class="foot"><div class="wrap">
+<p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터, 로그인 방식)로만 매기며 콘텐츠 양은 반영하지 않습니다.</p>
+<p>자료: 업체 홈페이지 첫 화면 ${dot(sitesData.checkedAt)} 확인, App Store·Google Play 한국 스토어 ${dot(playData.collectedAt)} 수집.</p>
+<p>저작권이 있는 자료는 권리자와 제휴된 콘텐츠만 이용하세요.</p>
+</div></footer>
+</body>
+</html>
+`;
+}
+
+// ---------- 쓰임새별 순위 ----------
+function catPage(c) {
+  const P = cfg.pages[c];
+  const list = rank[c];
+  const left = vendors.filter((v) => !posOf(c, v.id));
+  const rows = list.map(({ v, s, rank: r }) => `<li class="row${r === 1 ? ' first' : ''}">
+<span class="rk">${r}</span>
+${icon(v, 52)}
+<div class="body"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
+<ul class="facts">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="side">${bar(s.total)}${out(v)}</div>
+</li>`).join('\n');
+  const body = `<section class="hero cat-${c}">
+<p class="eyebrow">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
+<h1>${esc(P.h1)}</h1>
+<p class="lead">${esc(P.desc)}</p>
+</section>
+<ol class="rank cat-${c}">${rows}</ol>
+${left.length ? `<section class="left"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}
+<section class="how"><h2>이렇게 매겼습니다</h2>${formula[c]}<p><a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
+  return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
+}
+
+const formula = {
+  app: '<ul><li>앱 유무 30점: 아이폰 15 + 안드로이드 15</li><li>평점 50점: 두 스토어 평균을 평가 수로 보정(평가가 적으면 3.5점 쪽으로 당김)</li><li>업데이트 20점: 두 달 이내 20, 반년 이내 14, 1년 이내 7</li></ul>',
+  flat: '<ul><li>대상: 홈페이지 첫 화면에 정액제 메뉴가 있는 곳</li><li>앱 점수의 50% + 고객센터 점수의 30% + 자동결제·자동충전 안내 20점</li></ul>',
+  support: '<ul><li>대표 전화번호 25점</li><li>상담 시간 안내 15점</li><li>점심을 뺀 상담 시간 35점(8시간이면 만점)</li><li>1:1 문의 24시간·연중무휴 25점</li></ul>',
+  easy: '<ul><li>카카오·네이버 등 SNS 간편 로그인 35점</li><li>휴대폰 번호 로그인 15점</li><li>모바일 웹 15점</li><li>스토어 앱 20점</li><li>상담 시간 안내 15점(막혔을 때 물어볼 곳)</li></ul>',
+};
+
+// ---------- 홈 ----------
+function home() {
+  const P = cfg.pages.home;
+  const tiles = CATS.map((c) => `<section class="tile cat-${c}">
+<h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
+<ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="rk">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
+<a class="more" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
+</section>`).join('\n');
+  const cell = (c, v) => { const p = posOf(c, v.id); return p ? `<td><b>${p.rank}</b>위</td>` : '<td class="na">–</td>'; };
+  const order = [...vendors].sort((a, b) => CATS.filter((c) => posOf(c, b.id)).length - CATS.filter((c) => posOf(c, a.id)).length || a.name.localeCompare(b.name, 'ko'));
+  const table = `<div class="tw"><table class="cmp"><caption>업체별 쓰임새 순위 한눈에 보기</caption>
+<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">고객센터</th></tr></thead>
+<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${esc(v.name)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="tel">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
+  const body = `<section class="hero">
+<p class="eyebrow">${Y}년 ${M}월 · 매주 갱신</p>
+<h1>${esc(P.h1)}</h1>
+<p class="lead">${esc(P.desc)}</p>
+</section>
+<div class="tiles">${tiles}</div>
+<section class="block"><h2>한눈에 비교</h2><p class="sub">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.</p>${table}</section>
+<section class="block note"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
+<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다. 저작권 침해 자료를 내세워 홍보하는 업체는 싣지 않습니다.</p></section>`;
+  return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
+}
+
+// ---------- 업체 ----------
+function vendorPage(v) {
+  const P = cfg.pages.vendor;
+  const s = v.site?.support || {}, f = v.site?.features || {};
+  const readable = v.site?.readable;
+  const a = appInfo(v.play, v.ios, ref);
+  const rows = [
+    ['고객센터 전화', s.phone ? `<a href="tel:${s.phone.replaceAll('-', '')}">${s.phone}</a>` : yes(false)],
+    ['상담 시간', hoursText(s) ? esc(hoursText(s)) + (s.hours ? ` · 점심 제외 약 ${Math.round(netHours(s) * 2) / 2}시간` : '') : yes(false)],
+    ['1:1 문의', yes(f.online24, '24시간·연중무휴 접수')],
+    ['정액제', yes(f.flatRate, '메뉴 있음')],
+    ['자동결제·자동충전', yes(f.autoPay, '안내 있음')],
+    ['SNS 간편 로그인', yes(f.snsLogin, '있음')],
+    ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음')],
+    ['모바일 웹', yes(!!v.mobileUrl, '있음', '없음')],
+    ['아이폰 앱', v.ios ? `★${v.ios.rating.toFixed(1)} · 평가 ${n(v.ios.ratingCount)}건 · ${dot(v.ios.updated)} 업데이트` : '<span class="n">없음</span>'],
+    ['안드로이드 앱', v.play ? `${v.play.rating != null ? `★${v.play.rating.toFixed(1)} · ` : ''}설치 ${inst(v.play.installs)}${v.play.updated ? ` · ${dot(v.play.updated)} 업데이트` : ''}` : '<span class="n">없음</span>'],
+  ];
+  const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="cat-${c}"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : `<small>${why[c]}</small>`}</li>`; }).join('');
+  const body = `<section class="hero">
+<div class="vh">${icon(v, 64)}<div><p class="eyebrow">${dot(v.site?.checkedAt || ref)} 확인</p><h1>${esc(v.name)}</h1></div></div>
+<p class="lead">${esc(fill(P.desc, { name: v.name }))}</p>
+<p>${out(v, `${v.name} 공식 홈페이지`)}</p>
+</section>
+<section class="block"><h2>쓰임새별 순위</h2><ul class="places">${places}</ul></section>
+<section class="block"><h2>서비스 정보</h2>
+${readable ? '' : '<p class="warn">이 업체 홈페이지는 첫 화면 내용을 스크립트로만 그려서 자동으로 읽지 못했습니다. 아래 홈페이지 항목은 확인되지 않은 상태입니다.</p>'}
+<table class="kv"><tbody>${rows.map(([k, val]) => `<tr><th scope="row">${k}</th><td>${val}</td></tr>`).join('')}</tbody></table>
+<p class="sub">홈페이지 항목은 ${esc(v.name)} PC·모바일 첫 화면에 적힌 내용 기준입니다. "확인 안 됨"은 없다는 뜻이 아니라 첫 화면에서 찾지 못했다는 뜻입니다.${a.cnt ? ` 스토어 평점은 ${dot(playData.collectedAt)} 수집.` : ''}</p></section>`;
+  return page({ path: `/w/${v.id}/`, title: fill(P.title, { name: v.name }), desc: fill(P.desc, { name: v.name }), body, crumbs: [[null, v.name]] });
+}
+
+function criteria() {
+  const P = cfg.pages.criteria;
+  const body = `<section class="hero"><h1>${esc(P.h1)}</h1><p class="lead">${esc(P.desc)} 모든 항목은 누구나 직접 확인할 수 있는 공개 정보이고, 매주 자동으로 다시 확인합니다.</p></section>
+<section class="block"><h2>자료 출처</h2><ul>
+<li><b>업체 홈페이지</b>: PC·모바일 첫 화면에 적힌 고객센터 전화번호와 상담 시간, 정액제 메뉴, 자동결제 안내, 간편 로그인 버튼을 읽습니다. 자료 목록과 제목은 읽지도 저장하지도 않습니다.</li>
+<li><b>App Store</b>: 한국 스토어 조회 API의 평점, 평가 수, 업데이트 날짜</li>
+<li><b>Google Play</b>: 한국 스토어 공개 페이지의 평점, 설치 수 구간, 업데이트 날짜</li></ul></section>
+${CATS.map((c) => `<section class="block cat-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
+<section class="block"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
+<p>저작권 침해 자료를 내세워 홍보하는 업체는 순위에 싣지 않습니다. 홈페이지 첫 화면을 스크립트로만 그리는 업체는 자동으로 읽을 수 없어 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
+  return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });
+}
+
+// ---------- 출력 ----------
+const files = { 'index.html': home(), 'criteria/index.html': criteria() };
+for (const c of CATS) files[`${c}/index.html`] = catPage(c);
+for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
+const sitemap = Object.keys(files);
+files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="hero"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">처음으로</a></p></section>' });
+
+await rm(OUT, { recursive: true, force: true });
+await mkdir(OUT, { recursive: true });
+await cp('src', OUT, { recursive: true });
+for (const [f, html] of Object.entries(files)) {
+  const p = `${OUT}/${f}`;
+  await mkdir(p.slice(0, p.lastIndexOf('/')), { recursive: true });
+  await writeFile(p, html.replaceAll('href="/', `href="${ROOT}/`).replaceAll('src="/', `src="${ROOT}/`));
+}
+await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((f) => `<url><loc>${BASE}/${f.replace(/index\.html$/, '')}</loc><lastmod>${ref}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+console.log(`${Object.keys(files).length}쪽 생성 → ${OUT}/ (${BASE})`);

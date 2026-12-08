@@ -1,0 +1,53 @@
+name: 수집·배포
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 1 * * 2'   # 매주 화요일 10:41 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 스토어·홈페이지 정보 확인
+        if: github.event_name != 'push'
+        run: |
+          node scripts/collect.mjs
+          node scripts/images.mjs
+          node scripts/check-sites.mjs
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add data src/logo
+          git diff --cached --quiet || git commit -m "스토어·홈페이지 정보 갱신 $(date -u +%F)"
+          git push
+      - run: npm test
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: node scripts/build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

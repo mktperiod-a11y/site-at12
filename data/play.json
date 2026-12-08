@@ -1,0 +1,118 @@
+{
+ "collectedAt": "2026-12-08",
+ "source": "Google Play 공개 페이지 (KR)",
+ "apps": {
+  "ondisk": {
+   "rating": 4.76,
+   "ratingCount": 15465,
+   "installs": 500000,
+   "updated": "2026-10-14",
+   "collectedAt": "2026-12-08"
+  },
+  "kdisk": {
+   "rating": 4.89,
+   "ratingCount": 620,
+   "installs": 50000,
+   "updated": "2026-10-13",
+   "collectedAt": "2026-12-08"
+  },
+  "filebogo": {
+   "rating": 3.52,
+   "ratingCount": 4036,
+   "installs": 100000,
+   "updated": "2026-07-23",
+   "collectedAt": "2026-12-07"
+  },
+  "yesfile": {
+   "rating": 3.8,
+   "ratingCount": 1624,
+   "installs": 500000,
+   "updated": "2026-11-05",
+   "collectedAt": "2026-12-08"
+  },
+  "filenori": {
+   "rating": 4.26,
+   "ratingCount": 215,
+   "installs": 50000,
+   "updated": "2026-11-23",
+   "collectedAt": "2026-12-08"
+  },
+  "filekuki": {
+   "rating": 4.56,
+   "ratingCount": 1211,
+   "installs": 50000,
+   "updated": "2025-12-08",
+   "collectedAt": "2026-12-08"
+  },
+  "filesun": {
+   "rating": 4.72,
+   "ratingCount": 15186,
+   "installs": 500000,
+   "updated": "2026-12-03",
+   "collectedAt": "2026-12-08"
+  },
+  "filejo": {
+   "rating": 4.26,
+   "ratingCount": 455,
+   "installs": 100000,
+   "updated": "2026-09-16",
+   "collectedAt": "2026-12-08"
+  },
+  "filemong": {
+   "rating": 4.82,
+   "ratingCount": 5039,
+   "installs": 100000,
+   "updated": "2026-05-27",
+   "collectedAt": "2026-12-08"
+  },
+  "tple": {
+   "rating": 4.88,
+   "ratingCount": 1949,
+   "installs": 100000,
+   "updated": "2026-11-15",
+   "collectedAt": "2026-12-07"
+  },
+  "filemaru": {
+   "rating": 2.44,
+   "ratingCount": 752,
+   "installs": 100000,
+   "updated": "2025-12-30",
+   "collectedAt": "2026-12-08"
+  },
+  "ssadafile": {
+   "rating": 4.46,
+   "ratingCount": 2171,
+   "installs": 100000,
+   "updated": "2026-09-09",
+   "collectedAt": "2026-12-08"
+  },
+  "todisk": {
+   "rating": 3.13,
+   "ratingCount": 222,
+   "installs": 50000,
+   "updated": "2026-08-03",
+   "collectedAt": "2026-12-08"
+  },
+  "filestar": {
+   "rating": 3.67,
+   "ratingCount": 24,
+   "installs": 10000,
+   "updated": "2026-09-10",
+   "collectedAt": "2026-12-08"
+  },
+  "geniefile": {
+   "rating": 4.91,
+   "ratingCount": 144,
+   "installs": 5000,
+   "updated": "2026-11-24",
+   "collectedAt": "2026-12-08"
+  },
+  "bigfile": {
+   "rating": 3.88,
+   "ratingCount": 82,
+   "installs": 50000,
+   "updated": "2026-08-19",
+   "collectedAt": "2026-12-08"
+  }
+ }
+}
