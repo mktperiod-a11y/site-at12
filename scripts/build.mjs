@@ -122,7 +122,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span class="nm">${esc(cfg.name)}</span><span class="tg">${esc(cfg.tagline)}</span></a>
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span class="nm">${esc(cfg.name)}</span>${cfg.tagline ? `<span class="tg">${esc(cfg.tagline)}</span>` : ''}</a>
 <nav class="menu" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
 </div></header>
 <main id="main" class="wrap">
