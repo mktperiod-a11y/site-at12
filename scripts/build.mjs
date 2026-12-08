@@ -182,7 +182,7 @@ ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${
 
 const formula = {
   app: '<ul><li>앱 유무 30점: 아이폰 15 + 안드로이드 15</li><li>평점 50점: 두 스토어 평균을 평가 수로 보정(평가가 적으면 3.5점 쪽으로 당김)</li><li>업데이트 20점: 두 달 이내 20, 반년 이내 14, 1년 이내 7</li></ul>',
-  flat: '<ul><li>대상: 홈페이지 첫 화면에 정액제 메뉴가 있는 곳</li><li>앱 점수의 50% + 고객센터 점수의 30% + 자동결제·자동충전 안내 20점</li></ul>',
+  flat: `<ul><li>대상: 홈페이지 첫 화면에 정액제 메뉴가 있는 곳</li><li>앱 점수의 50% + ${esc(cfg.pages.support.nav)} 점수의 30% + 자동결제·자동충전 안내 20점</li></ul>`,
   support: '<ul><li>대표 전화번호 25점</li><li>상담 시간 안내 15점</li><li>점심을 뺀 상담 시간 35점(8시간이면 만점)</li><li>1:1 문의 24시간·연중무휴 25점</li></ul>',
   easy: '<ul><li>카카오·네이버 등 SNS 간편 로그인 35점</li><li>휴대폰 번호 로그인 15점</li><li>모바일 웹 15점</li><li>스토어 앱 20점</li><li>상담 시간 안내 15점(막혔을 때 물어볼 곳)</li></ul>',
 };
@@ -190,7 +190,7 @@ const formula = {
 // ---------- 홈 ----------
 function home() {
   const P = cfg.pages.home;
-  const tiles = CATS.map((c, i) => `<section class="note n${i + 1}">
+  const tiles = CATS.map((c) => `<section class="note">
 <h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
@@ -200,7 +200,7 @@ function home() {
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x"><table class="grid-cmp"><caption>업체별 쓰임새 순위 한눈에 보기</caption>
-<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">고객센터</th></tr></thead>
+<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-label">${esc(cfg.name)} · ${Y}년 ${M}월</p>

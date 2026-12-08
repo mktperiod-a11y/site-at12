@@ -44,10 +44,8 @@ main{padding-bottom:56px}
 .doc-meta dd{margin:0;font-size:15px;font-weight:600}
 
 /* 홈: 쓰임새별 메모(포스트잇) */
-.notes{display:grid;gap:26px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));padding:6px 4px}
-.note{position:relative;background:var(--paper);padding:26px 18px 12px;display:flex;flex-direction:column;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 16px -10px rgba(60,45,20,.35);transform:rotate(var(--tilt))}
-.note::before{content:"";position:absolute;top:-9px;left:50%;width:76px;height:20px;margin-left:-38px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
-.n1{--paper:#fff3b0;--tilt:-1.2deg}.n2{--paper:#fde3cf;--tilt:.9deg}.n3{--paper:#e3f0d6;--tilt:-.6deg}.n4{--paper:#dfeaf5;--tilt:1.1deg}
+.notes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.note{background:#fdfaf2;border:1px solid #ebe3d1;border-radius:6px;padding:18px 18px 10px;display:flex;flex-direction:column}
 .note h2{font-size:19px}
 .note h2 a{color:var(--ink);text-decoration:none}
 .note ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(0,0,0,.12)}
