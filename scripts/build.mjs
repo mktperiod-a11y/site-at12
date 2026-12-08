@@ -101,6 +101,21 @@ const facts = {
     return t;
   },
 };
+// 1~3위 카드: 쓰임새별로 정해진 칸(항상 같은 순서)과 점수 내역. 지금은 휴대폰 앱만.
+const fieldList = (rows) => `<dl class="fields">${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>`;
+const pts = (x) => (Number.isInteger(x) ? x : x.toFixed(1));
+const detail = {
+  app: (v, s) => {
+    const a = appInfo(v.play, v.ios, ref);
+    const upd = a.last === Infinity ? '확인 안 됨' : a.last <= 60 ? '두 달 안' : `${Math.round(a.last / 30)}개월 전`;
+    return fieldList([
+      ['아이폰', yes(!!v.ios, '있음', '없음')],
+      ['안드로이드', yes(!!v.play, '있음', '없음')],
+      ['평점', a.cnt ? `★${a.raw.toFixed(1)} <small>(${n(a.cnt)}건)</small>` : yes(false, '')],
+      ['최근 업데이트', esc(upd)],
+    ]) + `<p class="breakdown">점수 내역 · 앱 유무 ${pts(s.avail)}/30 · 평점 ${pts(s.rating)}/50 · 업데이트 ${pts(s.care)}/20</p>`;
+  },
+};
 const why = {
   app: '앱이 없는 곳',
   flat: '홈페이지 첫 화면에서 정액제 메뉴가 확인되지 않은 곳',
@@ -165,7 +180,7 @@ function catPage(c) {
 <span class="pos">${r}<small>위</small></span>
 ${icon(v, 52)}
 <div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
-<ul class="chips">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+${r <= 3 && detail[c] ? detail[c](v, s) : `<ul class="chips">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`}</div>
 <div class="act">${bar(s.total, '점')}${out(v)}</div>
 </li>`).join('\n');
   const body = `<section class="intro k-${c}">
