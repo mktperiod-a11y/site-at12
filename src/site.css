@@ -35,18 +35,35 @@ main{padding-bottom:56px}
 .intro h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
 .summary{color:var(--sub);font-size:17px;max-width:46em;margin:12px 0 0}
 
-/* 홈 타일 */
-.picks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.pick{--c:var(--key);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r);padding:18px 18px 14px;display:flex;flex-direction:column}
-.pick h2{font-size:19px}
-.pick h2 a{color:var(--ink);text-decoration:none}
-.pick ol{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
-.pick li{display:flex;align-items:center;gap:10px}
-.pick li a{color:var(--ink);font-weight:600;text-decoration:none;flex:1}
-.pick li b{color:var(--c);font-variant-numeric:tabular-nums}
-.pick .pos{width:20px;font-weight:700;color:var(--sub);text-align:center}
-.pick li:first-child .pos{color:var(--c)}
-.all-link{margin-top:auto;font-size:14px;font-weight:600;color:var(--c);text-decoration:none;padding:6px 0;min-height:44px;display:flex;align-items:center}
+/* 홈: 보고서 표지 */
+.cover{border-bottom:2px solid var(--ink);margin-bottom:34px}
+.doc-label{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--sub)}
+.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.doc-meta div{padding:9px 12px 9px 0}
+.doc-meta dt{font-size:12px;color:var(--sub)}
+.doc-meta dd{margin:0;font-size:15px;font-weight:600}
+
+/* 홈: 쓰임새별 메모(포스트잇) */
+.notes{display:grid;gap:26px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));padding:6px 4px}
+.note{position:relative;background:var(--paper);padding:26px 18px 12px;display:flex;flex-direction:column;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 16px -10px rgba(60,45,20,.35);transform:rotate(var(--tilt))}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:76px;height:20px;margin-left:-38px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.n1{--paper:#fff3b0;--tilt:-1.2deg}.n2{--paper:#fde3cf;--tilt:.9deg}.n3{--paper:#e3f0d6;--tilt:-.6deg}.n4{--paper:#dfeaf5;--tilt:1.1deg}
+.note h2{font-size:19px}
+.note h2 a{color:var(--ink);text-decoration:none}
+.note ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(0,0,0,.12)}
+.note li{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,.08)}
+.note li a{color:var(--ink);font-weight:600;text-decoration:none;flex:1}
+.note li b{font-variant-numeric:tabular-nums}
+.note .pos{width:20px;font-weight:700;color:#5b5446;text-align:center}
+.all-link{margin-top:auto;font-size:14px;font-weight:600;color:#4a4436;text-decoration:none;padding:6px 0;min-height:44px;display:flex;align-items:center}
+.all-link:hover,.note h2 a:hover,.note li a:hover{text-decoration:underline}
+
+/* 홈: 보고서 표 */
+.sheet>h2{border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sheet .scroll-x{background:#fff;border-radius:4px}
+.grid-cmp img.mark{display:block;max-width:none}
+.grid-cmp th[scope=row]{min-width:140px}
+.mark-text{font-weight:600}
 .k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-easy{--c:var(--easy)}
 .intro[class*=k-] .stamp{color:var(--c)}
 
@@ -115,9 +132,8 @@ main{padding-bottom:56px}
 .site-end p{margin:4px 0}
 .initial.s36{width:36px;height:36px}.initial.s48{width:48px;height:48px}.initial.s52{width:52px;height:52px}.initial.s64{width:64px;height:64px}
 /* 터치 영역 44px 이상 */
-.pick h2 a,.sect>h2 a,.pick li a,.grid-cmp a,.trail a,.entry h2 a,.standings a,.info td a,.method p a,.missing a{display:inline-flex;align-items:center;min-height:44px}
+.note h2 a,.sect>h2 a,.note li a,.grid-cmp a,.trail a,.entry h2 a,.standings a,.info td a,.method p a,.missing a{display:inline-flex;align-items:center;min-height:44px}
 .jump{min-height:44px;display:inline-flex;align-items:center}
-.pick ol{gap:2px}
 /* 좁은 화면: 순위·아이콘·이름을 한 줄에, 근거는 카드 전체 폭으로 */
 @media(max-width:479px){
 .entry{grid-template-columns:auto auto 1fr;padding:14px}

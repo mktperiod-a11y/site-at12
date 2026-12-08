@@ -1,0 +1,93 @@
+{
+ "_note": "업체 공식 사이트 머리글의 가로 로고 원본 주소. 확인일 이후 업체가 로고를 바꾸면 주소를 고치고 npm run wordmarks를 다시 돌린다.",
+ "checkedAt": "2026-12-08",
+ "src": {
+  "ondisk": "https://image.ondisk.co.kr/new/pc/image/layout/logo.jpg",
+  "kdisk": "https://webimage.kdisk.co.kr/images/layout/new_20150803/logo.gif",
+  "filebogo": "https://wimg.filebogo.com/images_bogo/common/logo.png",
+  "yesfile": "https://www.yesfile.com/img/main/top_logo.png",
+  "wedisk": "https://www.wedisk.co.kr/common/html/2017_mobile/images/top_logo.png",
+  "filenori": "https://www.filenori.com/common/images/common/logo/logo.gif",
+  "filekuki": "https://www.filekuki.com/kuki/img/kkr_logo_01_k.png",
+  "filesun": "https://img.filesun.com/common/header/logo/sun_logo200x72v4.png",
+  "filejo": "https://wimg.filejo.com/top/logo.gif",
+  "filemong": "https://filemong.com/design/img/logo_red.png",
+  "filemaru": "https://www.filemaru.com/img/sub/logo.gif",
+  "ssadafile": "https://ssadafile.com/img/common/logo.png",
+  "filecity": "https://www.filecity.co.kr/img/logo2.png",
+  "todisk": "https://himg.todisk.com/main/data/2026/11/11/logo/pc_logo_1794383369lSXFea545336.jpg",
+  "filestar": "https://filestar.co.kr/_static/web/images/common/logo_new.png",
+  "geniefile": "https://geniefile.com/design/img/header/logo.png",
+  "bigfile": "https://www.bigfile.co.kr/_template/service/images/common/2026/bigfile_logo.png"
+ },
+ "size": {
+  "ondisk": [
+   137,
+   54
+  ],
+  "kdisk": [
+   142,
+   43
+  ],
+  "filebogo": [
+   217,
+   54
+  ],
+  "yesfile": [
+   179,
+   35
+  ],
+  "wedisk": [
+   210,
+   80
+  ],
+  "filenori": [
+   161,
+   42
+  ],
+  "filekuki": [
+   250,
+   56
+  ],
+  "filesun": [
+   200,
+   71
+  ],
+  "filejo": [
+   204,
+   57
+  ],
+  "filemong": [
+   220,
+   46
+  ],
+  "filemaru": [
+   126,
+   33
+  ],
+  "ssadafile": [
+   133,
+   49
+  ],
+  "filecity": [
+   150,
+   30
+  ],
+  "todisk": [
+   170,
+   71
+  ],
+  "filestar": [
+   170,
+   32
+  ],
+  "geniefile": [
+   360,
+   84
+  ],
+  "bigfile": [
+   130,
+   45
+  ]
+ }
+}

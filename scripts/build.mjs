@@ -49,6 +49,14 @@ const iconFile = (id) => ['png', 'jpg'].map((e) => `icon/${id}.${e}`).find((f) =
 const icon = (v, s = 48) => iconFile(v.id)
   ? `<img class="appicon" src="/${iconFile(v.id)}" width="${s}" height="${s}" alt="" loading="lazy">`
   : `<span class="appicon initial s${s}" aria-hidden="true">${esc(v.name[0])}</span>`;
+const marks = existsSync('data/wordmarks.json') ? (await read('data/wordmarks.json')).size || {} : {};
+// 업체 가로 로고: 원본 비율 그대로 높이 28px(너비 112px 넘으면 너비에 맞춤)로 보여 준다. 파일이 없으면 이름 글자.
+const wordmark = (v) => {
+  const sz = marks[v.id];
+  if (!sz || !existsSync(`src/wordmark/${v.id}.png`)) return `<span class="mark-text">${esc(v.name)}</span>`;
+  const k = Math.min(28 / sz[1], 112 / sz[0]);
+  return `<img class="mark" src="/wordmark/${v.id}.png" width="${Math.round(sz[0] * k)}" height="${Math.round(sz[1] * k)}" alt="${esc(v.name)}" loading="lazy">`;
+};
 const out = (v, label = '홈페이지') => `<a class="visit" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
 const bar = (t) => `<span class="meter" aria-label="${t}점"><b>${t}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
@@ -182,7 +190,7 @@ const formula = {
 // ---------- 홈 ----------
 function home() {
   const P = cfg.pages.home;
-  const tiles = CATS.map((c) => `<section class="pick k-${c}">
+  const tiles = CATS.map((c, i) => `<section class="note n${i + 1}">
 <h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
@@ -193,14 +201,15 @@ function home() {
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x"><table class="grid-cmp"><caption>업체별 쓰임새 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">고객센터</th></tr></thead>
-<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${esc(v.name)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
-  const body = `<section class="intro">
-<p class="stamp">${Y}년 ${M}월 · 매주 갱신</p>
+<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
+  const body = `<section class="intro cover">
+<p class="doc-label">${esc(cfg.name)} · ${Y}년 ${M}월</p>
+<dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓 공개 정보</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
 <p class="summary">${esc(P.desc)}</p>
 </section>
-<div class="picks">${tiles}</div>
-<section class="sect"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.</p>${table}</section>
+<div class="notes">${tiles}</div>
+<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.</p>${table}</section>
 <section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
 <p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });

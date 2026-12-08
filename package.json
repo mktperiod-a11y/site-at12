@@ -6,6 +6,7 @@
     "collect": "node scripts/fetch-stores.mjs && node scripts/fetch-icons.mjs && node scripts/check-sites.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "favicons": "node scripts/make-favicons.mjs"
+    "favicons": "node scripts/make-favicons.mjs",
+    "wordmarks": "node scripts/fetch-wordmarks.mjs"
   }
 }

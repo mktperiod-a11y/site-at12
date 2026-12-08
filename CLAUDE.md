@@ -33,13 +33,15 @@
 - `data/stores.json`: 스토어 수집 결과(아이폰·안드로이드, 실패 목록 포함)
 - `data/excluded.json`: 싣지 않는 업체(한글명·영문 id·도메인). 업체 목록에 들어가면 빌드가 멈춘다.
 - `data/sites.json`: 홈페이지 확인 결과
+- `data/wordmarks.json`: 업체 공식 사이트 머리글 가로 로고의 원본 주소·확인일·크기(홈 비교표에 씀)
 - `scripts/fetch-stores.mjs`: 스토어 수집 / `scripts/fetch-icons.mjs`: 앱 아이콘 192px → `src/icon/`(메타데이터 제거)
 - `scripts/lib/strip.mjs`: PNG·JPEG 메타데이터 제거(외부 패키지 없이)
 - `scripts/make-favicons.mjs`: `src/favicon.svg`로 ico(16·32·48)·192 PNG·apple-touch-icon 생성. 심벌을 바꾼 뒤 로컬에서만 돌린다(Playwright 필요).
+- `scripts/fetch-wordmarks.mjs`: 가로 로고를 받아 `src/wordmark/<id>.png`로 저장. 로고 그림은 자르지 않고 바깥 빈 여백만 덜며, PNG로 다시 그려 메타데이터를 없앤다. 로고를 바꿀 때만 로컬에서 돌린다(Playwright 필요).
 - `scripts/check-sites.mjs`: 홈페이지 확인. 프레임·이동 스크립트를 따라가고 쿠키를 이어 보낸다.
 - `scripts/lib/extract.mjs`: 홈페이지 글에서 서비스 정보 뽑기
 - `scripts/build.mjs`: `_site/`에 정적 페이지 생성. 페이지 안 링크는 `/`로 시작하게 쓰면 배포 주소에 맞춰 바뀐다.
-- `src/`: CSS, `type/` 글꼴(Pretendard, OFL), 파비콘 4종, `icon/` 앱 아이콘
+- `src/`: CSS, `type/` 글꼴(Pretendard, OFL), 파비콘 4종, `icon/` 앱 아이콘, `wordmark/` 업체 가로 로고
 - 점수 막대 폭은 빌드가 `.meter i.w0`~`w100` 규칙을 CSS에 덧붙여 처리한다.
 
 ## 화면 검사
@@ -48,6 +50,7 @@
 ## 명령
 - `npm run collect`: 스토어 수집 + 아이콘 + 홈페이지 확인
 - `npm run favicons`: 파비콘 다시 만들기
+- `npm run wordmarks`: 업체 가로 로고 다시 받기(`data/wordmarks.json` 주소 기준)
 - `npm run build`: 사이트 생성(미리보기는 `_site/`)
 - `npm test`: 검사(추출·점수, 제외 업체 문자열·파일 이름, 끊긴 링크, 파비콘 연결, 인라인 style). 검사는 `/p/` 경로로 다시 빌드하므로, 미리보기 전에는 `npm run build`를 다시 돌린다.
 
@@ -65,3 +68,4 @@
 - 업체가 홈페이지 구조를 바꾸면 정보를 잘못 읽거나 못 읽을 수 있다. 수집 뒤 `data/sites.json` 변화를 훑어본다.
 - 파일쿠키 상담 시간은 저작권 책임자 안내 줄에서 읽힌다(번호는 고객센터와 같음).
 - 파일시티 구글 플레이 앱 주소가 404를 낸다(지난 값 유지 중).
+- 투디스크 머리글 로고는 지금 겨울 행사판(눈사람)이다. 행사가 끝나면 `data/wordmarks.json` 주소를 고치고 `npm run wordmarks`를 돌린다.
