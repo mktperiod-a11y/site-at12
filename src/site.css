@@ -35,12 +35,13 @@ main{padding-bottom:56px}
 .stamp{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--key)}
 .intro h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
 .summary{color:var(--sub);font-size:17px;max-width:46em;margin:12px 0 0}
-/* 홈 소개: 문장마다 줄을 나누고, 긴 문장은 두 줄 길이를 고르게(한두 단어만 남지 않게) */
 .cover .summary{max-width:none}
-.summary .line{display:block;text-wrap:balance}
 
 /* 홈: 보고서 표지 */
-.cover{border-bottom:2px solid var(--ink);margin-bottom:34px}
+.cover{padding-bottom:18px}
+.cover h1{font-size:clamp(22px,3.6vw,28px)}
+.cover .summary{font-size:16px;margin-top:8px;text-wrap:balance}
+@media(max-width:599px){.cover{padding-top:18px;padding-bottom:14px}.cover .doc-label{margin-bottom:8px}.cover .doc-meta{margin-bottom:14px;grid-template-columns:auto auto 1fr auto;gap:0 14px}.cover .doc-meta div{padding:6px 0}.cover .doc-meta dt{font-size:11px}.cover .doc-meta dd{font-size:12px}}
 .doc-label{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--sub)}
 .doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .doc-meta div{padding:9px 12px 9px 0}
