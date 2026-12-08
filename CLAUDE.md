@@ -5,7 +5,7 @@
 ## 사이트가 하는 일
 - 웹하드를 **쓰임새별**로 순위 매긴다: 휴대폰 앱(`/app/`), 정액제(`/flat/`), 고객센터(`/support/`), 간편 가입(`/easy/`).
 - 업체별 페이지(`/w/<id>/`)에 고객센터 번호·상담 시간·정액제·간편 로그인·앱 평점을 정리한다.
-- 일반 "웹하드 순위"는 다른 사이트(site-wp11)가 다룬다. 이 사이트는 검색어가 겹치지 않도록 쓰임새별 순위에 집중한다.
+- 일반 "웹하드 순위"가 아니라 쓰임새별 순위에 집중한다(검색어가 겹치지 않게).
 
 ## 원칙 (꼭 지킬 것)
 1. **콘텐츠 양은 순위에 넣지 않는다.** 자료 수, 최신 영화·드라마가 많은지, 카테고리별 자료 개수, 업체 홍보 문구 속 콘텐츠 내용으로 순위를 매기지 않는다. 웹하드 자료 상당수가 권리자와 제휴하지 않은 자료라서, 이런 기준은 불법 자료가 많은 곳을 추천하는 셈이 된다.
@@ -13,7 +13,10 @@
 3. 모든 근거는 **누구나 확인할 수 있는 공개 정보**여야 한다(업체 홈페이지 첫 화면, App Store 조회 API, Google Play 공개 페이지). 근거 없는 순위나 평가를 지어내지 않는다.
 4. 점수 산식은 `/criteria/` 페이지와 각 순위 페이지 아래에 **그대로 공개**한다. 산식을 바꾸면 공개 문구(`scripts/build.mjs`의 `formula`)도 같이 바꾼다.
 5. 확인하지 못한 항목은 "없음"이 아니라 **"확인 안 됨"**으로 표시한다.
-6. 사이트 이름·로고 옆 문구·페이지 제목은 코드에 고정하지 않고 `data/site.json`에서만 정한다. 도메인도 코드에 넣지 않는다(배포 단계가 주는 주소를 쓴다).
+6. 사이트 이름·로고 옆 문구·페이지 제목은 코드에 고정하지 않고 `data/site.json`에서만 정한다. 도메인도 코드에 넣지 않는다(배포 단계가 주는 주소를 쓴다). CNAME 파일을 만들지 않는다.
+7. 다른 운영 사이트의 이름·주소·링크, 개인 정보, 계정 정보를 소스·결과물·커밋에 넣지 않는다. 다른 사이트의 문구·클래스·파일 구조를 복사하지 않는다.
+8. 커밋 메시지에 세션 링크나 도구 서명(Co-Authored-By 등)을 넣지 않는다. 커밋 신원은 소유자가 정한 비공개 주소를 쓴다.
+9. 외부 스크립트·분석·광고·폼·외부 글꼴·CDN을 쓰지 않는다. 인라인 style·script도 쓰지 않는다(CSP `default-src 'none'`).
 
 ## 점수 (각 100점)
 `scripts/lib/score.mjs`
@@ -27,19 +30,26 @@
 - 의존성 없는 Node 22 ES 모듈(`.mjs`). 외부 패키지를 추가하지 않는다.
 - `data/vendors.json`: 업체 목록(id, 이름, PC·모바일 주소, `iosAppId`, `playId`)
 - `data/site.json`: 사이트 이름, 로고 옆 문구, 페이지별 제목·설명·메뉴 이름
-- `data/appstore.json`, `data/play.json`: 스토어 수집 결과
+- `data/stores.json`: 스토어 수집 결과(아이폰·안드로이드, 실패 목록 포함)
+- `data/excluded.json`: 싣지 않는 업체(한글명·영문 id·도메인). 업체 목록에 들어가면 빌드가 멈춘다.
 - `data/sites.json`: 홈페이지 확인 결과
-- `scripts/collect.mjs`: 스토어 수집 / `scripts/images.mjs`: 스토어 앱 아이콘 → `src/logo/`
+- `scripts/fetch-stores.mjs`: 스토어 수집 / `scripts/fetch-icons.mjs`: 앱 아이콘 192px → `src/icon/`(메타데이터 제거)
+- `scripts/lib/strip.mjs`: PNG·JPEG 메타데이터 제거(외부 패키지 없이)
+- `scripts/make-favicons.mjs`: `src/favicon.svg`로 ico(16·32·48)·192 PNG·apple-touch-icon 생성. 심벌을 바꾼 뒤 로컬에서만 돌린다(Playwright 필요).
 - `scripts/check-sites.mjs`: 홈페이지 확인. 프레임·이동 스크립트를 따라가고 쿠키를 이어 보낸다.
 - `scripts/lib/extract.mjs`: 홈페이지 글에서 서비스 정보 뽑기
 - `scripts/build.mjs`: `_site/`에 정적 페이지 생성. 페이지 안 링크는 `/`로 시작하게 쓰면 배포 주소에 맞춰 바뀐다.
-- `src/`: CSS, 폰트(Pretendard, OFL), 파비콘, 로고
-- 페이지에 스크립트를 넣지 않는다(CSP `script-src 'none'`).
+- `src/`: CSS, `type/` 글꼴(Pretendard, OFL), 파비콘 4종, `icon/` 앱 아이콘
+- 점수 막대 폭은 빌드가 `.meter i.w0`~`w100` 규칙을 CSS에 덧붙여 처리한다.
+
+## 화면 검사
+- 320·360·390·600·768·1024·1440px에서 가로 스크롤·깨진 이미지·콘솔(CSP) 오류가 없어야 하고, 링크·버튼 터치 영역은 44px 이상이다.
 
 ## 명령
-- `npm run collect`: 스토어 수집 + 홈페이지 확인
+- `npm run collect`: 스토어 수집 + 아이콘 + 홈페이지 확인
+- `npm run favicons`: 파비콘 다시 만들기
 - `npm run build`: 사이트 생성(미리보기는 `_site/`)
-- `npm test`: 검사. 검사는 `/p/` 경로로 다시 빌드하므로, 미리보기 전에는 `npm run build`를 다시 돌린다.
+- `npm test`: 검사(추출·점수, 제외 업체 문자열·파일 이름, 끊긴 링크, 파비콘 연결, 인라인 style). 검사는 `/p/` 경로로 다시 빌드하므로, 미리보기 전에는 `npm run build`를 다시 돌린다.
 
 ## 배포와 갱신
 - `main`에 올리면 GitHub Actions(`.github/workflows/deploy.yml`)가 검사 → 빌드 → GitHub Pages 배포를 한다.
@@ -47,9 +57,9 @@
 - 도메인은 저장소 Settings → Pages → Custom domain에서 연결한다.
 
 ## 업체 추가·변경
-- `data/vendors.json`에 추가하고 `npm run collect`, `node scripts/images.mjs`, `npm run build`, `npm test` 순서로 돌린다.
+- `data/vendors.json`에 추가하고 `npm run collect`, `npm run build`, `npm test` 순서로 돌린다.
 - 앱 ID는 스토어 검색이나 업체 홈페이지의 "앱 설치" 링크가 가리키는 곳에서 찾는다(위디스크는 홈페이지 설치 링크가 구글 플레이로 이어진다).
-- 제외한 업체: 티플(접속 시 피디팝으로 넘어감).
+- 싣지 않는 업체는 `data/excluded.json`에 있다. 티플은 접속하면 제외 업체 쪽 주소로 넘어가서 목록에 넣지 않았다(소유자 확인 대기).
 
 ## 알려진 한계
 - 업체가 홈페이지 구조를 바꾸면 정보를 잘못 읽거나 못 읽을 수 있다. 수집 뒤 `data/sites.json` 변화를 훑어본다.

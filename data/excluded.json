@@ -1,0 +1,6 @@
+{
+ "_note": "싣지 않는 업체. 업체 목록·결과물·자산 파일 이름에 아래 문자열이 나오면 빌드와 검사가 멈춘다.",
+ "names": ["미투디스크", "파일캐스트", "파일이즈", "애플파일", "스마트파일", "피디팝", "꿀파일"],
+ "ids": ["me2disk", "filecast", "fileis", "applefile", "smartfile", "pdpop", "ggulfile"],
+ "domains": ["me2disk.com", "filecast.co.kr", "fileis.com", "applefile.com", "smartfile.co.kr", "pdpop.com", "ggulfile.com"]
+}

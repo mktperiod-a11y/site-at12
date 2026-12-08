@@ -39,16 +39,49 @@ test('평가가 적은 앱은 보정된다', () => {
   assert.ok(many > few);
 });
 
-test('빌드: 제외 업체 없음, 내부 링크가 모두 실제 파일로 이어짐', () => {
+const walk = (d) => readdirSync(d, { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+const ex = JSON.parse(readFileSync('data/excluded.json', 'utf8'));
+const banned = [...ex.names, ...ex.ids, ...ex.domains];
+
+test('빌드 결과: 제외 업체 문자열 없음, 링크가 실제 파일로 이어짐, 파비콘 4종 연결', () => {
   execFileSync('node', ['scripts/build.mjs', '--base-url', 'https://example.invalid/p']);
-  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);
-  for (const f of walk('_site')) {
-    const h = readFileSync(f, 'utf8');
-    for (const b of ['티플', '피디팝']) assert.ok(!h.includes(b), `${f}: ${b}`);
-    for (const [, href] of h.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
-      assert.ok(href.startsWith('/p/'), `${f}: 경로 접두사 ${href}`);
+  const files = walk('_site');
+  for (const icon of ['favicon.ico', 'favicon.svg', 'favicon-192.png', 'apple-touch-icon.png']) {
+    assert.ok(existsSync(`_site/${icon}`), `${icon} 없음`);
+  }
+  for (const f of files) {
+    const at = f.slice(6);
+    for (const b of banned) assert.ok(!at.includes(b), `파일 이름에 제외 업체: ${at}`);
+    if (!/\.(html|xml|txt|css)$/.test(f)) continue;
+    const text = readFileSync(f, 'utf8');
+    const found = banned.filter((b) => text.includes(b)).length;
+    assert.strictEqual(found, 0, `${at}: 제외 업체 문자열 ${found}종`);
+    if (!f.endsWith('.html')) continue;
+    assert.ok(!/ style="/.test(text), `${at}: 인라인 style`);
+    for (const rel of ['favicon.ico', 'favicon.svg', 'favicon-192.png', 'apple-touch-icon.png']) {
+      assert.ok(text.includes(`href="/p/${rel}"`), `${at}: ${rel} 링크 없음`);
+    }
+    for (const [, href] of text.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
+      assert.ok(href.startsWith('/p/'), `${at}: 경로 접두사 ${href}`);
       const local = '_site' + href.slice(2);
-      assert.ok(existsSync(local.endsWith('/') ? local + 'index.html' : local), `${f}: 끊긴 링크 ${href}`);
+      assert.ok(existsSync(local.endsWith('/') ? local + 'index.html' : local), `${at}: 끊긴 링크 ${href}`);
     }
   }
+});
+
+test('업체 목록과 자산에 제외 업체 없음', () => {
+  const list = readFileSync('data/vendors.json', 'utf8');
+  assert.strictEqual(banned.filter((b) => list.includes(b)).length, 0);
+  for (const f of walk('src')) assert.ok(!banned.some((b) => f.includes(b)), `자산 파일 이름: ${f}`);
+});
+
+test('제외 업체를 업체 목록에 넣으면 빌드가 멈춘다', async () => {
+  const { mkdtempSync, cpSync, writeFileSync } = await import('node:fs');
+  const dir = mkdtempSync('/tmp/excl-');
+  for (const d of ['data', 'scripts', 'src']) cpSync(d, `${dir}/${d}`, { recursive: true });
+  const v = JSON.parse(readFileSync('data/vendors.json', 'utf8'));
+  v.push({ id: ex.ids[0], name: 'x', url: 'https://example.invalid/' });
+  writeFileSync(`${dir}/data/vendors.json`, JSON.stringify(v));
+  assert.throws(() => execFileSync('node', ['scripts/build.mjs'], { cwd: dir, stdio: 'pipe' }));
 });
