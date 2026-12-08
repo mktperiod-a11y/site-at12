@@ -101,7 +101,8 @@ const facts = {
     return t;
   },
 };
-// 1~3위 카드: 쓰임새별로 정해진 칸(항상 같은 순서)과 점수 내역. 지금은 휴대폰 앱만.
+// 1~3위 카드: 쓰임새별로 정해진 칸(항상 같은 순서)과 점수 내역.
+// 홈페이지에서 못 찾은 항목은 "없음"이 아니라 "확인 안 됨"으로 쓴다(스토어 앱 유무만 "없음").
 const fieldList = (rows) => `<dl class="fields">${rows.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>`;
 const pts = (x) => (Number.isInteger(x) ? x : x.toFixed(1));
 const detail = {
@@ -115,7 +116,38 @@ const detail = {
       ['최근 업데이트', esc(upd)],
     ]) + `<p class="breakdown">점수 내역 · 앱 유무 ${pts(s.avail)}/30 · 평점 ${pts(s.rating)}/50 · 업데이트 ${pts(s.care)}/20</p>`;
   },
+  flat: (v, s) => {
+    const sp = v.site.support || {};
+    return fieldList([
+      ['정액제 메뉴', yes(true, '있음')],
+      ['자동결제·충전', yes(v.site.features.autoPay, '안내 있음')],
+      ['앱', v.ios || v.play ? esc([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·')) : yes(false, '', '없음')],
+      ['상담 시간', shortHours(sp)],
+    ]) + `<p class="breakdown">점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.nav)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20</p>`;
+  },
+  support: (v, s) => {
+    const sp = v.site.support || {};
+    return fieldList([
+      ['대표번호', sp.phone ? esc(sp.phone) : yes(false, '')],
+      ['상담 시간', shortHours(sp)],
+      ['점심시간', sp.lunch ? `${hh(sp.lunch[0])}~${hh(sp.lunch[1])}` : yes(false, '')],
+      ['1:1 문의', yes(v.site.features?.online24, '24시간·연중무휴')],
+    ]) + `<p class="breakdown">점수 내역 · 대표번호 ${pts(s.phone)}/25 · 시간 안내 ${pts(s.stated)}/15 · 상담 시간 길이 ${pts(s.long)}/35 · 1:1 문의 ${pts(s.online)}/25</p>`;
+  },
+  easy: (v, s) => {
+    const f = v.site.features || {};
+    return fieldList([
+      ['SNS 로그인', yes(f.snsLogin, '있음')],
+      ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음')],
+      ['모바일 웹', yes(!!v.mobileUrl, '있음')],
+      ['스토어 앱', yes(!!(v.ios || v.play), '있음', '없음')],
+    ]) + `<p class="breakdown">점수 내역 · SNS ${pts(s.sns)}/35 · 휴대폰 번호 ${pts(s.phone)}/15 · 모바일 웹 ${pts(s.web)}/15 · 앱 ${pts(s.app)}/20 · 상담 안내 ${pts(s.help)}/15</p>`;
+  },
 };
+function shortHours(sp) {
+  if (!sp?.hours) return yes(false, '');
+  return `${sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
+}
 const why = {
   app: '앱이 없는 곳',
   flat: '홈페이지 첫 화면에서 정액제 메뉴가 확인되지 않은 곳',
