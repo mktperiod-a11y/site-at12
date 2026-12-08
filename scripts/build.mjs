@@ -190,7 +190,7 @@ const formula = {
 // ---------- 홈 ----------
 function home() {
   const P = cfg.pages.home;
-  const tiles = CATS.map((c) => `<section class="note">
+  const tiles = CATS.map((c) => `<section class="note k-${c}">
 <h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
