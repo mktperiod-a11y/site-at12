@@ -28,7 +28,7 @@ h1,h2,h3{line-height:1.3;margin:0}
 @media(max-width:559px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;gap:0}.tabs a{justify-content:center;padding:8px 4px;font-size:14px}}
 @media(min-width:900px){.tabs{flex:0 1 auto;margin-left:auto;padding-bottom:0}.masthead .frame{padding-bottom:0}}
 
-main{padding-bottom:56px}
+main.frame{padding-bottom:56px}
 .trail{font-size:14px;color:var(--sub);padding-top:18px}
 .trail a{color:var(--sub)}
 .intro{padding:36px 0 26px}
