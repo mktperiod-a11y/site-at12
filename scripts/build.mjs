@@ -161,31 +161,21 @@ function catPage(c) {
   const P = cfg.pages[c];
   const list = rank[c];
   const left = vendors.filter((v) => !posOf(c, v.id));
-  const gauge = (t) => `<span class="gauge" aria-hidden="true"><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
-  const factList = (v) => `<ul class="facts">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-  const podium = list.slice(0, 3).map(({ v, s, rank: r }) => `<li class="podium-card${r === 1 ? ' first' : ''}">
-<div class="podium-head"><p class="medal"><b>${r}</b>위</p>${icon(v, 52)}<h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2><p class="score"><b>${s.total}</b>점</p></div>
-${gauge(s.total)}
-${factList(v)}
-${out(v, `${esc(v.name)} 홈페이지`)}
+  const rows = list.map(({ v, s, rank: r }) => `<li class="entry${r === 1 ? ' top1' : ''}">
+<span class="pos">${r}</span>
+${icon(v, 52)}
+<div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
+<ul class="chips">${facts[c](v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="act">${bar(s.total)}${out(v)}</div>
 </li>`).join('\n');
-  const rest = list.slice(3).map(({ v, s, rank: r }) => `<li class="rank-row">
-<p class="medal"><b>${r}</b>위</p>${icon(v, 40)}
-<h3 class="rank-name"><a href="/w/${v.id}/">${esc(v.name)}</a></h3>
-<p class="facts-line">${facts[c](v).map(esc).join(' · ')}</p>
-<p class="score"><span><b>${s.total}</b>점</span>${gauge(s.total)}</p>
-${out(v)}
-</li>`).join('\n');
-  const body = `<section class="intro cover rank-cover k-${c}">
-<p class="doc-label">${esc(P.note || P.nav)} · ${Y}년 ${M}월 순위</p>
+  const body = `<section class="intro k-${c}">
+<p class="stamp">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
 <h1>${esc(P.h1)}</h1>
 <p class="summary">${esc(P.desc)}</p>
-<dl class="doc-meta"><div><dt>순위에 든 곳</dt><dd>${list.length}곳 / ${vendors.length}곳</dd></div><div><dt>점수</dt><dd>100점 만점</dd></div><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 </section>
-<ol class="podium k-${c}">${podium}</ol>
-${rest ? `<section class="sect ranking"><h2>4위부터</h2><ol class="rank-list" start="4">${rest}</ol></section>` : ''}
+<ol class="board k-${c}">${rows}</ol>
 ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}
-<section class="method"><h2>이렇게 매겼습니다</h2>${formula[c]}<p>점수가 같으면 업체 이름 가나다순입니다. <a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
+<section class="method"><h2>이렇게 매겼습니다</h2>${formula[c]}<p><a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
 }
@@ -201,7 +191,7 @@ const formula = {
 function home() {
   const P = cfg.pages.home;
   const tiles = CATS.map((c) => `<section class="note k-${c}">
-<h2><a href="/${c}/">${esc(cfg.pages[c].note || cfg.pages[c].h1)}</a></h2>
+<h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
 </section>`).join('\n');
@@ -285,7 +275,7 @@ for (const [f, html] of Object.entries(files)) {
   await mkdir(p.slice(0, p.lastIndexOf('/')), { recursive: true });
   await writeFile(p, html.replaceAll('href="/', `href="${ROOT}/`).replaceAll('src="/', `src="${ROOT}/`));
 }
-const widths = Array.from({ length: 101 }, (_, i) => `.meter i.w${i}::after,.gauge i.w${i}{width:${i}%}`).join('\n');
+const widths = Array.from({ length: 101 }, (_, i) => `.meter i.w${i}::after{width:${i}%}`).join('\n');
 await writeFile(`${OUT}/site.css`, (await readFile('src/site.css', 'utf8')) + '\n' + widths + '\n');
 await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((f) => `<url><loc>${BASE}/${f.replace(/index\.html$/, '')}</loc><lastmod>${ref}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
