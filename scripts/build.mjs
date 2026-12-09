@@ -34,7 +34,10 @@ const banned = [...excluded.names, ...excluded.ids, ...excluded.domains];
 const hit = vendorsRaw.filter((v) => banned.some((b) => [v.id, v.name, v.url, v.mobileUrl].join(' ').includes(b)));
 if (hit.length) throw new Error(`제외 업체가 업체 목록에 있음: ${hit.length}곳 (data/vendors.json)`);
 // 소유자가 직접 확인한 항목(data/confirmed.json)은 자동 수집 결과에 더한다: 확인된 것만 켜고, 끄지는 않는다.
-const confirmed = existsSync('data/confirmed.json') ? (await read('data/confirmed.json')).sites || {} : {};
+const confirmedData = existsSync('data/confirmed.json') ? await read('data/confirmed.json') : {};
+const confirmed = confirmedData.sites || {};
+// 직접 확인해 "없음"으로 정한 항목: 자동 수집이 찾으면 "있음"이 우선한다.
+const absent = (id, key) => (confirmedData.absent?.[key] || []).includes(id);
 const withConfirmed = (id, site) => {
   const c = confirmed[id];
   if (!c) return site;
@@ -310,7 +313,7 @@ function vendorPage(v) {
     ['정액제', yes(f.flatRate, '메뉴 있음')],
     ['자동결제·자동충전', yes(f.autoPay, '안내 있음')],
     ['SNS 간편 로그인', yes(f.snsLogin, '있음')],
-    ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음')],
+    ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음', absent(v.id, 'phoneLogin') ? '없음' : undefined)],
     ['모바일 웹', yes(!!v.mobileUrl, '있음', '없음')],
     ['아이폰 앱', v.ios ? `★${v.ios.rating.toFixed(1)} · 평가 ${n(v.ios.ratingCount)}건 · ${dot(v.ios.updated)} 업데이트` : '<span class="off">없음</span>'],
     ['안드로이드 앱', v.play ? `${v.play.rating != null ? `★${v.play.rating.toFixed(1)} · ` : ''}설치 ${inst(v.play.installs)}${v.play.updated ? ` · ${dot(v.play.updated)} 업데이트` : ''}` : '<span class="off">없음</span>'],
