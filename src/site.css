@@ -162,7 +162,7 @@ main:focus{outline:none}
 /* 업체 */
 .vendor-head{display:flex;align-items:center;gap:16px}
 .standings{list-style:none;padding:0!important;margin:0!important;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.standings li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--s);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.standings li{background:var(--card);border:2px solid var(--s);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
 .standings a{color:var(--ink);font-weight:600}
 .standings b{font-size:18px;color:var(--c)}
 .standings .meter,.standings small{grid-column:1/-1}
