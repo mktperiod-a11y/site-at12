@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { support, features, netHours } from '../scripts/lib/extract.mjs';
+import { support, features, netHours, toText } from '../scripts/lib/extract.mjs';
 import { support as supportScore, app } from '../scripts/lib/score.mjs';
 
 test('고객센터 번호·시간·점심을 읽는다', () => {
@@ -84,4 +84,14 @@ test('제외 업체를 업체 목록에 넣으면 빌드가 멈춘다', async ()
   v.push({ id: ex.ids[0], name: 'x', url: 'https://example.invalid/' });
   writeFileSync(`${dir}/data/vendors.json`, JSON.stringify(v));
   assert.throws(() => execFileSync('node', ['scripts/build.mjs'], { cwd: dir, stdio: 'pipe' }));
+});
+
+test('아이콘뿐인 SNS 로그인, 그림 메뉴의 대체 글, 다른 이름의 정액제·자동결제를 알아본다', () => {
+  const icon = '<a href="/auth/kakao"><img src="/img/k.png" alt=""></a>';
+  assert.equal(features(toText(icon), icon).snsLogin, true);
+  assert.equal(features('카카오톡 상담 채널 안내', '<a href="https://pf.kakao.com/_abc">상담</a>').snsLogin, false);
+  assert.equal(features(toText('<img src="m.gif" alt="정액관">')).flatRate, true);
+  assert.equal(features('30일 자유이용권 자동연장 할인').flatRate, true);
+  assert.equal(features('30일 자유이용권 자동연장 할인').autoPay, true);
+  assert.equal(features('이용권 무제한 이벤트').flatRate, false);
 });

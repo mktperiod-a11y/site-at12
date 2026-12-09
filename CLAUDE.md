@@ -40,7 +40,7 @@
 - `scripts/make-favicons.mjs`: `src/favicon.svg`로 ico(16·32·48)·192 PNG·apple-touch-icon 생성. 심벌을 바꾼 뒤 로컬에서만 돌린다(Playwright 필요).
 - `scripts/fetch-wordmarks.mjs`: 가로 로고를 받아 `src/wordmark/<id>.png`로 저장. 로고 그림은 자르지 않고 바깥 빈 여백만 덜며, PNG로 다시 그려 메타데이터를 없앤다. 로고를 바꿀 때만 로컬에서 돌린다(Playwright 필요).
 - `scripts/check-sites.mjs`: 홈페이지 확인. 프레임·이동 스크립트를 따라가고 쿠키를 이어 보낸다.
-- `scripts/lib/extract.mjs`: 홈페이지 글에서 서비스 정보 뽑기
+- `scripts/lib/extract.mjs`: 홈페이지 글에서 서비스 정보 뽑기. 그림 메뉴는 대체 글(alt)을 글자로 보고, SNS 로그인은 아이콘뿐인 버튼도 알아보도록 페이지 코드의 주소·이름표(kakao login 등)까지 본다. 정액제는 '자유이용권·월정액', 자동결제는 '자동연장·정기결제'도 같은 뜻으로 본다.
 - `scripts/build.mjs`: `_site/`에 정적 페이지 생성. 페이지 안 링크는 `/`로 시작하게 쓰면 배포 주소에 맞춰 바뀐다.
 - `src/`: CSS, `type/` 글꼴(Pretendard, OFL), 파비콘 4종, `icon/` 앱 아이콘, `wordmark/` 업체 가로 로고
 - 점수 막대 폭은 빌드가 `.meter i.w0`~`w100` 규칙을 CSS에 덧붙여 처리한다.

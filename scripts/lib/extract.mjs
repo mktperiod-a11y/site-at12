@@ -11,6 +11,8 @@ export function toText(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ')
+    // 글자 없이 그림으로 된 메뉴·버튼은 대체 글(alt)을 글자로 본다
+    .replace(/<img\b[^>]*?\balt=["']([^"']{1,40})["'][^>]*>/gi, ' $1 ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ');
@@ -53,11 +55,16 @@ export function support(text) {
   return { phone, hours, lunch, weekdayOnly };
 }
 
-export function features(text) {
+// 로그인 버튼이 글자 없이 아이콘뿐인 곳이 많아, SNS 로그인은 페이지 코드의 주소·이름표(kakao login, sns_naver 등)도 본다.
+const SNS_NAME = '(?:kakao|naver|apple|google|facebook)', SNS_ACT = '(?:login|signin|sign_in|oauth|sns|join|auth)';
+const SNS_CODE = new RegExp(`${SNS_NAME}[\\w./?=&-]{0,30}${SNS_ACT}|${SNS_ACT}[\\w./?=&-]{0,30}${SNS_NAME}`, 'i');
+
+export function features(text, html = '') {
   return {
-    flatRate: /정액제|정액관|정액권/.test(text),
-    autoPay: /자동결제|자동충전/.test(text),
-    snsLogin: /카카오(?:톡)?\s*(?:로|계정으로)?\s*(?:시작|로그인)|네이버\s*(?:로|계정으로)?\s*(?:시작|로그인)|SNS\s*(?:계정|간편)/.test(text),
+    flatRate: /정액제|정액관|정액권|월정액|자유이용권/.test(text),
+    autoPay: /자동결제|자동충전|자동연장|정기결제/.test(text),
+    snsLogin: /카카오(?:톡)?\s*(?:로|계정으로)?\s*(?:시작|로그인)|네이버\s*(?:로|계정으로)?\s*(?:시작|로그인)|SNS\s*(?:계정|간편)/.test(text)
+      || SNS_CODE.test(html.replace(/<!--[\s\S]*?-->/g, '')),
     phoneLogin: /휴대폰\s*번호로\s*로그인/.test(text),
     online24: /(1:1|채팅|카톡)[^0-9]{0,20}(24시간|연중무휴)|(24시간|연중무휴)[^0-9]{0,12}(1:1|문의)|1:1\s*문의\s*24시/.test(text),
   };

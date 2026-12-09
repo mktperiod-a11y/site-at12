@@ -39,18 +39,20 @@ async function grab(url, ua) {
 
 const sites = {};
 for (const v of vendors) {
-  let text = '', reached = 0;
+  let text = '', raw = '', reached = 0;
   for (const [k, url] of [['pc', v.url], ['m', v.mobileUrl]]) {
     if (!url) continue;
     try {
-      text += ' || ' + toText(await grab(url, UA[k]));
+      const html = await grab(url, UA[k]);
+      raw += html;
+      text += ' || ' + toText(html);
       reached++;
     } catch (e) { console.warn(`${v.id} ${k}: ${e.message}`); }
   }
   if (!reached) { if (prev[v.id]) sites[v.id] = prev[v.id]; console.warn(`${v.id}: 접속 실패, 지난 기록 유지`); continue; }
   const readable = text.length > 400;
   sites[v.id] = readable
-    ? { readable, support: support(text), features: features(text), checkedAt: today }
+    ? { readable, support: support(text), features: features(text, raw), checkedAt: today }
     : { readable, support: null, features: null, checkedAt: today };
   console.log(v.id, readable ? '확인' : '읽을 내용 없음');
 }
