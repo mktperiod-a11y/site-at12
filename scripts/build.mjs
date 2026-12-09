@@ -250,7 +250,7 @@ ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${
 
 // 사이트에는 무엇을 보는지만 밝히고, 배점·계산식은 싣지 않는다(소유자 결정).
 const formula = {
-  app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점(평가 수가 적으면 덜 반영)</li><li>앱이 최근에 업데이트됐는지</li></ul>',
+  app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점</li><li>앱이 최근에 업데이트됐는지</li></ul>',
   flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.short)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
   support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
   popular: '<ul><li>안드로이드 앱 설치 수</li><li>업체 이름 검색 관심도</li></ul>',
@@ -321,7 +321,7 @@ function criteria() {
   const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 아래 네 곳의 공개 정보를 매주 다시 확인합니다.</p></section>
 <section class="sect"><h2>자료 출처</h2><ul>
 <li><b>업체 홈페이지</b>: 고객센터 전화번호와 상담 시간, 1:1 문의, 정액제, 자동결제 안내. 로그인해야 보이는 화면은 운영자가 직접 확인해 반영합니다.</li>
-<li><b>구글 트렌드</b>: 업체 이름 검색 관심도(한국, 최근 3개월)</li>
+<li><b>구글 트렌드</b>: 업체 이름 검색 관심도</li>
 <li><b>App Store</b>: 아이폰 앱 유무, 평점, 평가 수, 업데이트 날짜</li>
 <li><b>Google Play</b>: 안드로이드 앱 유무, 평점, 평가 수, 설치 수, 업데이트 날짜</li></ul>
 <p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
