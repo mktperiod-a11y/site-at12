@@ -15,6 +15,7 @@
   "yesfile": { "features": { "autoPay": true }, "where": "충전샵 › 정액제 신청", "confirmedAt": "2026-12-09" },
   "filesun": { "features": { "autoPay": true }, "where": "충전샵 › 정액제 충전", "confirmedAt": "2026-12-09" },
   "filecity": { "features": { "autoPay": true }, "where": "충전샵 › 자유이용권", "confirmedAt": "2026-12-09" },
+  "filestar": { "features": { "autoPay": true }, "where": "포인트충전 › 30일 무제한 이용권", "confirmedAt": "2026-12-09" },
   "geniefile": { "features": { "flatRate": true }, "where": "내 정보 › 이용권", "confirmedAt": "2026-12-09" }
  }
 }
