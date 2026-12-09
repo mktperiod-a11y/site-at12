@@ -14,6 +14,7 @@
   "bigfile": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 이용 안내", "confirmedAt": "2026-12-09" },
   "yesfile": { "features": { "autoPay": true }, "where": "충전샵 › 정액제 신청", "confirmedAt": "2026-12-09" },
   "filesun": { "features": { "autoPay": true }, "where": "충전샵 › 정액제 충전", "confirmedAt": "2026-12-09" },
+  "filecity": { "features": { "autoPay": true }, "where": "충전샵 › 자유이용권", "confirmedAt": "2026-12-09" },
   "geniefile": { "features": { "flatRate": true }, "where": "내 정보 › 이용권", "confirmedAt": "2026-12-09" }
  }
 }
