@@ -142,8 +142,8 @@ const detail = {
     const sp = v.site.support || {};
     return { rows: [
       ['대표번호', sp.phone ? esc(sp.phone) : yes(false, '')],
-      ['상담 시간', shortHours(sp)],
-      ['점심시간', sp.lunch ? `${hh(sp.lunch[0])}~${hh(sp.lunch[1])}` : yes(false, '')],
+      ['상담 시간', shortHours(sp, false)],
+      ['상담 요일', !sp.hours ? yes(false, '') : allDay(sp) ? '연중무휴' : sp.weekdayOnly ? '평일' : sp.weekdayOnly === false ? '매일' : yes(false, '')],
       ['1:1 문의', yes(v.site.features?.online24, '24시간·연중무휴')],
     ], note: `점수 내역 · 대표번호 ${pts(s.phone)}/25 · 시간 안내 ${pts(s.stated)}/15 · 상담 시간 길이 ${pts(s.long)}/35 · 1:1 문의 ${pts(s.online)}/25`,
     };
@@ -158,10 +158,10 @@ const detail = {
     ] };
   },
 };
-function shortHours(sp) {
+function shortHours(sp, days = true) {
   if (!sp?.hours) return yes(false, '');
-  if (allDay(sp)) return '365일 24시간';
-  return `${sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
+  if (allDay(sp)) return days ? '365일 24시간' : '24시간';
+  return `${days && sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
 }
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, script = '' }) {
@@ -280,7 +280,7 @@ function home() {
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
-  const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="k-${c}"><span class="first"><b>1</b>위</span></td>` : `<td><b>${p.rank}</b>위</td>`; };
+  const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="first k-${c}"><b>1</b>위</td>` : `<td><b>${p.rank}</b>위</td>`; };
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
