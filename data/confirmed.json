@@ -11,6 +11,7 @@
   "todisk": { "support": { "hours": [10, 17], "weekdayOnly": true }, "where": "고객센터 안내", "confirmedAt": "2026-12-09" },
   "filenori": { "support": { "hours": [9, 18], "weekdayOnly": true }, "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 안내 · 충전샵 › 자유이용권", "confirmedAt": "2026-12-09" },
   "filekuki": { "features": { "flatRate": true }, "where": "모바일 월 구독 이용권 안내", "confirmedAt": "2026-12-09" },
-  "bigfile": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 이용 안내", "confirmedAt": "2026-12-09" }
+  "bigfile": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 이용 안내", "confirmedAt": "2026-12-09" },
+  "geniefile": { "features": { "flatRate": true }, "where": "내 정보 › 이용권", "confirmedAt": "2026-12-09" }
  }
 }
