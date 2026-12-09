@@ -135,11 +135,11 @@ main:focus{outline:none}
 .entry:not(.slim) .act{flex-wrap:wrap}
 .entry:not(.slim) .btns{flex:1 1 100%}
 /* 4위부터: 같은 칸을 작게, 한 줄 카드 */
-.entry.slim{padding:8px 18px 16px}
+.entry.slim{padding:9px 18px 17px}
 .entry.slim .pos{font-size:20px}
 .entry.slim h2{font-size:17px}
 .fields.mini{border:0;background:none;margin:0}
-@media(min-width:720px){.entry.slim .fields.mini{margin-top:-8px}}
+@media(min-width:720px){.entry.slim .fields.mini{margin-top:-6px}}
 .fields.mini div{padding:0 12px 0 0;border:0}
 .fields.mini dt{font-size:12px}
 .fields.mini dd{font-size:13px;font-weight:600}
