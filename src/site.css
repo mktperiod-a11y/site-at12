@@ -55,12 +55,13 @@ main.frame{padding-bottom:56px}
 .note{--tint:var(--card);--edge:var(--key)}
 .note li:first-child .pos{width:22px;height:22px;line-height:22px;border-radius:50%;background:#9fe0c0;color:#3d2a1c;font-size:13px;margin-right:-4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.note{transition:transform .18s ease,box-shadow .18s ease}.note:hover,.note:focus-within{transform:scale(1.02);box-shadow:0 8px 18px -12px rgba(40,30,10,.35)}}
-.note h2{font-size:19px}
+.note h2{font-size:17px;display:flex;align-items:center;gap:8px}
+.note .glyph{flex:none;color:var(--key)}
 .note h2 a{color:var(--ink);text-decoration:none}
 .note ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(0,0,0,.12)}
 .note li{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,.08)}
-.note li a{color:var(--ink);font-weight:600;text-decoration:none;flex:1}
-.note li b{font-variant-numeric:tabular-nums}
+.note li a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;flex:1}
+.note li b{font-size:17px;font-variant-numeric:tabular-nums}
 .note .pos{flex:none;width:18px;text-align:center;font-weight:700;color:#5b5446;font-variant-numeric:tabular-nums}
 .all-link{margin-top:auto;font-size:14px;font-weight:600;color:#4a4436;text-decoration:none;padding:6px 0;min-height:44px;display:flex;align-items:center}
 .all-link:hover,.note h2 a:hover,.note li a:hover{text-decoration:underline}

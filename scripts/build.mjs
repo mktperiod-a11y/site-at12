@@ -261,8 +261,16 @@ const formula = {
 // ---------- 홈 ----------
 function home() {
   const P = cfg.pages.home;
+  // 카드 제목 앞 그림: 직접 그린 단순한 선 그림(업체 로고와 무관)
+  const glyph = {
+    popular: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14.200c2.500.300 4.500 2.400 4.500 5.300"/>',
+    app: '<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.200h2"/>',
+    flat: '<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 14.500h4"/>',
+    support: '<path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z"/><path d="M8.500 10h7"/>',
+  };
+  const pic = (c) => `<svg class="glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph[c].replaceAll('.500', '.5').replaceAll('.300', '.3').replaceAll('.700', '.7').replaceAll('.200', '.2')}</svg>`;
   const tiles = CATS.map((c) => `<section class="note k-${c}">
-<h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
+<h2>${pic(c)}<a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
