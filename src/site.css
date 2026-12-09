@@ -147,6 +147,9 @@ main:focus{outline:none}
 .visit:hover{border-color:var(--ink)}
 .visit.go{background:var(--key);border-color:var(--key);color:#fff}
 .visit.go:hover{background:#573a24;border-color:#573a24}
+.board .visit.go{background:var(--c);border-color:var(--c)}
+.board.k-support .visit.go{background:#a8480f;border-color:#a8480f}
+.board .visit.go:hover{filter:brightness(.88)}
 .missing,.method{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .missing p{margin:0;color:var(--sub)}
 .method ul,.sect ul{padding-left:20px;margin:8px 0}
