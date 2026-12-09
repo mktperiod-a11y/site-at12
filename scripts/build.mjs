@@ -221,8 +221,8 @@ function catPage(c) {
   const link = (href, label) => `<a class="visit" href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
   const buttons = (v) => {
     const b = [];
-    if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰 앱'));
-    if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드 앱'));
+    if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰')) ;
+    if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드'));
     const ph = v.site?.support?.phone;
     if (c === 'support' && ph) b.push(`<a class="visit" href="tel:${ph.replaceAll('-', '')}">전화 ${esc(ph)}</a>`);
     b.push(out(v));
