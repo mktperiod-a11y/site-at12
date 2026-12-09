@@ -338,6 +338,15 @@ for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
 const sitemap = Object.keys(files);
 files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">처음으로</a></p></section>' });
 
+// 없앤 주소로 들어온 사람을 새 주소로 보낸다(스크립트 없이 meta refresh). 사이트맵에는 넣지 않는다.
+const MOVED = { easy: 'popular' };
+for (const [from, to] of Object.entries(MOVED)) files[`${from}/index.html`] = `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=${BASE}/${to}/"><meta name="robots" content="noindex"><link rel="canonical" href="${BASE}/${to}/">
+<title>${esc(cfg.pages[to].nav)}로 옮겼습니다</title><link rel="stylesheet" href="/site.css"></head>
+<body><main class="frame"><section class="intro"><h1>주소가 바뀌었습니다</h1><p><a href="/${to}/">${esc(cfg.pages[to].nav)} 보기 ›</a></p></section></main></body></html>
+`;
+
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp('src', OUT, { recursive: true });
