@@ -255,10 +255,10 @@ ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${
 
 // 사이트에는 무엇을 보는지만 밝히고, 배점·계산식은 싣지 않는다(소유자 결정).
 const formula = {
-  app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점</li><li>앱이 최근에 업데이트됐는지</li></ul>',
-  flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.short)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
-  support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
-  popular: '<ul><li>안드로이드 앱 설치 수</li><li>업체 이름 검색 관심도</li></ul>',
+  app: '<ul><li>휴대폰에서 쓸 수 있는 앱을 갖췄는지</li><li>이용자들이 스토어에 남긴 평가</li><li>앱이 꾸준히 관리되는지</li></ul>',
+  flat: `<ul><li>대상: 정액제를 운영하는 곳</li><li>앱 품질</li><li>${esc(cfg.pages.support.short)}</li><li>결제 편의</li></ul>`,
+  support: '<ul><li>고객센터에 연락할 수단</li><li>상담 운영 시간</li><li>이용자에게 안내와 소식을 꾸준히 전하는지</li></ul>',
+  popular: '<ul><li>앱 이용 규모</li><li>업체에 대한 검색 관심도</li></ul>',
 };
 
 // ---------- 홈 ----------
@@ -340,7 +340,7 @@ function criteria() {
 <li><b>Google Play</b>: 안드로이드 앱 유무, 평점, 평가 수, 설치 수, 업데이트 날짜</li></ul>
 <p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
 ${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
-<section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 업체 이름 가나다순입니다.</p></section>
+<section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 운영 상태와 업체 이름 순으로 정합니다.</p></section>
 <section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
 <p>홈페이지 첫 화면을 자동으로 읽을 수 없는 업체는 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
   return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });
