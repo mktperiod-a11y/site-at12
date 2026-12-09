@@ -1,0 +1,76 @@
+{
+ "collectedAt": "2026-12-09",
+ "source": "구글 트렌드(한국, 최근 3개월, 업체 이름 검색)",
+ "anchor": "ondisk",
+ "values": {
+  "ondisk": {
+   "index": 100,
+   "seenAt": "2026-12-09"
+  },
+  "kdisk": {
+   "index": 19.8,
+   "seenAt": "2026-12-09"
+  },
+  "filebogo": {
+   "index": 3.1,
+   "seenAt": "2026-12-09"
+  },
+  "yesfile": {
+   "index": 48.7,
+   "seenAt": "2026-12-09"
+  },
+  "wedisk": {
+   "index": 19.6,
+   "seenAt": "2026-12-09"
+  },
+  "filenori": {
+   "index": 18.2,
+   "seenAt": "2026-12-09"
+  },
+  "filekuki": {
+   "index": 5.7,
+   "seenAt": "2026-12-09"
+  },
+  "filesun": {
+   "index": 34.4,
+   "seenAt": "2026-12-09"
+  },
+  "filejo": {
+   "index": 45.4,
+   "seenAt": "2026-12-09"
+  },
+  "filemong": {
+   "index": 19.5,
+   "seenAt": "2026-12-09"
+  },
+  "filemaru": {
+   "index": 1.5,
+   "seenAt": "2026-12-09"
+  },
+  "ssadafile": {
+   "index": 1.8,
+   "seenAt": "2026-12-09"
+  },
+  "filecity": {
+   "index": 5.5,
+   "seenAt": "2026-12-09"
+  },
+  "todisk": {
+   "index": 8.2,
+   "seenAt": "2026-12-09"
+  },
+  "filestar": {
+   "index": 2,
+   "seenAt": "2026-12-09"
+  },
+  "geniefile": {
+   "index": 4,
+   "seenAt": "2026-12-09"
+  },
+  "bigfile": {
+   "index": 15.9,
+   "seenAt": "2026-12-09"
+  }
+ },
+ "failed": []
+}

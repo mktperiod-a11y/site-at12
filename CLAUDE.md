@@ -31,6 +31,7 @@
 - `data/vendors.json`: 업체 목록(id, 이름, PC·모바일 주소, `iosAppId`, `playId`)
 - `data/site.json`: 사이트 이름, 로고 옆 문구, 페이지별 제목·설명·메뉴 이름
 - `data/stores.json`: 스토어 수집 결과(아이폰·안드로이드, 실패 목록 포함)
+- `data/trends.json`: 업체 이름의 구글 검색 관심도(한국, 최근 3개월, 기준 업체=100). `scripts/fetch-trends.mjs`가 주간 수집 때 함께 받고, 받지 못한 업체는 지난 값을 그대로 둔다(`seenAt`이 실제로 받은 날). 아직 순위·화면에 쓰지 않는다.
 - `data/excluded.json`: 싣지 않는 업체(한글명·영문 id·도메인). 업체 목록에 들어가면 빌드가 멈춘다.
 - `data/sites.json`: 홈페이지 확인 결과
 - `data/confirmed.json`: 로그인 뒤 화면 등 자동 수집이 닿지 않는 곳에서 소유자가 직접 확인한 항목. 빌드가 자동 수집 결과에 더해 똑같이 표시한다. 자동 갱신되지 않으니 업체가 바꾸면 손으로 고친다.

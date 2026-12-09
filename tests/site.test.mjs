@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { support, features, netHours, toText } from '../scripts/lib/extract.mjs';
 import { support as supportScore, app } from '../scripts/lib/score.mjs';
+import { mergeTrends } from '../scripts/lib/trends.mjs';
 
 test('고객센터 번호·시간·점심을 읽는다', () => {
   const s = support('고객센터 1599-6227 상담시간 : 10:00~18:00 점심시간 : 12:30~13:30 주말 및 공휴일 휴무');
@@ -94,4 +95,16 @@ test('아이콘뿐인 SNS 로그인, 그림 메뉴의 대체 글, 다른 이름�
   assert.equal(features('30일 자유이용권 자동연장 할인').flatRate, true);
   assert.equal(features('30일 자유이용권 자동연장 할인').autoPay, true);
   assert.equal(features('이용권 무제한 이벤트').flatRate, false);
+});
+
+test('검색 관심도: 못 받은 업체는 지난 값을 그대로 둔다', () => {
+  const old = { collectedAt: '2026-12-01', values: { a: { index: 100, seenAt: '2026-12-01' }, b: { index: 40, seenAt: '2026-12-01' }, c: { index: 7, seenAt: '2026-12-01' } } };
+  const { out, got } = mergeTrends(old, [{ ids: ['a', 'b'], avg: [50, 10] }, { ids: ['a', 'c'], error: '응답 429' }], '2026-12-08', 'a');
+  assert.strictEqual(got, 1);
+  assert.deepStrictEqual(out.values.b, { index: 20, seenAt: '2026-12-08' });
+  assert.deepStrictEqual(out.values.c, { index: 7, seenAt: '2026-12-01' });
+  assert.strictEqual(out.failed.length, 1);
+  const all = mergeTrends(old, [{ ids: ['a', 'b'], error: 'x' }, { ids: ['a', 'c'], avg: [0, 3] }], '2026-12-08', 'a');
+  assert.deepStrictEqual(all.out.values, old.values);
+  assert.strictEqual(all.out.collectedAt, '2026-12-01');
 });
