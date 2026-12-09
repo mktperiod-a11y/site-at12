@@ -253,7 +253,7 @@ const formula = {
   app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점(평가 수가 적으면 덜 반영)</li><li>앱이 최근에 업데이트됐는지</li></ul>',
   flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.short)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
   support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
-  popular: '<ul><li>안드로이드 앱 설치 수(Google Play가 공개하는 구간)</li><li>업체 이름 검색 관심도(구글 트렌드, 한국, 최근 3개월)</li></ul>',
+  popular: '<ul><li>안드로이드 앱 설치 수</li><li>업체 이름 검색 관심도</li></ul>',
 };
 
 // ---------- 홈 ----------
@@ -337,12 +337,6 @@ for (const c of CATS) files[`${c}/index.html`] = catPage(c);
 for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
 const sitemap = Object.keys(files);
 files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">처음으로</a></p></section>' });
-
-// 없앤 주소로 들어온 사람을 새 주소로 보낸다(스크립트 없이 meta refresh). 사이트맵에는 넣지 않는다.
-const MOVED = { easy: 'popular' };
-for (const [from, to] of Object.entries(MOVED)) files[`${from}/index.html`] = page({ path: `/${from}/`, title: '주소가 바뀌었습니다', desc: `${cfg.pages[to].nav} 주소가 바뀌었습니다.`, noindex: true,
-  body: `<section class="intro"><h1>주소가 바뀌었습니다</h1><p><a href="/${to}/">${esc(cfg.pages[to].nav)} 보기 ›</a></p></section>` })
-  .replace('<meta name="robots"', `<meta http-equiv="refresh" content="0; url=${BASE}/${to}/">\n<link rel="canonical" href="${BASE}/${to}/">\n<meta name="robots"`);
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
