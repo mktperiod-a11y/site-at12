@@ -50,9 +50,10 @@ main.frame{padding-bottom:56px}
 
 /* 홈: 쓰임새별 메모(포스트잇) */
 .notes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.note{background:var(--tint);border:1px solid var(--edge);border-radius:6px;padding:18px 18px 10px;display:flex;flex-direction:column}
+.note{background:var(--tint);border:1.5px solid var(--edge);border-radius:6px;padding:18px 18px 10px;display:flex;flex-direction:column}
 /* 네 장 모두 같은 명도(OKLCH L 0.972), 색상만 다르게 */
-.note.k-app{--tint:#faf6e6;--edge:#e5dec5}.note.k-flat{--tint:#fff2e9;--edge:#f2d8ca}.note.k-support{--tint:#edfaed;--edge:#d0e5d0}.note.k-popular{--tint:#eaf8ff;--edge:#cce1f4}
+.note{--tint:var(--card);--edge:var(--key)}
+.note li:first-child .pos{width:22px;height:22px;line-height:22px;border-radius:50%;background:#9fe0c0;color:#3d2a1c;font-size:13px;margin-right:-4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.note{transition:transform .18s ease,box-shadow .18s ease}.note:hover,.note:focus-within{transform:scale(1.02);box-shadow:0 8px 18px -12px rgba(40,30,10,.35)}}
 .note h2{font-size:19px}
 .note h2 a{color:var(--ink);text-decoration:none}
