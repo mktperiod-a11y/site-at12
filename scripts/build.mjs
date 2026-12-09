@@ -54,9 +54,10 @@ const CATS = ['popular', 'app', 'flat', 'support'];
 const rank = {};
 for (const c of CATS) {
   const scored = vendors.map((v) => ({ v, s: SCORERS[c](v, ref) })).filter((x) => x.s);
-  // 동점이면 고객응대·정액제는 공지가 더 최근인 곳이 앞, 그래도 같으면 가나다순
+  // 동점이면 고객응대·정액제는 공지가 더 최근인 곳이 앞, 그다음은 이용 규모(인기 점수)가 큰 곳, 그래도 같으면 가나다순
   const recent = (x) => (c === 'support' || c === 'flat' ? x.v.notice?.latest || '' : '');
-  scored.sort((a, b) => b.s.total - a.s.total || recent(b).localeCompare(recent(a)) || a.v.name.localeCompare(b.v.name, 'ko'));
+  const reach = (x) => (c === 'support' || c === 'flat' ? SCORERS.popular(x.v)?.total || 0 : 0);
+  scored.sort((a, b) => b.s.total - a.s.total || recent(b).localeCompare(recent(a)) || reach(b) - reach(a) || a.v.name.localeCompare(b.v.name, 'ko'));
   scored.forEach((x, i) => { x.rank = i + 1; });
   rank[c] = scored;
 }
@@ -204,7 +205,7 @@ ${body}
 <footer class="site-end"><div class="frame">
 <nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a></nav>
 <p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터)와 이용 규모(앱 설치 수, 업체 이름 검색 관심도)로 매기며 콘텐츠 양은 반영하지 않습니다.</p>
-<p>자료: 업체 홈페이지 첫 화면 ${dot(sitesData.checkedAt)} 확인, App Store·Google Play 한국 스토어 ${dot(stores.collectedAt)} 수집${trends.collectedAt ? `, 구글 트렌드 ${dot(trends.collectedAt)} 수집` : ''}.</p>
+<p>자료: 업체 홈페이지, 앱 마켓, 구글 트렌드.</p>
 <p><b>면책</b> · ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 정보를 정리해 보여 주는 사이트이며 웹하드를 직접 운영하지 않습니다. 업체와 이용자 사이의 가입·결제·이용에서 생기는 분쟁에는 책임지지 않습니다. 결제하기 전에 해당 업체의 공식 약관을 확인하세요.</p>
 <p><b>저작권</b> · 이 사이트의 순위, 표, 글의 저작권은 ${esc(cfg.name)}에 있습니다. 허락 없이 복제·전재하거나 상업적으로 재배포하면 법적 조치를 취할 수 있습니다. 업체 로고와 상표는 각 업체의 것입니다.</p>
 <p>권리자가 허락하지 않은 영상·책·프로그램은 내려받지도, 다시 올리지도 마세요.</p>
@@ -334,15 +335,14 @@ function criteria() {
   const P = cfg.pages.criteria;
   const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 아래 네 곳의 공개 정보를 매주 다시 확인합니다.</p></section>
 <section class="sect"><h2>자료 출처</h2><ul>
-<li><b>업체 홈페이지</b>: 고객센터 전화번호와 상담 시간, 1:1 문의, 정액제, 자동결제 안내. 로그인해야 보이는 화면은 운영자가 직접 확인해 반영합니다.</li>
-<li><b>구글 트렌드</b>: 업체 이름 검색 관심도</li>
-<li><b>App Store</b>: 아이폰 앱 유무, 평점, 평가 수, 업데이트 날짜</li>
-<li><b>Google Play</b>: 안드로이드 앱 유무, 평점, 평가 수, 설치 수, 업데이트 날짜</li></ul>
+<li>업체 홈페이지</li>
+<li>구글 트렌드</li>
+<li>App Store</li>
+<li>Google Play</li></ul>
 <p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
 ${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
-<section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 운영 상태와 업체 이름 순으로 정합니다.</p></section>
-<section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
-<p>홈페이지 첫 화면을 자동으로 읽을 수 없는 업체는 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
+<section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 운영 상태, 이용 규모, 업체 이름 순으로 정합니다.</p></section>
+<section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul></section>`;
   return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });
 }
 
