@@ -31,6 +31,7 @@
 - `data/vendors.json`: 업체 목록(id, 이름, PC·모바일 주소, `iosAppId`, `playId`)
 - `data/site.json`: 사이트 이름, 로고 옆 문구, 페이지별 제목·설명·메뉴 이름
 - `data/stores.json`: 스토어 수집 결과(아이폰·안드로이드, 실패 목록 포함)
+- 평가 기준(`/criteria/`)과 이용약관(`/terms/`)은 탭이 아니라 바닥글 링크로 연다. 순위 페이지 소개 문장 끝에도 평가 기준 링크가 있다.
 - `data/trends.json`: 업체 이름의 구글 검색 관심도(한국, 최근 3개월, 기준 업체=100). `scripts/fetch-trends.mjs`가 주간 수집 때 함께 받고, 받지 못한 업체는 지난 값을 그대로 둔다(`seenAt`이 실제로 받은 날). 이용자 인기 순위에 쓴다.
 - `data/excluded.json`: 싣지 않는 업체(한글명·영문 id·도메인). 업체 목록에 들어가면 빌드가 멈춘다.
 - `data/sites.json`: 홈페이지 확인 결과

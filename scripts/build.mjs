@@ -164,7 +164,7 @@ const why = {
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false }) {
   const url = BASE + path;
   const full = title + fill(cfg.titleSuffix);
-  const nav = [['/', '전체'], ...CATS.map((c) => [`/${c}/`, cfg.pages[c].nav]), ['/criteria/', cfg.pages.criteria.nav]];
+  const nav = [['/', '전체'], ...CATS.map((c) => [`/${c}/`, cfg.pages[c].nav])];
   const bc = crumbs.length ? `<nav class="trail" aria-label="위치"><a href="/">홈</a>${crumbs.map(([h, t]) => h ? ` › <a href="${h}">${esc(t)}</a>` : ` › <span>${esc(t)}</span>`).join('')}</nav>` : '';
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -200,8 +200,11 @@ ${bc}
 ${body}
 </main>
 <footer class="site-end"><div class="frame">
+<nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a></nav>
 <p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터)와 이용 규모(앱 설치 수, 업체 이름 검색 관심도)로 매기며 콘텐츠 양은 반영하지 않습니다.</p>
 <p>자료: 업체 홈페이지 첫 화면 ${dot(sitesData.checkedAt)} 확인, App Store·Google Play 한국 스토어 ${dot(stores.collectedAt)} 수집${trends.collectedAt ? `, 구글 트렌드 ${dot(trends.collectedAt)} 수집` : ''}.</p>
+<p><b>면책</b> · ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 정보를 정리해 보여 주는 사이트이며 웹하드를 직접 운영하지 않습니다. 업체와 이용자 사이의 가입·결제·이용에서 생기는 분쟁에는 책임지지 않습니다. 결제하기 전에 해당 업체의 공식 약관을 확인하세요.</p>
+<p><b>저작권</b> · 이 사이트의 순위, 표, 글의 저작권은 ${esc(cfg.name)}에 있습니다. 허락 없이 복제·전재하거나 상업적으로 재배포하면 법적 조치를 취할 수 있습니다. 업체 로고와 상표는 각 업체의 것입니다.</p>
 <p>권리자가 허락하지 않은 영상·책·프로그램은 내려받지도, 다시 올리지도 마세요.</p>
 </div></footer>
 </body>
@@ -239,11 +242,10 @@ ${fieldList(d.rows, top ? '' : ' mini')}</div>
   const body = `<section class="intro k-${c}">
 <p class="stamp">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
 <h1>${esc(P.h1)}</h1>
-<p class="summary">${esc(P.desc)}</p>
+<p class="summary">${esc(P.desc)} <a href="/criteria/">${esc(cfg.pages.criteria.nav)} ›</a></p>
 </section>
 <ol class="board k-${c}">${rows}</ol>
-${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}
-<section class="method"><h2>이런 점을 봤습니다</h2>${formula[c]}<p>항목마다 비중을 달리해 100점 만점으로 매깁니다. 점수가 같으면 업체 이름 가나다순입니다. <a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
+${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
 }
@@ -326,13 +328,54 @@ function criteria() {
 <li><b>Google Play</b>: 안드로이드 앱 유무, 평점, 평가 수, 설치 수, 업데이트 날짜</li></ul>
 <p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
 ${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
+<section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 업체 이름 가나다순입니다.</p></section>
 <section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
 <p>홈페이지 첫 화면을 자동으로 읽을 수 없는 업체는 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;
   return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });
 }
 
+function terms() {
+  const P = cfg.pages.terms, N = esc(cfg.name), un = josa(cfg.name, '은', '는');
+  const sec = (h, items) => `<section class="sect"><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`;
+  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${N}${un} 웹하드를 고를 때 참고할 수 있도록 공개 정보를 비교해 정리하는 사이트입니다. 아래는 사이트를 이용할 때 알아 두실 내용입니다.</p></section>
+${sec('1. 사이트의 성격', [
+    `${N}${un} 웹하드 서비스를 직접 제공하거나 운영하지 않습니다.`,
+    '순위와 업체 정보는 선택을 돕기 위한 참고 자료입니다. 특정 서비스의 이용을 권유하거나 그 품질을 보장하지 않습니다.',
+  ])}
+${sec('2. 정보의 기준 시점', [
+    '순위와 업체 정보는 페이지에 적힌 확인일 기준이며, <a href="/criteria/">평가 기준</a>에 밝힌 지표로 매깁니다.',
+    '업체의 요금, 정책, 상담 시간은 예고 없이 바뀔 수 있습니다. 가입하거나 결제하기 전에 해당 업체의 공식 안내를 확인하세요.',
+    '오류나 빠진 내용이 있을 수 있으며, 정보의 정확성과 최신성을 완전히 보장하지는 않습니다.',
+  ])}
+${sec('3. 외부 서비스', [
+    '이 사이트에는 업체 홈페이지와 앱 마켓으로 가는 링크가 있습니다. 그 사이트의 운영, 내용, 정책은 각 운영자의 책임입니다.',
+    `외부 서비스에서 생기는 가입·결제·이용 문제는 해당 서비스와 이용자 사이의 일입니다. ${N}${un} 그 거래의 중개자나 당사자가 아닙니다.`,
+  ])}
+${sec('4. 삼가 주실 일', [
+    '사이트 운영에 지장을 주는 과도한 접속이나 자동 수집',
+    '이 사이트의 순위와 내용을 권리 침해나 불법 콘텐츠 이용에 활용하는 일',
+  ])}
+${sec('5. 저작권', [
+    `이 사이트의 순위, 표, 글의 저작권은 ${N}에 있습니다. 업체 로고와 상표는 각 업체의 것입니다.`,
+    '개인적으로 참고하려고 열람하는 것은 자유입니다. 출처를 밝힌 짧은 인용도 가능합니다.',
+    '허락 없이 복제·전재하거나 상업적으로 재배포하는 것은 금지하며, 확인되면 법적 조치를 취할 수 있습니다.',
+  ])}
+${sec('6. 운영과 변경', [
+    '더 나은 정보를 위해 사이트의 구성과 내용, 평가 기준을 예고 없이 바꿀 수 있습니다.',
+    '점검이나 갱신으로 사이트 일부가 잠시 열리지 않을 수 있습니다.',
+  ])}
+${sec('7. 책임 범위', [
+    '이 사이트의 정보를 이용해 내린 판단과 그 결과의 책임은 이용자에게 있습니다.',
+    `${N}${un} 이용자와 외부 서비스 사이의 분쟁에 개입하지 않으며, 그로 인한 손해를 책임지지 않습니다.`,
+  ])}
+${sec('8. 약관의 변경', [
+    '이 약관은 운영 방향에 따라 고칠 수 있으며, 바뀐 내용은 이 페이지에 싣습니다.',
+  ])}`;
+  return page({ path: '/terms/', title: fill(P.title), desc: fill(P.desc), body, crumbs: [[null, P.nav]] });
+}
+
 // ---------- 출력 ----------
-const files = { 'index.html': home(), 'criteria/index.html': criteria() };
+const files = { 'index.html': home(), 'criteria/index.html': criteria(), 'terms/index.html': terms() };
 for (const c of CATS) files[`${c}/index.html`] = catPage(c);
 for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
 const sitemap = Object.keys(files);

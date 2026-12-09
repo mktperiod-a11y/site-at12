@@ -25,7 +25,7 @@ h1,h2,h3{line-height:1.3;margin:0}
 .tabs a{padding:10px 12px;color:var(--sub);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--key)}
-@media(max-width:559px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;gap:0}.tabs a{justify-content:center;padding:8px 4px;font-size:14px}}
+@media(max-width:559px){.tabs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;margin:0;gap:0}.tabs a{justify-content:center;padding:8px 4px;font-size:14px;grid-column:span 2}.tabs a:nth-child(n+4){grid-column:span 3}}
 @media(min-width:900px){.tabs{flex:0 1 auto;margin-left:auto;padding-bottom:0}.masthead .frame{padding-bottom:0}}
 
 main.frame{padding-bottom:56px}
@@ -166,9 +166,13 @@ main:focus{outline:none}
 
 .site-end{border-top:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;padding:22px 0 30px}
 .site-end p{margin:4px 0}
+.end-links{display:flex;gap:8px;margin:0 0 12px}
+.end-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.end-links a:hover,.end-links a[aria-current]{border-color:var(--ink)}
+.summary a{white-space:nowrap}
 .initial.s36{width:36px;height:36px}.initial.s48{width:48px;height:48px}.initial.s52{width:52px;height:52px}.initial.s64{width:64px;height:64px}
 /* 터치 영역 44px 이상 */
-.note h2 a,.sect>h2 a,.note li a,.grid-cmp a,.trail a,.entry h2 a,.standings a,.info td a,.method p a,.missing a{display:inline-flex;align-items:center;min-height:44px}
+.note h2 a,.sect>h2 a,.note li a,.grid-cmp a,.trail a,.entry h2 a,.standings a,.info td a,.method p a,.missing a,.sect li a,.summary a{display:inline-flex;align-items:center;min-height:44px}
 .jump{min-height:44px;display:inline-flex;align-items:center}
 /* 좁은 화면: 순위·아이콘·이름을 한 줄에, 근거는 카드 전체 폭으로 */
 @media(max-width:479px){
