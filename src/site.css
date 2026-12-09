@@ -197,3 +197,11 @@ main:focus{outline:none}
 .entry .chips li{white-space:nowrap}
 .entry .appicon{width:40px;height:40px}
 }
+/* 4위부터도 좁은 화면에서는 큰 카드와 같은 칸 모양: 테두리·가운데 세로선·같은 안쪽 여백 */
+@media(max-width:719px){
+.entry.slim .fields{border:1px solid var(--line);border-radius:10px;background:var(--bg);gap:0;margin-top:4px}
+.entry.slim .fields div{padding:6px 10px;border-left:1px solid var(--line)}
+.entry.slim .fields div:nth-child(odd){border-left:0}
+.entry.slim .fields div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(min-width:720px) and (max-width:1099px){.fields.mini{gap:8px 0}}
