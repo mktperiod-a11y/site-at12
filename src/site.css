@@ -135,7 +135,7 @@ main:focus{outline:none}
 .entry:not(.slim) .act{flex-wrap:wrap}
 .entry:not(.slim) .btns{flex:1 1 100%}
 /* 4위부터: 같은 칸을 작게, 한 줄 카드 */
-.entry.slim{padding:10px 18px}
+.entry.slim{padding:14px 18px 18px}
 .entry.slim .pos{font-size:20px}
 .entry.slim h2{font-size:17px}
 .fields.mini{border:0;background:none;margin:0}
