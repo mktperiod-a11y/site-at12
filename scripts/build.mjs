@@ -46,7 +46,7 @@ const vendors = vendorsRaw.map((v) => ({
   // 검색 관심도는 가장 높은 업체를 100으로 다시 맞춘다
   trend: trends.values[v.id] && trendMax ? Math.round((trends.values[v.id].index / trendMax) * 1000) / 10 : null,
 }));
-const CATS = ['app', 'flat', 'support', 'popular'];
+const CATS = ['popular', 'app', 'flat', 'support'];
 const rank = {};
 for (const c of CATS) {
   const scored = vendors.map((v) => ({ v, s: SCORERS[c](v, ref) })).filter((x) => x.s);
