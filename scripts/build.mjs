@@ -17,6 +17,7 @@ const stores = await read('data/stores.json');
 const excluded = await read('data/excluded.json');
 const sitesData = await read('data/sites.json');
 const trends = existsSync('data/trends.json') ? await read('data/trends.json') : { values: {} };
+const notices = existsSync('data/notices.json') ? (await read('data/notices.json')).values || {} : {};
 const trendMax = Math.max(0, ...Object.values(trends.values).map((x) => x.index));
 const ref = sitesData.checkedAt > stores.collectedAt ? sitesData.checkedAt : stores.collectedAt;
 const [Y, M] = ref.split('-').map(Number);
@@ -45,7 +46,7 @@ const withConfirmed = (id, site) => {
   return { ...base, support: { ...(base.support || {}), ...(c.support || {}) }, features: { ...(base.features || {}), ...(c.features || {}) } };
 };
 const vendors = vendorsRaw.map((v) => ({
-  ...v, ios: stores.ios[v.id] || null, play: stores.play[v.id] || null, site: withConfirmed(v.id, sitesData.sites[v.id] || null),
+  ...v, ios: stores.ios[v.id] || null, play: stores.play[v.id] || null, notice: notices[v.id] || null, site: withConfirmed(v.id, sitesData.sites[v.id] || null),
   // 검색 관심도는 가장 높은 업체를 100으로 다시 맞춘다
   trend: trends.values[v.id] && trendMax ? Math.round((trends.values[v.id].index / trendMax) * 1000) / 10 : null,
 }));

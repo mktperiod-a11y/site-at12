@@ -1,0 +1,22 @@
+{
+ "_note": "업체 공지사항 게시판에서 직접 확인한 가장 최근 공지 날짜. 날짜 칸이 없는 곳은 제목으로 미루어 적고 approx로 표시한다. 자동 갱신되지 않으므로 다시 확인하면 latest와 seenAt을 함께 고친다.",
+ "values": {
+  "ondisk": { "latest": "2026-12-01", "seenAt": "2026-12-09" },
+  "kdisk": { "latest": "2026-12-01", "seenAt": "2026-12-09" },
+  "filebogo": { "latest": "2026-10-01", "approx": true, "seenAt": "2026-12-09" },
+  "yesfile": { "latest": "2026-12-01", "seenAt": "2026-12-09" },
+  "wedisk": { "latest": "2026-12-01", "seenAt": "2026-12-09" },
+  "filenori": { "latest": "2026-12-04", "seenAt": "2026-12-09" },
+  "filekuki": { "latest": "2026-11-25", "approx": true, "seenAt": "2026-12-09" },
+  "filesun": { "latest": "2026-12-07", "seenAt": "2026-12-09" },
+  "filejo": { "latest": "2026-12-08", "seenAt": "2026-12-09" },
+  "filemong": { "latest": "2026-09-21", "seenAt": "2026-12-09" },
+  "filemaru": { "latest": "2026-12-09", "seenAt": "2026-12-09" },
+  "ssadafile": { "latest": "2026-06-15", "seenAt": "2026-12-09" },
+  "filecity": { "latest": "2026-12-01", "approx": true, "seenAt": "2026-12-09" },
+  "todisk": { "latest": "2026-11-25", "seenAt": "2026-12-09" },
+  "filestar": { "latest": "2026-12-07", "seenAt": "2026-12-09" },
+  "geniefile": { "latest": "2026-12-01", "seenAt": "2026-12-09" },
+  "bigfile": { "latest": "2026-10-20", "seenAt": "2026-12-09" }
+ }
+}

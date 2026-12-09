@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { support, features, netHours, toText } from '../scripts/lib/extract.mjs';
-import { support as supportScore, app, popular } from '../scripts/lib/score.mjs';
+import { support as supportScore, app, popular, notice } from '../scripts/lib/score.mjs';
 import { mergeTrends } from '../scripts/lib/trends.mjs';
 
 test('고객센터 번호·시간·점심을 읽는다', () => {
@@ -133,4 +133,17 @@ test('스크립트는 앱 평점 순위에만, 우리 파일 하나만 허용', 
   }
   const js = readFileSync('src/app-link.js', 'utf8');
   assert.ok(!/fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|eval|import/.test(js), '저장·전송 코드 없음');
+});
+
+test('공지 최신성은 24시간 문의가 없을 때만 그 자리를 일부 채운다', () => {
+  assert.strictEqual(notice({ latest: '2026-12-01', seenAt: '2026-12-09' }), 20);
+  assert.strictEqual(notice({ latest: '2026-10-20', seenAt: '2026-12-09' }), 12);
+  assert.strictEqual(notice({ latest: '2026-06-15', seenAt: '2026-12-09' }), 6);
+  assert.strictEqual(notice({ latest: '2025-12-01', seenAt: '2026-12-09' }), 0);
+  assert.strictEqual(notice(null), 0);
+  const site = (online24) => ({ readable: true, support: { phone: '1500-0000', hours: [10, 18] }, features: { online24 } });
+  const recent = { latest: '2026-12-01', seenAt: '2026-12-09' };
+  assert.strictEqual(supportScore({ site: site(true), notice: recent }).online, 25);
+  assert.strictEqual(supportScore({ site: site(false), notice: recent }).online, 20);
+  assert.strictEqual(supportScore({ site: site(false) }).online, 0);
 });
