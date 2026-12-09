@@ -127,7 +127,7 @@ const detail = {
       ['자동결제·충전', yes(v.site.features.autoPay, '안내 있음')],
       ['앱', v.ios || v.play ? esc([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·')) : yes(false, '', '없음')],
       ['상담 시간', shortHours(sp)],
-    ], note: `점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.nav)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20`,
+    ], note: `점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.short)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20`,
     };
   },
   support: (v, s) => {
@@ -251,7 +251,7 @@ ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${
 // 사이트에는 무엇을 보는지만 밝히고, 배점·계산식은 싣지 않는다(소유자 결정).
 const formula = {
   app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점(평가 수가 적으면 덜 반영)</li><li>앱이 최근에 업데이트됐는지</li></ul>',
-  flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.nav)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
+  flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.short)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
   support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
   popular: '<ul><li>안드로이드 앱 설치 수(Google Play가 공개하는 구간)</li><li>업체 이름 검색 관심도(구글 트렌드, 한국, 최근 3개월)</li></ul>',
 };
@@ -262,14 +262,14 @@ function home() {
   const tiles = CATS.map((c) => `<section class="note k-${c}">
 <h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
-<a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 순위 전체 ›</a>
+<a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
   const cell = (c, v) => { const p = posOf(c, v.id); return p ? `<td><b>${p.rank}</b>위</td>` : '<td class="none">–</td>'; };
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 쓰임새 순위 한눈에 보기</caption>
-<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
+<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-label">${esc(cfg.name)} · ${Y}년 ${M}월</p>
