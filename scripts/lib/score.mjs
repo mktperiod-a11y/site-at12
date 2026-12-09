@@ -22,11 +22,11 @@ export function app(v, ref) {
   return { total: Math.round(avail + rating + care), avail, rating, care };
 }
 
-// 확인한 날 기준으로 가장 최근 공지가 며칠 전인지: 한 달 안 20, 석 달 안 12, 여섯 달 안 6
+// 확인한 날 기준으로 가장 최근 공지가 며칠 전인지: 한 달 안 25, 석 달 안 15, 여섯 달 안 8
 export function notice(n) {
   if (!n?.latest || !n.seenAt) return 0;
   const d = days(n.seenAt, n.latest);
-  return d < 0 ? 0 : d <= 30 ? 20 : d <= 90 ? 12 : d <= 180 ? 6 : 0;
+  return d < 0 ? 0 : d <= 30 ? 25 : d <= 90 ? 15 : d <= 180 ? 8 : 0;
 }
 
 export function support(v) {
@@ -35,8 +35,8 @@ export function support(v) {
   const phone = s.phone ? 25 : 0;
   const stated = s.hours ? 15 : 0;
   const long = r1((Math.min(8, netHours(s)) / 8) * 35);
-  // 24시간 문의가 확인되지 않은 곳은 공지사항이 얼마나 최근까지 올라왔는지로 그 자리를 일부 채운다.
-  const online = v.site.features?.online24 ? 25 : notice(v.notice);
+  // 24시간 문의는 업종 특성상 모두 받는 것으로 보고 점수에서 뺐다. 그 자리는 공지사항이 얼마나 최근까지 올라왔는지로 본다.
+  const online = notice(v.notice);
   return { total: Math.round(phone + stated + long + online), phone, stated, long, online };
 }
 

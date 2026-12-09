@@ -135,15 +135,15 @@ test('스크립트는 앱 평점 순위에만, 우리 파일 하나만 허용', 
   assert.ok(!/fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|eval|import/.test(js), '저장·전송 코드 없음');
 });
 
-test('공지 최신성은 24시간 문의가 없을 때만 그 자리를 일부 채운다', () => {
-  assert.strictEqual(notice({ latest: '2026-12-01', seenAt: '2026-12-09' }), 20);
-  assert.strictEqual(notice({ latest: '2026-10-20', seenAt: '2026-12-09' }), 12);
-  assert.strictEqual(notice({ latest: '2026-06-15', seenAt: '2026-12-09' }), 6);
+test('고객응대 점수의 마지막 항목은 공지 최신성으로 본다', () => {
+  assert.strictEqual(notice({ latest: '2026-12-01', seenAt: '2026-12-09' }), 25);
+  assert.strictEqual(notice({ latest: '2026-10-20', seenAt: '2026-12-09' }), 15);
+  assert.strictEqual(notice({ latest: '2026-06-15', seenAt: '2026-12-09' }), 8);
   assert.strictEqual(notice({ latest: '2025-12-01', seenAt: '2026-12-09' }), 0);
   assert.strictEqual(notice(null), 0);
   const site = (online24) => ({ readable: true, support: { phone: '1500-0000', hours: [10, 18] }, features: { online24 } });
   const recent = { latest: '2026-12-01', seenAt: '2026-12-09' };
   assert.strictEqual(supportScore({ site: site(true), notice: recent }).online, 25);
-  assert.strictEqual(supportScore({ site: site(false), notice: recent }).online, 20);
-  assert.strictEqual(supportScore({ site: site(false) }).online, 0);
+  assert.strictEqual(supportScore({ site: site(false), notice: recent }).online, 25);
+  assert.strictEqual(supportScore({ site: site(true) }).online, 0);
 });
