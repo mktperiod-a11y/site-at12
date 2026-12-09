@@ -211,11 +211,10 @@ main:focus{outline:none}
 
 /* 마우스를 올렸을 때의 작은 움직임 (움직임 줄이기 설정이면 끔) */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-.entry,.standings li,.appicon,.note li,.note li .appicon,.grid-cmp img.mark,.grid-cmp td.first span,.visit,.end-links a,.all-link{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.entry,.standings li,.appicon,.note li,.grid-cmp img.mark,.grid-cmp td.first span,.visit,.end-links a,.all-link{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
 .entry:hover{transform:translateY(-3px);box-shadow:0 10px 20px -14px rgba(40,30,10,.4)}
 .entry:hover .appicon{transform:rotate(-6deg) scale(1.08)}
 .note li:hover{transform:translateX(4px)}
-.note li:hover .appicon{transform:rotate(-6deg) scale(1.1)}
 .all-link:hover{transform:translateX(4px)}
 .grid-cmp tbody tr:hover img.mark{transform:scale(1.06)}
 .grid-cmp tbody tr:hover td.first span{transform:scale(1.12)}
