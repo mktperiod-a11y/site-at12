@@ -44,10 +44,10 @@ main.frame{padding-bottom:56px}
 .cover .summary{font-size:16px;margin-top:8px;text-wrap:balance}
 .doc-cap{display:none}
 @media(max-width:599px){.cover{padding-top:18px;padding-bottom:14px}.cover .doc-meta{display:none}.doc-cap{display:block;font-size:13px;color:var(--sub);margin:0 0 10px}}
-.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 26px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.doc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .doc-meta div{padding:9px 12px 9px 0}
 .doc-meta dt{font-size:12px;color:var(--sub)}
-.doc-meta dd{margin:0;font-size:15px;font-weight:600}
+.doc-meta dd{margin:0;font-size:14px;font-weight:500;color:#5b5148}
 
 /* 홈: 쓰임새별 메모(포스트잇) */
 .notes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
