@@ -238,7 +238,7 @@ function catPage(c) {
 <span class="pos">${r}<small>위</small></span>
 ${icon(v, top ? 52 : 40)}
 <div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
-${fieldList(d.rows, top ? '' : ' mini')}${top ? `<p class="breakdown">${d.note}</p>` : ''}</div>
+${fieldList(d.rows, top ? '' : ' mini')}</div>
 <div class="act">${bar(s.total, '점')}${top ? buttons(v) : ''}</div>
 </li>`;
   }).join('\n');
@@ -249,16 +249,17 @@ ${fieldList(d.rows, top ? '' : ' mini')}${top ? `<p class="breakdown">${d.note}<
 </section>
 <ol class="board k-${c}">${rows}</ol>
 ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}
-<section class="method"><h2>이렇게 매겼습니다</h2>${formula[c]}<p>점수가 같으면 업체 이름 가나다순입니다. <a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
+<section class="method"><h2>이런 점을 봤습니다</h2>${formula[c]}<p>항목마다 비중을 달리해 100점 만점으로 매깁니다. 점수가 같으면 업체 이름 가나다순입니다. <a href="/criteria/">전체 기준 보기 ›</a></p></section>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
 }
 
+// 사이트에는 무엇을 보는지만 밝히고, 배점·계산식은 싣지 않는다(소유자 결정).
 const formula = {
-  app: '<ul><li>앱 유무 30점: 아이폰 15 + 안드로이드 15</li><li>평점 50점: 두 스토어 평균을 평가 수로 보정(평가가 적으면 3.5점 쪽으로 당김)</li><li>업데이트 20점: 두 달 이내 20, 반년 이내 14, 1년 이내 7</li></ul>',
-  flat: `<ul><li>대상: 홈페이지 첫 화면에 정액제 메뉴가 있는 곳</li><li>앱 점수의 50% + ${esc(cfg.pages.support.nav)} 점수의 30% + 자동결제·자동충전 안내 20점</li></ul>`,
-  support: '<ul><li>대표 전화번호 25점</li><li>상담 시간 안내 15점</li><li>점심을 뺀 상담 시간 35점(8시간이면 만점)</li><li>1:1 문의 24시간·연중무휴 25점</li></ul>',
-  easy: '<ul><li>카카오·네이버 등 SNS 간편 로그인 35점</li><li>휴대폰 번호 로그인 15점</li><li>모바일 웹 15점</li><li>스토어 앱 20점</li><li>상담 시간 안내 15점(막혔을 때 물어볼 곳)</li></ul>',
+  app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점(평가 수가 적으면 덜 반영)</li><li>앱이 최근에 업데이트됐는지</li></ul>',
+  flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.nav)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
+  support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
+  easy: '<ul><li>카카오·네이버 등 SNS 간편 로그인</li><li>휴대폰 번호 로그인</li><li>모바일 웹</li><li>스토어 앱</li><li>상담 시간 안내(막혔을 때 물어볼 곳)</li></ul>',
 };
 
 // ---------- 홈 ----------
