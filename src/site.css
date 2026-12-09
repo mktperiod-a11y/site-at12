@@ -51,11 +51,11 @@ main.frame{padding-bottom:56px}
 .notes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .note{background:var(--tint);border:1.5px solid var(--edge);border-radius:6px;padding:18px 18px 10px;display:flex;flex-direction:column}
 /* 네 장 모두 같은 명도(OKLCH L 0.972), 색상만 다르게 */
-.note{--tint:var(--card);--edge:var(--key)}
+.note{--tint:var(--card);--edge:#b89c84}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.note{transition:transform .18s ease,box-shadow .18s ease}.note:hover,.note:focus-within{transform:scale(1.02);box-shadow:0 8px 18px -12px rgba(40,30,10,.35)}}
 .note h2{font-size:17px;display:flex;align-items:center;gap:8px}
 .note .glyph{flex:none;color:var(--key);overflow:visible}
-.note h2 a{color:var(--ink);text-decoration:none}
+.note h2 a{color:var(--key);text-decoration:none}
 .note ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:2px;border-top:1px solid rgba(0,0,0,.12)}
 .note li{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(0,0,0,.08)}
 .note li a{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;flex:1}
