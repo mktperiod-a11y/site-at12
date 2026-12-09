@@ -146,11 +146,13 @@ main:focus{outline:none}
 .meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:0;background:var(--c,var(--key));border-radius:9px}
 .visit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .visit:hover{border-color:var(--ink)}
+.visit[hidden]{display:none}
 .visit.go{background:var(--key);border-color:var(--key);color:#fff}
 .visit.go:hover{background:#573a24;border-color:#573a24}
 .board .visit.go{background:var(--c);border-color:var(--c)}
 .board.k-support .visit.go{background:#a8480f;border-color:#a8480f}
 .board .visit.go:hover{filter:brightness(.88)}
+.board .btns.picked .visit.go:not([data-store]){background:#fff;border-color:var(--line);color:var(--ink)}
 .missing,.method{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .missing p{margin:0;color:var(--sub)}
 .method ul,.sect ul{padding-left:20px;margin:8px 0}

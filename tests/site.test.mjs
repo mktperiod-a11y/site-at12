@@ -115,3 +115,22 @@ test('이용자 인기: 설치 수와 검색 관심도만 본다', () => {
   assert.deepStrictEqual(popular({ trend: 25 }), { total: 25, installs: 0, search: 25 });
   assert.ok(popular({ play: { installs: 500000 }, trend: 10 }).total > popular({ play: { installs: 50000 }, trend: 10 }).total);
 });
+
+test('스크립트는 앱 평점 순위에만, 우리 파일 하나만 허용', () => {
+  execFileSync('node', ['scripts/build.mjs', '--base-url', 'https://example.invalid/p']);
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []));
+  for (const f of walk('_site')) {
+    const html = readFileSync(f, 'utf8');
+    const tags = (html.match(/<script(?![^>]*application\/ld\+json)[^>]*>/g) || []);
+    if (f === '_site/app/index.html') {
+      assert.deepStrictEqual(tags, ['<script src="/p/app-link.js" defer>'], f);
+      assert.ok(html.includes("script-src 'self'"), f);
+    } else {
+      assert.deepStrictEqual(tags, [], f);
+      assert.ok(!html.includes('script-src'), f);
+    }
+    assert.ok(!/\son[a-z]+=/.test(html.replace(/content="[^"]*"/g, '')), `${f}: 인라인 이벤트 없음`);
+  }
+  const js = readFileSync('src/app-link.js', 'utf8');
+  assert.ok(!/fetch|XMLHttpRequest|sendBeacon|cookie|localStorage|eval|import/.test(js), '저장·전송 코드 없음');
+});

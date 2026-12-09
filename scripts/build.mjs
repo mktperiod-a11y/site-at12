@@ -161,7 +161,7 @@ const why = {
   popular: '설치 수와 검색 관심도가 모두 확인되지 않은 곳',
 };
 
-function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false }) {
+function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, script = '' }) {
   const url = BASE + path;
   const full = title + fill(cfg.titleSuffix);
   const nav = [['/', '전체'], ...CATS.map((c) => [`/${c}/`, cfg.pages[c].nav])];
@@ -171,7 +171,7 @@ function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false }
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${script ? "script-src 'self'; " : ''}style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -187,7 +187,7 @@ ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="cano
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css">
-${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${script ? `<script src="/${script}" defer></script>\n` : ''}${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
 <a class="jump" href="#main">본문 바로가기</a>
@@ -218,11 +218,11 @@ function catPage(c) {
   const list = rank[c];
   const left = vendors.filter((v) => !posOf(c, v.id));
   // 쓰임새에 맞는 버튼: 앱 순위는 스토어, 문의 응대는 전화. 홈페이지는 늘 함께 둔다.
-  const link = (href, label) => `<a class="visit" href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
+  const link = (href, label, store = '') => `<a class="visit"${store ? ` data-store="${store}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
   const buttons = (v) => {
     const b = [];
-    if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰')) ;
-    if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드'));
+    if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰', 'ios'));
+    if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드', 'android'));
     const ph = v.site?.support?.phone;
     if (c === 'support' && ph) b.push(`<a class="visit" href="tel:${ph.replaceAll('-', '')}">전화 ${esc(ph)}</a>`);
     b.push(out(v));
@@ -247,7 +247,8 @@ ${fieldList(d.rows, top ? '' : ' mini')}</div>
 <ol class="board k-${c}">${rows}</ol>
 ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
-  return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld });
+  // 스크립트는 앱 평점 순위에서만 허용한다(우리 파일 하나, 기기에 맞는 스토어 버튼 고르기)
+  return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld, script: c === 'app' ? 'app-link.js' : '' });
 }
 
 // 사이트에는 무엇을 보는지만 밝히고, 배점·계산식은 싣지 않는다(소유자 결정).
