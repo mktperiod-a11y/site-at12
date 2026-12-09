@@ -312,7 +312,7 @@ function vendorPage(v) {
     ['아이폰 앱', v.ios ? `★${v.ios.rating.toFixed(1)} · 평가 ${n(v.ios.ratingCount)}건 · ${dot(v.ios.updated)} 업데이트` : '<span class="off">없음</span>'],
     ['안드로이드 앱', v.play ? `${v.play.rating != null ? `★${v.play.rating.toFixed(1)} · ` : ''}설치 ${inst(v.play.installs)}${v.play.updated ? ` · ${dot(v.play.updated)} 업데이트` : ''}` : '<span class="off">없음</span>'],
   ];
-  const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="k-${c}"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : `<small>${why[c]}</small>`}</li>`; }).join('');
+  const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="k-${c}"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : '<small>이 순위에 없음</small>'}</li>`; }).join('');
   const body = `<section class="intro">
 <div class="vendor-head">${icon(v, 64)}<div><p class="stamp">${dot(v.site?.checkedAt || ref)} 확인</p><h1>${esc(v.name)}</h1></div></div>
 <p class="summary">${esc(fill(P.desc, { name: v.name }))}</p>
