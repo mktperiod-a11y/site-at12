@@ -167,8 +167,10 @@ main:focus{outline:none}
 .standings .meter,.standings small{grid-column:1/-1}
 .standings small{color:var(--sub);font-size:13px}
 .info{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.info th,.info td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.info th{width:38%;max-width:200px;font-weight:600;color:#4a453e;background:#faf7f2}
+.info th,.info td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.info td{padding-left:24px}
+.info th{width:180px;font-weight:700;color:var(--ink);background:#faf7f2}
+@media(max-width:599px){.info th,.info td{padding:12px 14px}.info td{padding-left:16px}.info th{width:36%}}
 .info tr:last-child>*{border-bottom:0}
 .on{color:var(--key);font-weight:600}
 .off{color:#9a9285}

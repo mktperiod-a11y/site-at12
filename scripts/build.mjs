@@ -309,7 +309,7 @@ function vendorPage(v) {
     ['고객센터 전화', s.phone ? `<a href="tel:${s.phone.replaceAll('-', '')}">${s.phone}</a>` : yes(false)],
     ['상담 시간', hoursText(s) ? esc(hoursText(s)) + (s.hours && !allDay(s) ? ` · 점심 제외 약 ${Math.round(netHours(s) * 2) / 2}시간` : '') : yes(false)],
     ['1:1 문의', yes(f.online24, '24시간·연중무휴 접수')],
-    ['정액제', yes(f.flatRate, '메뉴 있음')],
+    ['정액제', yes(f.flatRate, '있음')],
     ['자동결제', yes(f.autoPay, '있음')],
     ['SNS 간편 로그인', yes(f.snsLogin, '있음')],
     ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음', absent(v.id, 'phoneLogin') ? '없음' : undefined)],
