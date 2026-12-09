@@ -76,9 +76,10 @@ const out = (v, label = '홈페이지') => `<a class="visit go" href="${esc(v.ur
 const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
 
+const allDay = (s) => s?.hours?.[0] === 0 && s.hours[1] === 24;
 function hoursText(s) {
   if (!s?.hours) return null;
-  const base = `${s.weekdayOnly ? '평일 ' : ''}${hh(s.hours[0])}~${hh(s.hours[1])}`;
+  const base = allDay(s) ? '365일 24시간' : `${s.weekdayOnly ? '평일 ' : ''}${hh(s.hours[0])}~${hh(s.hours[1])}`;
   return s.lunch ? `${base} (점심 ${hh(s.lunch[0])}~${hh(s.lunch[1])})` : base;
 }
 
@@ -155,6 +156,7 @@ const detail = {
 };
 function shortHours(sp) {
   if (!sp?.hours) return yes(false, '');
+  if (allDay(sp)) return '365일 24시간';
   return `${sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
 }
 
@@ -302,7 +304,7 @@ function vendorPage(v) {
   const a = appInfo(v.play, v.ios, ref);
   const rows = [
     ['고객센터 전화', s.phone ? `<a href="tel:${s.phone.replaceAll('-', '')}">${s.phone}</a>` : yes(false)],
-    ['상담 시간', hoursText(s) ? esc(hoursText(s)) + (s.hours ? ` · 점심 제외 약 ${Math.round(netHours(s) * 2) / 2}시간` : '') : yes(false)],
+    ['상담 시간', hoursText(s) ? esc(hoursText(s)) + (s.hours && !allDay(s) ? ` · 점심 제외 약 ${Math.round(netHours(s) * 2) / 2}시간` : '') : yes(false)],
     ['1:1 문의', yes(f.online24, '24시간·연중무휴 접수')],
     ['정액제', yes(f.flatRate, '메뉴 있음')],
     ['자동결제·자동충전', yes(f.autoPay, '안내 있음')],
