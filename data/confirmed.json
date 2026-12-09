@@ -4,7 +4,7 @@
  "sites": {
   "wedisk": { "features": { "flatRate": true, "autoPay": true }, "where": "결제하기 › 자유이용권", "confirmedAt": "2026-12-09" },
   "kdisk": { "support": { "lunch": [12.5, 13.5] }, "where": "모바일 첫 화면 › 고객센터 안내", "confirmedAt": "2026-12-09" },
-  "filebogo": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 회원탈퇴 안내", "confirmedAt": "2026-12-09" },
+  "filebogo": { "features": { "flatRate": true, "autoPay": true, "snsLogin": true }, "where": "고객센터 › 회원탈퇴 안내", "confirmedAt": "2026-12-09" },
   "filejo": { "features": { "snsLogin": true, "autoPay": true }, "where": "모바일 로그인 화면 · 충전샵 › 정액제 서비스", "confirmedAt": "2026-12-09" },
   "filemong": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
   "ssadafile": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
@@ -17,6 +17,6 @@
   "filecity": { "features": { "autoPay": true }, "where": "충전샵 › 자유이용권", "confirmedAt": "2026-12-09" },
   "filestar": { "features": { "autoPay": true }, "where": "포인트충전 › 30일 무제한 이용권", "confirmedAt": "2026-12-09" },
   "filemaru": { "support": { "weekdayOnly": true }, "features": { "autoPay": true }, "where": "정액제 충전 › 월자동 정액제 · 고객센터 안내", "confirmedAt": "2026-12-09" },
-  "geniefile": { "features": { "flatRate": true, "autoPay": true }, "where": "내 정보 › 이용권 신청", "confirmedAt": "2026-12-09" }
+  "geniefile": { "features": { "flatRate": true, "autoPay": true, "snsLogin": true }, "where": "내 정보 › 이용권 신청", "confirmedAt": "2026-12-09" }
  }
 }
