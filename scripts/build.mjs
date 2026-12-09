@@ -284,7 +284,7 @@ function home() {
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
-  const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 쓰임새 순위 한눈에 보기</caption>
+  const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
@@ -323,7 +323,7 @@ function vendorPage(v) {
 <p class="summary">${esc(fill(P.desc, { name: v.name }))}</p>
 <p>${out(v, `${v.name} 공식 홈페이지`)}</p>
 </section>
-<section class="sect"><h2>쓰임새별 순위</h2><ul class="standings">${places}</ul></section>
+<section class="sect"><h2>${esc(v.name)} 순위</h2><ul class="standings">${places}</ul></section>
 <section class="sect"><h2>서비스 정보</h2>
 ${readable ? '' : '<p class="caution">아래 홈페이지 항목은 아직 확인되지 않은 상태입니다.</p>'}
 <table class="info"><tbody>${rows.map(([k, val]) => `<tr><th scope="row">${k}</th><td>${val}</td></tr>`).join('')}</tbody></table>
