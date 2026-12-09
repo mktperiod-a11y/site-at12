@@ -1,6 +1,12 @@
 {
- "_note": "로그인 뒤 화면처럼 자동 수집이 닿지 않는 곳에서 소유자가 직접 확인한 항목. 자동 수집 결과에 더해져 같은 방식으로 표시된다. 매주 자동 갱신되지 않으므로 업체가 바꾸면 여기서 고치거나 지운다.",
+ "_note": "첫 화면 자동 수집이 닿지 않는 곳(고객센터·자주 묻는 질문·로그인 화면, 로그인 뒤 화면)에서 직접 확인한 항목. 자동 수집 결과에 더해져 같은 방식으로 표시되고, 매주 갱신 때도 이 값이 유지된다. 자동 갱신되지 않으므로 업체가 바꾸면 여기서 고치거나 지운다.",
  "sites": {
-  "wedisk": { "features": { "flatRate": true, "autoPay": true }, "where": "결제하기 › 자유이용권", "confirmedAt": "2026-12-09" }
+  "wedisk": { "features": { "flatRate": true, "autoPay": true }, "where": "결제하기 › 자유이용권", "confirmedAt": "2026-12-09" },
+  "kdisk": { "support": { "lunch": [12.5, 13.5] }, "where": "모바일 첫 화면 › 고객센터 안내", "confirmedAt": "2026-12-09" },
+  "filebogo": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 회원탈퇴 안내", "confirmedAt": "2026-12-09" },
+  "filejo": { "features": { "snsLogin": true }, "where": "모바일 로그인 화면", "confirmedAt": "2026-12-09" },
+  "filemong": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
+  "ssadafile": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
+  "todisk": { "support": { "hours": [10, 17], "weekdayOnly": true }, "where": "고객센터 안내", "confirmedAt": "2026-12-09" }
  }
 }
