@@ -52,7 +52,7 @@
   "name": "파일쿠키",
   "url": "https://www.filekuki.com/",
   "mobileUrl": "https://m.filekuki.com/",
-  "iosAppId": null,
+  "iosAppId": "6482294421",
   "playId": "com.filekukiv6"
  },
  {
@@ -60,7 +60,7 @@
   "name": "파일썬",
   "url": "https://www.filesun.com/",
   "mobileUrl": "https://m.filesun.com/",
-  "iosAppId": null,
+  "iosAppId": "1561087306",
   "playId": "com.is.filesun.version4"
  },
  {
@@ -92,7 +92,7 @@
   "name": "싸다파일",
   "url": "https://ssadafile.com/",
   "mobileUrl": null,
-  "iosAppId": null,
+  "iosAppId": "6468764687",
   "playId": "com.ssadafile.app.ssadafilev1"
  },
  {
@@ -108,7 +108,7 @@
   "name": "투디스크",
   "url": "https://www.todisk.com/",
   "mobileUrl": null,
-  "iosAppId": null,
+  "iosAppId": "1448149040",
   "playId": "com.todisk.aosdown"
  },
  {
