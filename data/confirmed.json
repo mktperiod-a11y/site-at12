@@ -8,6 +8,9 @@
   "filejo": { "features": { "snsLogin": true }, "where": "모바일 로그인 화면", "confirmedAt": "2026-12-09" },
   "filemong": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
   "ssadafile": { "features": { "autoPay": true }, "where": "고객센터 › 자주 묻는 질문", "confirmedAt": "2026-12-09" },
-  "todisk": { "support": { "hours": [10, 17], "weekdayOnly": true }, "where": "고객센터 안내", "confirmedAt": "2026-12-09" }
+  "todisk": { "support": { "hours": [10, 17], "weekdayOnly": true }, "where": "고객센터 안내", "confirmedAt": "2026-12-09" },
+  "filenori": { "support": { "hours": [9, 18], "weekdayOnly": true }, "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 안내 · 충전샵 › 자유이용권", "confirmedAt": "2026-12-09" },
+  "filekuki": { "features": { "flatRate": true }, "where": "모바일 월 구독 이용권 안내", "confirmedAt": "2026-12-09" },
+  "bigfile": { "features": { "flatRate": true, "autoPay": true }, "where": "고객센터 › 이용 안내", "confirmedAt": "2026-12-09" }
  }
 }
