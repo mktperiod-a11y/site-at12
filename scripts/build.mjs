@@ -245,7 +245,7 @@ ${fieldList(d.rows, top ? '' : ' mini')}</div>
   const body = `<section class="intro k-${c}">
 <p class="stamp">${Y}년 ${M}월 · ${dot(ref)} 확인</p>
 <h1>${esc(P.h1)}</h1>
-<p class="summary">${esc(P.desc)} <a href="/criteria/">${esc(cfg.pages.criteria.nav)} ›</a></p>
+<p class="summary">${esc(P.summary)} <a href="/criteria/">${esc(cfg.pages.criteria.nav)} ›</a></p>
 </section>
 <ol class="board k-${c}">${rows}</ol>
 ${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
@@ -291,7 +291,7 @@ function home() {
 <p class="doc-cap">${dot(ref)} 확인 · 웹하드 ${vendors.length}곳 · 매주 갱신</p>
 <dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓·구글 트렌드</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
-<p class="summary">${esc(P.desc.split(/(?<=[.?!])\s+/)[0])}</p>
+<p class="summary">${esc(P.summary)}</p>
 </section>
 <div class="notes">${tiles}</div>
 <section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.</p>${table}</section>
@@ -321,7 +321,7 @@ function vendorPage(v) {
   const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="k-${c}"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : '<small>이 순위에 없음</small>'}</li>`; }).join('');
   const body = `<section class="intro">
 <div class="vendor-head">${icon(v, 64)}<div><p class="stamp">${dot(v.site?.checkedAt || ref)} 확인</p><h1>${esc(v.name)}</h1></div></div>
-<p class="summary">${esc(fill(P.desc, { name: v.name }))}</p>
+<p class="summary">${esc(fill(P.summary, { name: v.name }))}</p>
 <p>${out(v, `${v.name} 공식 홈페이지`)}</p>
 </section>
 <section class="sect"><h2>${esc(v.name)} 순위</h2><ul class="standings">${places}</ul></section>
