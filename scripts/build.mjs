@@ -16,6 +16,8 @@ const vendorsRaw = await read('data/vendors.json');
 const stores = await read('data/stores.json');
 const excluded = await read('data/excluded.json');
 const sitesData = await read('data/sites.json');
+const trends = existsSync('data/trends.json') ? await read('data/trends.json') : { values: {} };
+const trendMax = Math.max(0, ...Object.values(trends.values).map((x) => x.index));
 const ref = sitesData.checkedAt > stores.collectedAt ? sitesData.checkedAt : stores.collectedAt;
 const [Y, M] = ref.split('-').map(Number);
 
@@ -41,8 +43,10 @@ const withConfirmed = (id, site) => {
 };
 const vendors = vendorsRaw.map((v) => ({
   ...v, ios: stores.ios[v.id] || null, play: stores.play[v.id] || null, site: withConfirmed(v.id, sitesData.sites[v.id] || null),
+  // 검색 관심도는 가장 높은 업체를 100으로 다시 맞춘다
+  trend: trends.values[v.id] && trendMax ? Math.round((trends.values[v.id].index / trendMax) * 1000) / 10 : null,
 }));
-const CATS = ['app', 'flat', 'support', 'easy'];
+const CATS = ['app', 'flat', 'support', 'popular'];
 const rank = {};
 for (const c of CATS) {
   const scored = vendors.map((v) => ({ v, s: SCORERS[c](v, ref) })).filter((x) => x.s);
@@ -99,15 +103,6 @@ const facts = {
     if (v.site.features?.online24) t.push('1:1 문의 24시간·연중무휴');
     return t;
   },
-  easy: (v) => {
-    const f = v.site.features || {}, t = [];
-    if (f.snsLogin) t.push('SNS 간편 로그인');
-    if (f.phoneLogin) t.push('휴대폰 번호 로그인');
-    if (v.mobileUrl) t.push('모바일 웹');
-    if (v.ios || v.play) t.push('스토어 앱');
-    if (!t.length) t.push('간편 로그인 확인 안 됨');
-    return t;
-  },
 };
 // 1~3위 카드: 쓰임새별로 정해진 칸(항상 같은 순서)과 점수 내역.
 // 홈페이지에서 못 찾은 항목은 "없음"이 아니라 "확인 안 됨"으로 쓴다(스토어 앱 유무만 "없음").
@@ -145,15 +140,14 @@ const detail = {
     ], note: `점수 내역 · 대표번호 ${pts(s.phone)}/25 · 시간 안내 ${pts(s.stated)}/15 · 상담 시간 길이 ${pts(s.long)}/35 · 1:1 문의 ${pts(s.online)}/25`,
     };
   },
-  easy: (v, s) => {
-    const f = v.site.features || {};
+  popular: (v) => {
+    const cnt = (v.play?.ratingCount || 0) + (v.ios?.ratingCount || 0);
     return { rows: [
-      ['SNS 로그인', yes(f.snsLogin, '있음')],
-      ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음')],
-      ['모바일 웹', yes(!!v.mobileUrl, '있음')],
-      ['스토어 앱', yes(!!(v.ios || v.play), '있음', '없음')],
-    ], note: `점수 내역 · SNS ${pts(s.sns)}/35 · 휴대폰 번호 ${pts(s.phone)}/15 · 모바일 웹 ${pts(s.web)}/15 · 앱 ${pts(s.app)}/20 · 상담 안내 ${pts(s.help)}/15`,
-    };
+      ['안드로이드 설치', v.play?.installs ? esc(inst(v.play.installs)) : yes(false, '')],
+      ['검색 관심도', v.trend != null ? `${v.trend} <small>(최고 100)</small>` : yes(false, '')],
+      ['스토어 평가 수', cnt ? `${n(cnt)}건` : yes(false, '')],
+      ['앱', v.ios || v.play ? esc([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·')) : yes(false, '', '없음')],
+    ] };
   },
 };
 function shortHours(sp) {
@@ -164,7 +158,7 @@ const why = {
   app: '앱이 없는 곳',
   flat: '홈페이지 첫 화면에서 정액제 메뉴가 확인되지 않은 곳',
   support: '홈페이지 첫 화면을 읽을 수 없었던 곳',
-  easy: '홈페이지 첫 화면을 읽을 수 없었던 곳',
+  popular: '설치 수와 검색 관심도가 모두 확인되지 않은 곳',
 };
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false }) {
@@ -206,8 +200,8 @@ ${bc}
 ${body}
 </main>
 <footer class="site-end"><div class="frame">
-<p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터, 로그인 방식)로만 매기며 콘텐츠 양은 반영하지 않습니다.</p>
-<p>자료: 업체 홈페이지 첫 화면 ${dot(sitesData.checkedAt)} 확인, App Store·Google Play 한국 스토어 ${dot(stores.collectedAt)} 수집.</p>
+<p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터)와 이용 규모(앱 설치 수, 업체 이름 검색 관심도)로 매기며 콘텐츠 양은 반영하지 않습니다.</p>
+<p>자료: 업체 홈페이지 첫 화면 ${dot(sitesData.checkedAt)} 확인, App Store·Google Play 한국 스토어 ${dot(stores.collectedAt)} 수집${trends.collectedAt ? `, 구글 트렌드 ${dot(trends.collectedAt)} 수집` : ''}.</p>
 <p>권리자가 허락하지 않은 영상·책·프로그램은 내려받지도, 다시 올리지도 마세요.</p>
 </div></footer>
 </body>
@@ -259,7 +253,7 @@ const formula = {
   app: '<ul><li>아이폰·안드로이드 앱이 있는지</li><li>스토어 평점(평가 수가 적으면 덜 반영)</li><li>앱이 최근에 업데이트됐는지</li></ul>',
   flat: `<ul><li>대상: 정액제 메뉴가 확인된 곳</li><li>앱이 잘 관리되는지</li><li>${esc(cfg.pages.support.nav)}가 잘 되는지</li><li>자동결제·자동충전 안내가 있는지</li></ul>`,
   support: '<ul><li>대표 전화번호가 있는지</li><li>상담 시간을 안내하는지</li><li>점심을 뺀 상담 시간이 얼마나 긴지</li><li>1:1 문의를 24시간·연중무휴로 받는지</li></ul>',
-  easy: '<ul><li>카카오·네이버 등 SNS 간편 로그인</li><li>휴대폰 번호 로그인</li><li>모바일 웹</li><li>스토어 앱</li><li>상담 시간 안내(막혔을 때 물어볼 곳)</li></ul>',
+  popular: '<ul><li>안드로이드 앱 설치 수(Google Play가 공개하는 구간)</li><li>업체 이름 검색 관심도(구글 트렌드, 한국, 최근 3개월)</li></ul>',
 };
 
 // ---------- 홈 ----------
@@ -279,14 +273,14 @@ function home() {
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-label">${esc(cfg.name)} · ${Y}년 ${M}월</p>
-<dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓 공개 정보</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
+<dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓·구글 트렌드</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
 <p class="summary">${esc(P.desc.split(/(?<=[.?!])\s+/)[0])}</p>
 </section>
 <div class="notes">${tiles}</div>
 <section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 순위와 대표번호가 보입니다.</span></p>${table}</section>
 <section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
-<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 가입이 쉬운지입니다.</p></section>`;
+<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 많은 사람이 쓰는지입니다.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
 }
 
@@ -324,12 +318,13 @@ ${readable ? '' : '<p class="caution">이 업체 홈페이지는 첫 화면 내�
 
 function criteria() {
   const P = cfg.pages.criteria;
-  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 모든 항목은 누구나 직접 확인할 수 있는 공개 정보이고, 매주 자동으로 다시 확인합니다.</p></section>
+  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 아래 네 곳의 공개 정보를 매주 다시 확인합니다.</p></section>
 <section class="sect"><h2>자료 출처</h2><ul>
-<li><b>업체 홈페이지</b>: PC·모바일 첫 화면에 적힌 고객센터 전화번호와 상담 시간, 정액제 메뉴, 자동결제 안내, 간편 로그인 버튼을 읽습니다. 자료 목록과 제목은 읽지도 저장하지도 않습니다.</li>
-<li><b>로그인 뒤 화면</b>: 결제 화면처럼 로그인해야 보이는 곳에만 있는 항목은 운영자가 직접 들어가 확인한 내용을 같은 기준으로 반영합니다. 이 항목은 매주 자동으로 다시 확인되지 않습니다.</li>
-<li><b>App Store</b>: 한국 스토어 조회 API의 평점, 평가 수, 업데이트 날짜</li>
-<li><b>Google Play</b>: 한국 스토어 공개 페이지의 평점, 설치 수 구간, 업데이트 날짜</li></ul></section>
+<li><b>업체 홈페이지</b>: 고객센터 전화번호와 상담 시간, 1:1 문의, 정액제, 자동결제 안내. 로그인해야 보이는 화면은 운영자가 직접 확인해 반영합니다.</li>
+<li><b>구글 트렌드</b>: 업체 이름 검색 관심도(한국, 최근 3개월)</li>
+<li><b>App Store</b>: 아이폰 앱 유무, 평점, 평가 수, 업데이트 날짜</li>
+<li><b>Google Play</b>: 안드로이드 앱 유무, 평점, 평가 수, 설치 수, 업데이트 날짜</li></ul>
+<p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
 ${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
 <section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul>
 <p>홈페이지 첫 화면을 자동으로 읽을 수 없는 업체는 홈페이지 항목이 "확인 안 됨"으로 표시됩니다.</p></section>`;

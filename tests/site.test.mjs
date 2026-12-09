@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { support, features, netHours, toText } from '../scripts/lib/extract.mjs';
-import { support as supportScore, app } from '../scripts/lib/score.mjs';
+import { support as supportScore, app, popular } from '../scripts/lib/score.mjs';
 import { mergeTrends } from '../scripts/lib/trends.mjs';
 
 test('고객센터 번호·시간·점심을 읽는다', () => {
@@ -107,4 +107,11 @@ test('검색 관심도: 못 받은 업체는 지난 값을 그대로 둔다', ()
   const all = mergeTrends(old, [{ ids: ['a', 'b'], error: 'x' }, { ids: ['a', 'c'], avg: [0, 3] }], '2026-12-08', 'a');
   assert.deepStrictEqual(all.out.values, old.values);
   assert.strictEqual(all.out.collectedAt, '2026-12-01');
+});
+
+test('이용자 인기: 설치 수와 검색 관심도만 본다', () => {
+  assert.strictEqual(popular({}), null);
+  assert.strictEqual(popular({ play: { installs: 1000000 }, trend: 100 }).total, 100);
+  assert.deepStrictEqual(popular({ trend: 25 }), { total: 25, installs: 0, search: 25 });
+  assert.ok(popular({ play: { installs: 500000 }, trend: 10 }).total > popular({ play: { installs: 50000 }, trend: 10 }).total);
 });

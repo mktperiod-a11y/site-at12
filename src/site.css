@@ -2,7 +2,7 @@
 @font-face{font-family:"Body Sans";font-style:normal;font-weight:600;font-display:swap;src:url(type/pd-semibold.woff2) format("woff2")}
 @font-face{font-family:"Body Sans";font-style:normal;font-weight:700;font-display:swap;src:url(type/pd-bold.woff2) format("woff2")}
 :root{--bg:#fbf8f3;--card:#fffdf9;--ink:#1d1b18;--sub:#6b655c;--line:#e6dfd4;--key:#0f5e55;--key2:#e8f1ef;--gold:#f2b84b;--r:14px;
---app:#0f5e55;--flat:#7a4bc2;--support:#c2571b;--easy:#1f6fb8}
+--app:#0f5e55;--flat:#7a4bc2;--support:#c2571b;--popular:#1f6fb8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Body Sans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -52,7 +52,7 @@ main.frame{padding-bottom:56px}
 .notes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .note{background:var(--tint);border:1px solid var(--edge);border-radius:6px;padding:18px 18px 10px;display:flex;flex-direction:column}
 /* 네 장 모두 같은 명도(OKLCH L 0.972), 색상만 다르게 */
-.note.k-app{--tint:#faf6e6;--edge:#e5dec5}.note.k-flat{--tint:#fff2e9;--edge:#f2d8ca}.note.k-support{--tint:#edfaed;--edge:#d0e5d0}.note.k-easy{--tint:#eaf8ff;--edge:#cce1f4}
+.note.k-app{--tint:#faf6e6;--edge:#e5dec5}.note.k-flat{--tint:#fff2e9;--edge:#f2d8ca}.note.k-support{--tint:#edfaed;--edge:#d0e5d0}.note.k-popular{--tint:#eaf8ff;--edge:#cce1f4}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.note{transition:transform .18s ease,box-shadow .18s ease}.note:hover,.note:focus-within{transform:scale(1.02);box-shadow:0 8px 18px -12px rgba(40,30,10,.35)}}
 .note h2{font-size:19px}
 .note h2 a{color:var(--ink);text-decoration:none}
@@ -75,7 +75,7 @@ main.frame{padding-bottom:56px}
 @media(max-width:599px){.swipe-hint{display:inline}.grid-cmp th[scope=row]{min-width:120px}}
 main:focus{outline:none}
 .mark-text{font-weight:600}
-.k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-easy{--c:var(--easy)}
+.k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-popular{--c:var(--popular)}
 .intro[class*=k-] .stamp{color:var(--c)}
 
 .appicon{border-radius:22%;flex:none;background:#fff;box-shadow:0 0 0 1px var(--line)}

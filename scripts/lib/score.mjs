@@ -1,4 +1,4 @@
-// 쓰임새별 점수(각 100점). 콘텐츠 양은 반영하지 않는다. 산식은 /criteria/ 페이지에 그대로 공개한다.
+// 쓰임새별 점수(각 100점). 콘텐츠 양은 반영하지 않는다. 사이트에는 보는 항목만 밝히고 배점은 싣지 않는다.
 import { netHours } from './extract.mjs';
 
 const PRIOR_N = 50, PRIOR_R = 3.5;
@@ -39,12 +39,13 @@ export function flat(v, ref) {
   return { total: Math.round(a * 0.5 + s * 0.3 + auto), app: r1(a * 0.5), support: r1(s * 0.3), auto };
 }
 
-export function easy(v) {
-  if (!v.site?.readable) return null;
-  const f = v.site.features || {};
-  const sns = f.snsLogin ? 35 : 0, phone = f.phoneLogin ? 15 : 0, web = v.mobileUrl ? 15 : 0;
-  const appOn = v.ios || v.play ? 20 : 0, help = v.site.support?.hours ? 15 : 0;
-  return { total: sns + phone + web + appOn + help, sns, phone, web, app: appOn, help };
+// 이용자 인기: 안드로이드 설치 수 구간(자릿수 기준)과 업체 이름 검색 관심도(가장 높은 곳=100). 콘텐츠 검색어는 쓰지 않는다.
+export function popular(v) {
+  const i = v.play?.installs || 0, t = v.trend;
+  if (!i && t == null) return null;
+  const installs = i ? r1(Math.max(0, Math.min(1, (Math.log10(i) - 3) / 3)) * 50) : 0;
+  const search = t == null ? 0 : r1(Math.sqrt(Math.max(0, Math.min(100, t)) / 100) * 50);
+  return { total: Math.round(installs + search), installs, search };
 }
 
-export const SCORERS = { app, flat, support, easy };
+export const SCORERS = { app, flat, support, popular };
