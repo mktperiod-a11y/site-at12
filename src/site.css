@@ -1,7 +1,7 @@
 @font-face{font-family:"Body Sans";font-style:normal;font-weight:400;font-display:swap;src:url(type/pd-regular.woff2) format("woff2")}
 @font-face{font-family:"Body Sans";font-style:normal;font-weight:600;font-display:swap;src:url(type/pd-semibold.woff2) format("woff2")}
 @font-face{font-family:"Body Sans";font-style:normal;font-weight:700;font-display:swap;src:url(type/pd-bold.woff2) format("woff2")}
-:root{--bg:#fbf8f3;--card:#fffdf9;--ink:#1d1b18;--sub:#6b655c;--line:#e6dfd4;--key:#0f5e55;--key2:#e8f1ef;--gold:#f2b84b;--r:14px;
+:root{--bg:#fbf8f3;--card:#fffdf9;--ink:#1d1b18;--sub:#6b655c;--line:#e6dfd4;--key:#6f4a2f;--key2:#f3ebe4;--gold:#f2b84b;--r:14px;
 --app:#0f5e55;--flat:#7a4bc2;--support:#c2571b;--popular:#1f6fb8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
