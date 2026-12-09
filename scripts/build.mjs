@@ -196,7 +196,7 @@ ${script ? `<script src="/${script}" defer></script>\n` : ''}${ld.map((o) => `<s
 <a class="jump" href="#main">본문 바로가기</a>
 <header class="masthead"><div class="frame">
 <a class="logo-link" href="/"><span class="symbol" aria-hidden="true"></span><span class="wordmark">${esc(cfg.name)}</span>${cfg.tagline ? `<span class="slogan">${esc(cfg.tagline)}</span>` : ''}</a>
-<nav class="tabs" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>
+<nav class="tabs" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t).replace(/ 순위$/, '<span> 순위</span>')}</a>`).join('')}</nav>
 </div></header>
 <main id="main" class="frame" tabindex="-1">
 ${bc}
