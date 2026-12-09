@@ -131,8 +131,8 @@ const detail = {
   flat: (v, s) => {
     const sp = v.site.support || {};
     return { rows: [
-      ['정액제 메뉴', yes(true, '있음')],
-      ['자동결제·충전', yes(v.site.features.autoPay, '안내 있음')],
+      ['정액제', yes(true, '있음')],
+      ['자동결제', yes(v.site.features.autoPay, '있음')],
       ['앱', v.ios || v.play ? esc([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·')) : yes(false, '', '없음')],
       ['상담 시간', shortHours(sp)],
     ], note: `점수 내역 · 앱 점수 반영 ${pts(s.app)}/50 · ${esc(cfg.pages.support.short)} 점수 반영 ${pts(s.support)}/30 · 자동결제 안내 ${pts(s.auto)}/20`,
@@ -293,9 +293,9 @@ function home() {
 <p class="summary">${esc(P.desc.split(/(?<=[.?!])\s+/)[0])}</p>
 </section>
 <div class="notes">${tiles}</div>
-<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 그 쓰임새 순위에 들 근거가 확인되지 않았다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 순위와 대표번호가 보입니다.</span></p>${table}</section>
+<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 항목을 볼 수 있어요.</span></p>${table}</section>
 <section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
-<p>웹하드마다 올라오는 자료는 매일 바뀌고, 그중에는 권리자와 제휴하지 않은 자료도 섞여 있습니다. 그래서 ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 자료 수 대신 오래 써도 불편하지 않은지를 봅니다. 앱이 꾸준히 관리되는지, 정액제가 있는지, 막혔을 때 물어볼 곳이 있는지, 많은 사람이 쓰는지입니다.</p></section>`;
+<p>웹하드에 올라오는 자료는 매일 바뀝니다. 그래서 자료 수보다 오래 편하게 쓸 수 있는지를 봅니다. 많은 사람이 쓰는지, 앱이 잘 관리되는지, 정액제가 있는지, 문의할 곳이 있는지 확인해 보세요.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
 }
 
@@ -310,7 +310,7 @@ function vendorPage(v) {
     ['상담 시간', hoursText(s) ? esc(hoursText(s)) + (s.hours && !allDay(s) ? ` · 점심 제외 약 ${Math.round(netHours(s) * 2) / 2}시간` : '') : yes(false)],
     ['1:1 문의', yes(f.online24, '24시간·연중무휴 접수')],
     ['정액제', yes(f.flatRate, '메뉴 있음')],
-    ['자동결제·자동충전', yes(f.autoPay, '안내 있음')],
+    ['자동결제', yes(f.autoPay, '있음')],
     ['SNS 간편 로그인', yes(f.snsLogin, '있음')],
     ['휴대폰 번호 로그인', yes(f.phoneLogin, '있음', absent(v.id, 'phoneLogin') ? '없음' : undefined)],
     ['모바일 웹', yes(!!v.mobileUrl, '있음', '없음')],
@@ -333,7 +333,7 @@ ${readable ? '' : '<p class="caution">아래 홈페이지 항목은 아직 확�
 
 function criteria() {
   const P = cfg.pages.criteria;
-  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 아래 네 곳의 공개 정보를 매주 다시 확인합니다.</p></section>
+  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)}</p></section>
 <section class="sect"><h2>자료 출처</h2><ul>
 <li>업체 홈페이지</li>
 <li>구글 트렌드</li>
