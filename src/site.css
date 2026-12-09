@@ -101,7 +101,7 @@ main:focus{outline:none}
 .grid-cmp th[scope=row] a{color:var(--ink);font-weight:600;text-decoration:none}
 .grid-cmp td b{font-size:17px}
 .grid-cmp td.none{color:#bdb5a8}
-.grid-cmp td.first span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s);color:var(--ink);font-weight:600}
+.grid-cmp td.first span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s);background:color-mix(in srgb,var(--s) 65%,#fff);color:var(--ink);font-weight:600}
 .grid-cmp td.phone{color:var(--sub);font-variant-numeric:tabular-nums}
 .grid-cmp tbody tr:last-child>*{border-bottom:0}
 
