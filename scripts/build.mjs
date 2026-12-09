@@ -31,8 +31,16 @@ const josa = (w, a, b) => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? a : b);
 const banned = [...excluded.names, ...excluded.ids, ...excluded.domains];
 const hit = vendorsRaw.filter((v) => banned.some((b) => [v.id, v.name, v.url, v.mobileUrl].join(' ').includes(b)));
 if (hit.length) throw new Error(`제외 업체가 업체 목록에 있음: ${hit.length}곳 (data/vendors.json)`);
+// 소유자가 직접 확인한 항목(data/confirmed.json)은 자동 수집 결과에 더한다: 확인된 것만 켜고, 끄지는 않는다.
+const confirmed = existsSync('data/confirmed.json') ? (await read('data/confirmed.json')).sites || {} : {};
+const withConfirmed = (id, site) => {
+  const c = confirmed[id];
+  if (!c) return site;
+  const base = site?.readable ? site : { readable: true, support: null, features: {}, checkedAt: c.confirmedAt };
+  return { ...base, support: { ...(base.support || {}), ...(c.support || {}) }, features: { ...(base.features || {}), ...(c.features || {}) } };
+};
 const vendors = vendorsRaw.map((v) => ({
-  ...v, ios: stores.ios[v.id] || null, play: stores.play[v.id] || null, site: sitesData.sites[v.id] || null,
+  ...v, ios: stores.ios[v.id] || null, play: stores.play[v.id] || null, site: withConfirmed(v.id, sitesData.sites[v.id] || null),
 }));
 const CATS = ['app', 'flat', 'support', 'easy'];
 const rank = {};
@@ -318,6 +326,7 @@ function criteria() {
   const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${esc(P.desc)} 모든 항목은 누구나 직접 확인할 수 있는 공개 정보이고, 매주 자동으로 다시 확인합니다.</p></section>
 <section class="sect"><h2>자료 출처</h2><ul>
 <li><b>업체 홈페이지</b>: PC·모바일 첫 화면에 적힌 고객센터 전화번호와 상담 시간, 정액제 메뉴, 자동결제 안내, 간편 로그인 버튼을 읽습니다. 자료 목록과 제목은 읽지도 저장하지도 않습니다.</li>
+<li><b>로그인 뒤 화면</b>: 결제 화면처럼 로그인해야 보이는 곳에만 있는 항목은 운영자가 직접 들어가 확인한 내용을 같은 기준으로 반영합니다. 이 항목은 매주 자동으로 다시 확인되지 않습니다.</li>
 <li><b>App Store</b>: 한국 스토어 조회 API의 평점, 평가 수, 업데이트 날짜</li>
 <li><b>Google Play</b>: 한국 스토어 공개 페이지의 평점, 설치 수 구간, 업데이트 날짜</li></ul></section>
 ${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}

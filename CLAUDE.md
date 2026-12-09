@@ -33,6 +33,7 @@
 - `data/stores.json`: 스토어 수집 결과(아이폰·안드로이드, 실패 목록 포함)
 - `data/excluded.json`: 싣지 않는 업체(한글명·영문 id·도메인). 업체 목록에 들어가면 빌드가 멈춘다.
 - `data/sites.json`: 홈페이지 확인 결과
+- `data/confirmed.json`: 로그인 뒤 화면 등 자동 수집이 닿지 않는 곳에서 소유자가 직접 확인한 항목. 빌드가 자동 수집 결과에 더해 똑같이 표시한다. 자동 갱신되지 않으니 업체가 바꾸면 손으로 고친다.
 - `data/wordmarks.json`: 업체 공식 사이트 머리글 가로 로고의 원본 주소·확인일·크기(홈 비교표에 씀)
 - `scripts/fetch-stores.mjs`: 스토어 수집 / `scripts/fetch-icons.mjs`: 앱 아이콘 192px → `src/icon/`(메타데이터 제거)
 - `scripts/lib/strip.mjs`: PNG·JPEG 메타데이터 제거(외부 패키지 없이)
