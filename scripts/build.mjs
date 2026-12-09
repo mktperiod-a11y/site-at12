@@ -325,9 +325,9 @@ function vendorPage(v) {
 </section>
 <section class="sect"><h2>쓰임새별 순위</h2><ul class="standings">${places}</ul></section>
 <section class="sect"><h2>서비스 정보</h2>
-${readable ? '' : '<p class="caution">이 업체 홈페이지는 첫 화면 내용을 스크립트로만 그려서 자동으로 읽지 못했습니다. 아래 홈페이지 항목은 확인되지 않은 상태입니다.</p>'}
+${readable ? '' : '<p class="caution">아래 홈페이지 항목은 아직 확인되지 않은 상태입니다.</p>'}
 <table class="info"><tbody>${rows.map(([k, val]) => `<tr><th scope="row">${k}</th><td>${val}</td></tr>`).join('')}</tbody></table>
-<p class="hint">홈페이지 항목은 ${esc(v.name)} PC·모바일 첫 화면에 적힌 내용 기준입니다. "확인 안 됨"은 없다는 뜻이 아니라 첫 화면에서 찾지 못했다는 뜻입니다.${a.cnt ? ` 스토어 평점은 ${dot(stores.collectedAt)} 수집.` : ''}</p></section>`;
+<p class="hint">${esc(v.name)} PC·모바일 화면을 기준으로 작성했습니다. 자세한 내용은 직접 확인해 주세요.</p></section>`;
   return page({ path: `/w/${v.id}/`, title: fill(P.title, { name: v.name }), desc: fill(P.desc, { name: v.name }), body, crumbs: [[null, v.name]] });
 }
 
