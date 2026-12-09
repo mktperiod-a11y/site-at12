@@ -69,7 +69,7 @@ const wordmark = (v) => {
   const k = Math.min(28 / sz[1], 112 / sz[0]);
   return `<img class="mark" src="/wordmark/${v.id}.png" width="${Math.round(sz[0] * k)}" height="${Math.round(sz[1] * k)}" alt="${esc(v.name)}" loading="lazy">`;
 };
-const out = (v, label = '홈페이지') => `<a class="visit" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
+const out = (v, label = '홈페이지') => `<a class="visit go" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
 const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
 
