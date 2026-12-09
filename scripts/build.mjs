@@ -204,7 +204,7 @@ ${body}
 </main>
 <footer class="site-end"><div class="frame">
 <nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a></nav>
-<p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터)와 이용 규모(앱 설치 수, 업체 이름 검색 관심도)로 매기며 콘텐츠 양은 반영하지 않습니다.</p>
+<p><b>${esc(cfg.name)}</b> · 순위에 콘텐츠 양은 반영하지 않습니다.</p>
 <p>자료: 업체 홈페이지, 앱 마켓, 구글 트렌드.</p>
 <p><b>면책</b> · 이 사이트의 정보는 확인일에 각 업체 홈페이지와 앱 마켓에 공개된 내용을 기준으로 정리한 참고 자료입니다. 실제 내용은 달라질 수 있으니 가입·결제 전에 해당 업체에서 직접 확인해 주세요. ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 웹하드를 운영하지 않으며, 이 정보를 이용한 결과나 업체와 이용자 사이의 분쟁에 책임지지 않습니다.</p>
 <p><b>저작권</b> · 이 사이트의 순위, 표, 글의 저작권은 ${esc(cfg.name)}에 있습니다. 허락 없이 복제·전재하거나 상업적으로 재배포하면 법적 조치를 취할 수 있습니다. 업체 로고와 상표는 각 업체의 것입니다.</p>
@@ -280,7 +280,7 @@ function home() {
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
-  const cell = (c, v) => { const p = posOf(c, v.id); return p ? `<td><b>${p.rank}</b>위</td>` : '<td class="none">–</td>'; };
+  const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="k-${c}"><span class="first"><b>1</b>위</span></td>` : `<td><b>${p.rank}</b>위</td>`; };
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
@@ -294,7 +294,7 @@ function home() {
 <p class="summary">${esc(P.desc.split(/(?<=[.?!])\s+/)[0])}</p>
 </section>
 <div class="notes">${tiles}</div>
-<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.<span class="swipe-hint"> 표를 옆으로 밀면 나머지 항목을 볼 수 있어요.</span></p>${table}</section>
+<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.</p>${table}</section>
 <section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
 <p>웹하드에 올라오는 자료는 매일 바뀝니다. 그래서 자료 수보다 오래 편하게 쓸 수 있는지를 봅니다. 많은 사람이 쓰는지, 앱이 잘 관리되는지, 정액제가 있는지, 문의할 곳이 있는지 확인해 보세요.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: P.desc, body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
@@ -407,7 +407,7 @@ const hop = (v) => `<!doctype html>
 <body><p><a href="${esc(v.url)}" rel="nofollow noopener">${esc(v.name)} 홈페이지로 이동</a></p></body></html>
 `;
 for (const v of vendors) files[`to/${v.id}/index.html`] = hop(v);
-files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">처음으로</a></p></section>' });
+files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a class="visit go" href="/">처음으로</a></p></section>' });
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
