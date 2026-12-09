@@ -280,7 +280,7 @@ function home() {
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
-  const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="first k-${c}"><b>1</b>위</td>` : `<td><b>${p.rank}</b>위</td>`; };
+  const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="first k-${c}"><span><b>1</b>위</span></td>` : `<td><b>${p.rank}</b>위</td>`; };
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));

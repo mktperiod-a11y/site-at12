@@ -74,7 +74,7 @@ main.frame{padding-bottom:56px}
 .grid-cmp th[scope=row]{min-width:140px}
 /* 좁은 화면: 업체 로고 열을 왼쪽에 붙여 두고 순위만 옆으로 밀리게 */
 .grid-cmp thead th:first-child,.grid-cmp th[scope=row]{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
-@media(max-width:599px){table.grid-cmp{min-width:0;table-layout:fixed}.grid-cmp thead th:first-child{width:31%}.grid-cmp th[scope=row]{min-width:0;padding-left:10px;padding-right:6px}.grid-cmp img.mark{max-width:100%;height:auto}.grid-cmp td,.grid-cmp thead th{padding-left:2px;padding-right:2px}.grid-cmp thead th{font-size:12px;letter-spacing:-.03em}.grid-cmp td.phone,.grid-cmp thead th:last-child{display:none}}
+@media(max-width:599px){table.grid-cmp{min-width:0;table-layout:fixed}.grid-cmp thead th:first-child{width:31%}.grid-cmp th[scope=row]{min-width:0;padding-left:10px;padding-right:6px}.grid-cmp img.mark{max-width:100%;height:auto}.grid-cmp td,.grid-cmp thead th{padding-left:2px;padding-right:2px}.grid-cmp thead th{font-size:12px;letter-spacing:-.03em}.grid-cmp td.phone,.grid-cmp thead th:last-child{display:none}table.grid-cmp td.first span{width:36px;height:36px;font-size:13px}table.grid-cmp td.first b{font-size:15px}}
 main:focus{outline:none}
 .mark-text{font-weight:600}
 .k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-popular{--c:var(--popular)}
@@ -101,8 +101,7 @@ main:focus{outline:none}
 .grid-cmp th[scope=row] a{color:var(--ink);font-weight:600;text-decoration:none}
 .grid-cmp td b{font-size:17px}
 .grid-cmp td.none{color:#bdb5a8}
-.grid-cmp td.first{color:var(--s);font-weight:700}
-.grid-cmp td.first b{font-size:19px}
+.grid-cmp td.first span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s);color:var(--ink);font-weight:600}
 .grid-cmp td.phone{color:var(--sub);font-variant-numeric:tabular-nums}
 .grid-cmp tbody tr:last-child>*{border-bottom:0}
 
@@ -212,15 +211,14 @@ main:focus{outline:none}
 
 /* 마우스를 올렸을 때의 작은 움직임 (움직임 줄이기 설정이면 끔) */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-.entry,.standings li,.appicon,.note li,.note li .appicon,.grid-cmp img.mark,.grid-cmp td.first b,.visit,.end-links a,.all-link{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.entry,.standings li,.appicon,.note li,.note li .appicon,.grid-cmp img.mark,.grid-cmp td.first span,.visit,.end-links a,.all-link{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
 .entry:hover{transform:translateY(-3px);box-shadow:0 10px 20px -14px rgba(40,30,10,.4)}
 .entry:hover .appicon{transform:rotate(-6deg) scale(1.08)}
 .note li:hover{transform:translateX(4px)}
 .note li:hover .appicon{transform:rotate(-6deg) scale(1.1)}
 .all-link:hover{transform:translateX(4px)}
 .grid-cmp tbody tr:hover img.mark{transform:scale(1.06)}
-.grid-cmp td.first b{display:inline-block}
-.grid-cmp tbody tr:hover td.first b{transform:scale(1.2)}
+.grid-cmp tbody tr:hover td.first span{transform:scale(1.12)}
 .standings li:hover{transform:translateY(-3px);box-shadow:0 10px 20px -14px rgba(40,30,10,.4)}
 .visit:hover,.end-links a:hover{transform:translateY(-2px)}
 .visit:active{transform:translateY(0)}
