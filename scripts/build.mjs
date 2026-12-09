@@ -76,7 +76,7 @@ const wordmark = (v) => {
   const k = Math.min(28 / sz[1], 112 / sz[0]);
   return `<img class="mark" src="/wordmark/${v.id}.png" width="${Math.round(sz[0] * k)}" height="${Math.round(sz[1] * k)}" alt="${esc(v.name)}" loading="lazy">`;
 };
-const out = (v, label = '홈페이지') => `<a class="visit go" href="${esc(v.url)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
+const out = (v, label = '홈페이지') => `<a class="visit go" href="/to/${v.id}/" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
 const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
 
@@ -206,7 +206,7 @@ ${body}
 <nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a></nav>
 <p><b>${esc(cfg.name)}</b> · 순위는 서비스 정보(앱, 결제 방식, 고객센터)와 이용 규모(앱 설치 수, 업체 이름 검색 관심도)로 매기며 콘텐츠 양은 반영하지 않습니다.</p>
 <p>자료: 업체 홈페이지, 앱 마켓, 구글 트렌드.</p>
-<p><b>면책</b> · ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 정보를 정리해 보여 주는 사이트이며 웹하드를 직접 운영하지 않습니다. 업체와 이용자 사이의 가입·결제·이용에서 생기는 분쟁에는 책임지지 않습니다. 결제하기 전에 해당 업체의 공식 약관을 확인하세요.</p>
+<p><b>면책</b> · 이 사이트의 정보는 확인일에 각 업체 홈페이지와 앱 마켓에 공개된 내용을 기준으로 정리한 참고 자료입니다. 실제 내용은 달라질 수 있으니 가입·결제 전에 해당 업체에서 직접 확인해 주세요. ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 웹하드를 운영하지 않으며, 이 정보를 이용한 결과나 업체와 이용자 사이의 분쟁에 책임지지 않습니다.</p>
 <p><b>저작권</b> · 이 사이트의 순위, 표, 글의 저작권은 ${esc(cfg.name)}에 있습니다. 허락 없이 복제·전재하거나 상업적으로 재배포하면 법적 조치를 취할 수 있습니다. 업체 로고와 상표는 각 업체의 것입니다.</p>
 <p>권리자가 허락하지 않은 영상·책·프로그램은 내려받지도, 다시 올리지도 마세요.</p>
 </div></footer>
@@ -392,6 +392,21 @@ const files = { 'index.html': home(), 'criteria/index.html': criteria(), 'terms/
 for (const c of CATS) files[`${c}/index.html`] = catPage(c);
 for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
 const sitemap = Object.keys(files);
+// 업체 홈페이지로 곧장 넘기는 짧은 주소. 검색에는 싣지 않는다.
+const hop = (v) => `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="refresh" content="0;url=${esc(v.url)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>${esc(v.name)}${josa(v.name, '으로', '로')} 이동</title></head>
+<body><p><a href="${esc(v.url)}" rel="nofollow noopener">${esc(v.name)} 홈페이지로 이동</a></p></body></html>
+`;
+for (const v of vendors) files[`to/${v.id}/index.html`] = hop(v);
 files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">처음으로</a></p></section>' });
 
 await rm(OUT, { recursive: true, force: true });

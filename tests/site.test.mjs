@@ -147,3 +147,16 @@ test('고객응대 점수의 마지막 항목은 공지 최신성으로 본다',
   assert.strictEqual(supportScore({ site: site(false), notice: recent }).online, 25);
   assert.strictEqual(supportScore({ site: site(true) }).online, 0);
 });
+
+test('홈페이지 버튼은 짧은 이동 주소를 거치고, 그 페이지는 검색에 싣지 않는다', () => {
+  execFileSync('node', ['scripts/build.mjs', '--base-url', 'https://example.invalid/p']);
+  const vs = JSON.parse(readFileSync('data/vendors.json', 'utf8'));
+  const map = readFileSync('_site/sitemap.xml', 'utf8');
+  assert.ok(!map.includes('/to/'), '사이트맵에 이동 주소');
+  for (const v of vs) {
+    const html = readFileSync(`_site/to/${v.id}/index.html`, 'utf8');
+    assert.ok(html.includes(`content="0;url=${v.url}"`), `${v.id}: 이동 대상`);
+    assert.ok(html.includes('noindex'), `${v.id}: noindex`);
+    assert.ok(readFileSync(`_site/w/${v.id}/index.html`, 'utf8').includes(`href="/p/to/${v.id}/"`), `${v.id}: 버튼 주소`);
+  }
+});
