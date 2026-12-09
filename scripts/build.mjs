@@ -288,6 +288,7 @@ function home() {
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">업체 대표번호</th></tr></thead>
 <tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="phone">${esc(v.site?.support?.phone || '–')}</td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
+<p class="doc-cap">${dot(ref)} 확인 · 웹하드 ${vendors.length}곳 · 매주 갱신</p>
 <dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓·구글 트렌드</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
 <p class="summary">${esc(P.desc.split(/(?<=[.?!])\s+/)[0])}</p>
