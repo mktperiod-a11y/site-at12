@@ -157,12 +157,6 @@ function shortHours(sp) {
   if (!sp?.hours) return yes(false, '');
   return `${sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
 }
-const why = {
-  app: '앱이 없는 곳',
-  flat: '홈페이지 첫 화면에서 정액제 메뉴가 확인되지 않은 곳',
-  support: '홈페이지 첫 화면을 읽을 수 없었던 곳',
-  popular: '설치 수와 검색 관심도가 모두 확인되지 않은 곳',
-};
 
 function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, script = '' }) {
   const url = BASE + path;
@@ -248,7 +242,7 @@ ${fieldList(d.rows, top ? '' : ' mini')}</div>
 <p class="summary">${esc(P.desc)} <a href="/criteria/">${esc(cfg.pages.criteria.nav)} ›</a></p>
 </section>
 <ol class="board k-${c}">${rows}</ol>
-${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${why[c]}: ${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
+${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   // 스크립트는 앱 평점 순위에서만 허용한다(우리 파일 하나, 기기에 맞는 스토어 버튼 고르기)
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld, script: c === 'app' ? 'app-link.js' : '' });
