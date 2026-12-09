@@ -101,7 +101,7 @@ main:focus{outline:none}
 .grid-cmp th[scope=row] a{color:var(--ink);font-weight:600;text-decoration:none}
 .grid-cmp td b{font-size:17px}
 .grid-cmp td.none{color:#bdb5a8}
-.grid-cmp td.first{color:var(--c);font-weight:700}
+.grid-cmp td.first{color:var(--s);font-weight:700}
 .grid-cmp td.first b{font-size:19px}
 .grid-cmp td.phone{color:var(--sub);font-variant-numeric:tabular-nums}
 .grid-cmp tbody tr:last-child>*{border-bottom:0}
