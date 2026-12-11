@@ -287,7 +287,7 @@ function home() {
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">바로가기</th></tr></thead>
-<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="outcol"><a class="visit go" href="/to/${v.id}/" rel="nofollow noopener" target="_blank"><span class="lbl">홈페이지</span><span class="a11y-hidden"> ${esc(v.name)} (새 창)</span> ↗</a></td></tr>`).join('\n')}</tbody></table></div>`;
+<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="outcol"><a class="visit go" href="/to/${v.id}/" rel="nofollow noopener" target="_blank"><span class="lbl">홈페이지</span><span class="a11y-hidden"> ${esc(v.name)} (새 창)</span> <span class="arr">↗</span></a></td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-cap">${dot(ref)} 확인 · 웹하드 ${vendors.length}곳 · 매주 갱신</p>
 <dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓·구글 트렌드</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
