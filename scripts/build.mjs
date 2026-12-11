@@ -6,7 +6,7 @@ import { SCORERS, appInfo } from './lib/score.mjs';
 import { netHours } from './lib/extract.mjs';
 
 const arg = process.argv.indexOf('--base-url');
-const BASE = (arg > -1 ? process.argv[arg + 1] : process.env.BASE_URL || 'https://example.invalid').replace(/\/$/, '');
+const BASE = (arg > -1 ? process.argv[arg + 1] : process.env.BASE_URL || 'https://example.invalid').replace(/\/$/, '').replace(/^http:\/\/(?!localhost|127\.)/, 'https://');
 const ROOT = new URL(BASE).pathname.replace(/\/$/, '');
 const OUT = '_site';
 const read = async (f) => JSON.parse(await readFile(f, 'utf8'));
