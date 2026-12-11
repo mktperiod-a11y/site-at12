@@ -400,13 +400,13 @@ const hop = (v) => `<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta http-equiv="refresh" content="0;url=${esc(v.url)}">
+<meta http-equiv="refresh" content="0;url=${esc(v.goUrl || v.url)}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>${esc(v.name)} 홈페이지 여는 중</title></head>
-<body><p><a href="${esc(v.url)}" rel="nofollow noopener">${esc(v.name)} 홈페이지 열기</a></p></body></html>
+<body><p><a href="${esc(v.goUrl || v.url)}" rel="nofollow noopener">${esc(v.name)} 홈페이지 열기</a></p></body></html>
 `;
 for (const v of vendors) files[`to/${v.id}/index.html`] = hop(v);
 files['404.html'] = page({ path: '/404.html', title: '페이지를 찾을 수 없습니다', desc: '요청한 페이지가 없습니다.', noindex: true, body: '<section class="intro"><h1>페이지를 찾을 수 없습니다</h1><p><a class="visit go" href="/">처음으로</a></p></section>' });

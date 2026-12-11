@@ -155,7 +155,7 @@ test('홈페이지 버튼은 짧은 이동 주소를 거치고, 그 페이지는
   assert.ok(!map.includes('/to/'), '사이트맵에 이동 주소');
   for (const v of vs) {
     const html = readFileSync(`_site/to/${v.id}/index.html`, 'utf8');
-    assert.ok(html.includes(`content="0;url=${v.url}"`), `${v.id}: 이동 대상`);
+    assert.ok(html.includes(`content="0;url=${(v.goUrl || v.url).replaceAll('&', '&amp;')}"`), `${v.id}: 이동 대상`);
     assert.ok(html.includes('noindex'), `${v.id}: noindex`);
     assert.ok(readFileSync(`_site/w/${v.id}/index.html`, 'utf8').includes(`href="/p/to/${v.id}/"`), `${v.id}: 버튼 주소`);
   }

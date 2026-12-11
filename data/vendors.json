@@ -3,6 +3,7 @@
   "id": "ondisk",
   "name": "온디스크",
   "url": "https://new.ondisk.co.kr/",
+  "goUrl": "https://ondisk.co.kr/mbridge.php?iw=md&inpid=apptree&j=2",
   "mobileUrl": "https://m.ondisk.co.kr/",
   "iosAppId": "1536892993",
   "playId": "com.ondisk.mobile4v18M"
@@ -11,6 +12,7 @@
   "id": "kdisk",
   "name": "케이디스크",
   "url": "https://kdisk.co.kr/",
+  "goUrl": "https://kdisk.co.kr/mbridge.php?iw=md&inpid=apptree&j=2",
   "mobileUrl": "https://m.kdisk.co.kr/",
   "iosAppId": "1492405942",
   "playId": "com.kdisk.mobileapp5"
