@@ -175,7 +175,7 @@ function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${script ? "script-src 'self'; " : ''}style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin">
+<meta name="referrer" content="strict-origin">${path === '/' && cfg.naverVerify ? `\n<meta name="naver-site-verification" content="${esc(cfg.naverVerify)}">` : ''}
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${url}">`}
