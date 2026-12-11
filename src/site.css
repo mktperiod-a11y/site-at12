@@ -74,7 +74,7 @@ main.frame{padding-bottom:56px}
 .grid-cmp th[scope=row]{min-width:140px}
 /* 좁은 화면: 업체 로고 열을 왼쪽에 붙여 두고 순위만 옆으로 밀리게 */
 .grid-cmp thead th:first-child,.grid-cmp th[scope=row]{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
-@media(max-width:599px){table.grid-cmp{min-width:0;table-layout:fixed}.grid-cmp thead th:first-child{width:31%}.grid-cmp th[scope=row]{min-width:0;padding-left:10px;padding-right:6px}.grid-cmp img.mark{max-width:100%;height:auto}.grid-cmp td,.grid-cmp thead th{padding-left:2px;padding-right:2px}.grid-cmp thead th{font-size:12px;letter-spacing:-.03em}.grid-cmp td.phone,.grid-cmp thead th:last-child{display:none}table.grid-cmp td.first span{width:36px;height:36px;font-size:13px}table.grid-cmp td.first b{font-size:15px}}
+@media(max-width:599px){table.grid-cmp{min-width:0;table-layout:fixed}.grid-cmp thead th:first-child{width:31%}.grid-cmp th[scope=row]{min-width:0;padding-left:10px;padding-right:6px}.grid-cmp img.mark{max-width:100%;height:auto}.grid-cmp td,.grid-cmp thead th{padding-left:2px;padding-right:2px}.grid-cmp thead th{font-size:12px;letter-spacing:-.03em}.grid-cmp thead th:first-child{width:25%}.grid-cmp thead th:last-child{width:46px;font-size:0}table.grid-cmp td.outcol{padding:0 2px 0 0}.grid-cmp td.outcol .lbl{display:none}.grid-cmp td.outcol .visit{width:44px;padding:4px;border:0;background-clip:content-box;border-radius:14px}table.grid-cmp td.first span{width:36px;height:36px;font-size:13px}table.grid-cmp td.first b{font-size:15px}}
 main:focus{outline:none}
 .mark-text{font-weight:600}
 .k-app{--c:var(--app)}.k-flat{--c:var(--flat)}.k-support{--c:var(--support)}.k-popular{--c:var(--popular)}
@@ -102,7 +102,8 @@ main:focus{outline:none}
 .grid-cmp td b{font-size:17px}
 .grid-cmp td.none{color:#bdb5a8}
 .grid-cmp td.first span{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--s);background:color-mix(in srgb,var(--s) 65%,#fff);color:var(--ink);font-weight:600}
-.grid-cmp td.phone{color:var(--sub);font-variant-numeric:tabular-nums}
+.grid-cmp td.outcol .visit{min-width:44px}
+@media(max-width:359px){table.grid-cmp thead th:first-child{width:31%}table.grid-cmp td.outcol,table.grid-cmp thead th:last-child{display:none}}
 .grid-cmp tbody tr:last-child>*{border-bottom:0}
 
 /* 순위 목록 */
