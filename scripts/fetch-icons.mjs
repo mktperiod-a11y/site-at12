@@ -6,15 +6,19 @@ import { strip, kind } from './lib/strip.mjs';
 const vendors = JSON.parse(await readFile('data/vendors.json', 'utf8'));
 const stores = JSON.parse(await readFile('data/stores.json', 'utf8'));
 await mkdir('src/icon', { recursive: true });
-const sources = (id) => [
-  stores.ios[id]?.icon?.replace(/\/[^/]+$/, '/192x192bb.png'),
-  stores.play[id]?.icon && `${stores.play[id].icon}=s192`,
-].filter(Boolean);
+// 업체에 iconFrom: "play"가 있으면 Google Play 이미지를 먼저 쓴다(App Store 아트워크에 띠·여백이 들어간 곳).
+const sources = (v) => {
+  const list = [
+    stores.ios[v.id]?.icon?.replace(/\/[^/]+$/, '/192x192bb.png'),
+    stores.play[v.id]?.icon && `${stores.play[v.id].icon}=s192`,
+  ];
+  return (v.iconFrom === 'play' ? list.reverse() : list).filter(Boolean);
+};
 
 const missing = [];
 for (const v of vendors) {
   let saved = false;
-  for (const src of sources(v.id)) {
+  for (const src of sources(v)) {
     try {
       const r = await fetch(src, { headers: { accept: 'image/png,image/jpeg' } });
       if (!r.ok) continue;
