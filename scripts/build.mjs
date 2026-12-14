@@ -54,10 +54,10 @@ const CATS = ['popular', 'app', 'flat', 'support'];
 const rank = {};
 for (const c of CATS) {
   const scored = vendors.map((v) => ({ v, s: SCORERS[c](v, ref) })).filter((x) => x.s);
-  // 동점이면 고객응대·정액제는 공지가 더 최근인 곳이 앞, 그다음은 이용 규모(인기 점수)가 큰 곳, 그래도 같으면 가나다순
+  // 동점이면 고객응대는 이용 규모(인기 점수)가 큰 곳이 앞, 그다음은 공지가 더 최근인 곳. 정액제는 공지가 먼저, 그다음 이용 규모. 그래도 같으면 가나다순
   const recent = (x) => (c === 'support' || c === 'flat' ? x.v.notice?.latest || '' : '');
   const reach = (x) => (c === 'support' || c === 'flat' ? SCORERS.popular(x.v)?.total || 0 : 0);
-  scored.sort((a, b) => b.s.total - a.s.total || recent(b).localeCompare(recent(a)) || reach(b) - reach(a) || a.v.name.localeCompare(b.v.name, 'ko'));
+  scored.sort((a, b) => b.s.total - a.s.total || (c === 'support' ? reach(b) - reach(a) : 0) || recent(b).localeCompare(recent(a)) || reach(b) - reach(a) || a.v.name.localeCompare(b.v.name, 'ko'));
   scored.forEach((x, i) => { x.rank = i + 1; });
   rank[c] = scored;
 }
