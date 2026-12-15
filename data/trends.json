@@ -72,5 +72,10 @@
    "seenAt": "2026-12-09"
   }
  },
- "failed": []
+ "failed": [
+  "kdisk·filebogo·yesfile·wedisk: 응답 429",
+  "filenori·filekuki·filesun·filejo: 응답 429",
+  "filemong·filemaru·ssadafile·filecity: 응답 429",
+  "todisk·filestar·geniefile·bigfile: 응답 429"
+ ]
 }
