@@ -94,7 +94,7 @@ const facts = {
     t.push([v.ios && '아이폰', v.play && '안드로이드'].filter(Boolean).join('·') + ' 앱');
     if (a.cnt) t.push(`평가 ${n(a.cnt)}건 ★${a.raw.toFixed(1)}`);
     if (v.play?.installs) t.push(`설치 ${inst(v.play.installs)}`);
-    if (a.last !== Infinity) t.push(a.last <= 60 ? '최근 두 달 안에 업데이트' : `마지막 업데이트 ${Math.round(a.last / 30)}개월 전`);
+    if (a.last !== Infinity) t.push(a.last <= 90 ? '최근 석 달 안에 업데이트' : `마지막 업데이트 ${Math.round(a.last / 30)}개월 전`);
     return t;
   },
   flat: (v) => {
@@ -119,7 +119,7 @@ const pts = (x) => (Number.isInteger(x) ? x : x.toFixed(1));
 const detail = {
   app: (v, s) => {
     const a = appInfo(v.play, v.ios, ref);
-    const upd = a.last === Infinity ? '확인 안 됨' : a.last <= 60 ? '두 달 안' : `${Math.round(a.last / 30)}개월 전`;
+    const upd = a.last === Infinity ? '확인 안 됨' : a.last <= 90 ? '석 달 안' : `${Math.round(a.last / 30)}개월 전`;
     return { rows: [
       ['아이폰', yes(!!v.ios, '있음', '없음')],
       ['안드로이드', yes(!!v.play, '있음', '없음')],

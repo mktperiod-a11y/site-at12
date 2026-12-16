@@ -18,7 +18,7 @@ export function app(v, ref) {
   const a = appInfo(v.play, v.ios, ref);
   const avail = (v.ios ? 15 : 0) + (v.play ? 15 : 0);
   const rating = r1((a.bayes / 5) * 50);
-  const care = a.last <= 60 ? 20 : a.last <= 180 ? 17 : a.last <= 365 ? 10 : 0;
+  const care = a.last <= 90 ? 20 : a.last <= 180 ? 17 : a.last <= 365 ? 10 : 0;
   return { total: Math.round(avail + rating + care), avail, rating, care };
 }
 
