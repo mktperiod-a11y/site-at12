@@ -1,30 +1,48 @@
 {
- "checkedAt": "2026-12-15",
+ "checkedAt": "2026-12-16",
  "source": "업체 홈페이지 PC·모바일 첫 화면",
  "sites": {
   "ondisk": {
    "readable": true,
-   "support": null,
-   "features": {
-    "flatRate": false,
-    "autoPay": false,
-    "snsLogin": false,
-    "phoneLogin": false,
-    "online24": false
+   "support": {
+    "phone": "1599-6221",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": null,
+    "weekdayOnly": true
    },
-   "checkedAt": "2026-12-15"
+   "features": {
+    "flatRate": true,
+    "autoPay": true,
+    "snsLogin": true,
+    "phoneLogin": true,
+    "online24": true
+   },
+   "checkedAt": "2026-12-16",
+   "keptFrom": "2026-12-09"
   },
   "kdisk": {
    "readable": true,
-   "support": null,
-   "features": {
-    "flatRate": false,
-    "autoPay": false,
-    "snsLogin": false,
-    "phoneLogin": false,
-    "online24": false
+   "support": {
+    "phone": "1599-6227",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": null,
+    "weekdayOnly": true
    },
-   "checkedAt": "2026-12-15"
+   "features": {
+    "flatRate": true,
+    "autoPay": true,
+    "snsLogin": true,
+    "phoneLogin": true,
+    "online24": true
+   },
+   "checkedAt": "2026-12-16",
+   "keptFrom": "2026-12-09"
   },
   "filebogo": {
    "readable": true,
@@ -47,7 +65,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "yesfile": {
    "readable": true,
@@ -70,7 +88,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "wedisk": {
    "readable": true,
@@ -90,7 +108,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filenori": {
    "readable": true,
@@ -107,7 +125,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filekuki": {
    "readable": true,
@@ -127,7 +145,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filesun": {
    "readable": true,
@@ -150,7 +168,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filejo": {
    "readable": true,
@@ -167,13 +185,30 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filemong": {
-   "readable": false,
-   "support": null,
-   "features": null,
-   "checkedAt": "2026-12-15"
+   "readable": true,
+   "support": {
+    "phone": "1833-4725",
+    "hours": [
+     10,
+     18
+    ],
+    "lunch": [
+     12,
+     13.5
+    ],
+    "weekdayOnly": true
+   },
+   "features": {
+    "flatRate": true,
+    "autoPay": false,
+    "snsLogin": true,
+    "phoneLogin": false,
+    "online24": true
+   },
+   "checkedAt": "2026-12-16"
   },
   "filemaru": {
    "readable": true,
@@ -196,7 +231,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "ssadafile": {
    "readable": true,
@@ -219,7 +254,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filecity": {
    "readable": true,
@@ -242,7 +277,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "todisk": {
    "readable": true,
@@ -259,7 +294,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "filestar": {
    "readable": true,
@@ -276,7 +311,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "geniefile": {
    "readable": true,
@@ -299,7 +334,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   },
   "bigfile": {
    "readable": true,
@@ -322,7 +357,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-15"
+   "checkedAt": "2026-12-16"
   }
  }
 }

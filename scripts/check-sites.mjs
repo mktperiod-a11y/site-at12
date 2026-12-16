@@ -1,7 +1,7 @@
 // 업체 홈페이지(PC·모바일) 첫 화면에서 고객센터·결제 방식·로그인 방식을 확인해 data/sites.json에 기록한다.
-// 접속에 실패하면 지난 기록을 유지하고, 끝내 읽을 내용이 없으면 "확인 못 함"으로 둔다.
+// 접속에 실패하거나 점검 등으로 정보가 비어 보이면 지난 기록을 유지하고(lib/extract.mjs carry), 끝내 읽을 내용이 없으면 "확인 못 함"으로 둔다.
 import { readFile, writeFile } from 'node:fs/promises';
-import { decode, toText, support, features } from './lib/extract.mjs';
+import { decode, toText, support, features, carry } from './lib/extract.mjs';
 
 const read = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 const vendors = await read('data/vendors.json', []);
@@ -51,9 +51,10 @@ for (const v of vendors) {
   }
   if (!reached) { if (prev[v.id]) sites[v.id] = prev[v.id]; console.warn(`${v.id}: 접속 실패, 지난 기록 유지`); continue; }
   const readable = text.length > 400;
-  sites[v.id] = readable
+  const fresh = readable
     ? { readable, support: support(text), features: features(text, raw), checkedAt: today }
     : { readable, support: null, features: null, checkedAt: today };
-  console.log(v.id, readable ? '확인' : '읽을 내용 없음');
+  sites[v.id] = carry(prev[v.id], fresh, today);
+  console.log(v.id, sites[v.id].keptFrom ? `정보가 비어 보여 지난 기록 유지(${sites[v.id].keptFrom})` : readable ? '확인' : '읽을 내용 없음');
 }
 await writeFile('data/sites.json', JSON.stringify({ checkedAt: today, source: '업체 홈페이지 PC·모바일 첫 화면', sites }, null, 1) + '\n');

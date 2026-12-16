@@ -71,3 +71,15 @@ export function features(text, html = '') {
 }
 
 export const netHours = (s) => (s?.hours ? s.hours[1] - s.hours[0] - (s.lunch ? s.lunch[1] - s.lunch[0] : 0) : 0);
+
+// 업체 서버 점검 등으로 첫 화면이 잠시 비어 보일 때: 읽을 내용이 없거나, 지난번에 읽힌 고객센터 정보가 통째로 사라졌으면
+// 지난 기록(고객센터·기능)을 그대로 쓰고 확인일만 오늘로 바꾼다. 처음 이어 쓴 날(keptFrom)부터 28일이 지나면 새 결과를 받아들인다.
+const KEEP_DAYS = 28;
+export function carry(prev, next, today) {
+  const good = prev?.readable && (prev.support || prev.features);
+  const down = !next.readable || (prev?.support && !next.support);
+  if (!good || !down) return next;
+  const since = prev.keptFrom || prev.checkedAt;
+  if (!since || (Date.parse(today) - Date.parse(since)) / 864e5 > KEEP_DAYS) return next;
+  return { readable: true, support: prev.support, features: prev.features, checkedAt: today, keptFrom: since };
+}

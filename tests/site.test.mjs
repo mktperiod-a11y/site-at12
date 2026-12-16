@@ -160,3 +160,20 @@ test('홈페이지 버튼은 짧은 이동 주소를 거치고, 그 페이지는
     assert.ok(readFileSync(`_site/w/${v.id}/index.html`, 'utf8').includes(`href="/p/to/${v.id}/"`), `${v.id}: 버튼 주소`);
   }
 });
+
+test('업체 화면이 잠시 비어 보이면 지난 기록을 쓰고 확인일만 바꾼다', async () => {
+  const { carry } = await import('../scripts/lib/extract.mjs');
+  const prev = { readable: true, support: { phone: '1500-0000', hours: [10, 18], lunch: null, weekdayOnly: true }, features: { flatRate: true }, checkedAt: '2026-12-09' };
+  const empty = { readable: true, support: null, features: { flatRate: false }, checkedAt: '2026-12-15' };
+  const kept = carry(prev, empty, '2026-12-15');
+  assert.deepEqual(kept.support, prev.support);
+  assert.deepEqual(kept.features, prev.features);
+  assert.equal(kept.checkedAt, '2026-12-15');
+  assert.equal(kept.keptFrom, '2026-12-09');
+  assert.equal(carry(prev, { readable: false, support: null, features: null, checkedAt: '2026-12-15' }, '2026-12-15').keptFrom, '2026-12-09');
+  // 정보가 읽히면 새 결과를 쓴다
+  const ok = { readable: true, support: { phone: '1500-0000', hours: [9, 18], lunch: null, weekdayOnly: true }, features: { flatRate: false }, checkedAt: '2026-12-15' };
+  assert.equal(carry(prev, ok, '2026-12-15'), ok);
+  // 이어 쓴 지 28일이 넘으면 새 결과를 받아들인다
+  assert.equal(carry({ ...kept, keptFrom: '2026-11-01' }, empty, '2026-12-15'), empty);
+});
