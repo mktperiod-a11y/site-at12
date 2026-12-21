@@ -1,5 +1,6 @@
 // 방문 통계(Google Analytics 4). 운영 주소에서만 보낸다. 무엇을 모으는지는 /privacy/ 에 밝힌다.
-// 이벤트: go_service(업체 홈페이지 버튼), select_service(업체 상세로 이동), view_area(첫 화면 구역이 1초 이상 보임)
+// 이벤트: go_service(업체 홈페이지 버튼), select_service(업체 상세로 이동), select_tab(순위 페이지로 이동),
+// view_area(첫 화면 구역이 1초 이상 보임)
 (function () {
   var me = document.currentScript;
   var id = me && me.getAttribute('data-id'), host = me && me.getAttribute('data-host');
@@ -22,9 +23,14 @@
   }, true);
 
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[data-go],a[data-sel]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[data-go],a[data-sel],a[data-tab]') : null;
     if (!a) return;
     var p = { placement: a.getAttribute('data-pl') };
+    if (a.hasAttribute('data-tab')) {
+      p.tab = a.getAttribute('data-tab');
+      gtag('event', 'select_tab', p);
+      return;
+    }
     if (a.hasAttribute('data-go')) {
       p.service = a.getAttribute('data-go');
       p.link_type = a.getAttribute('data-lt');

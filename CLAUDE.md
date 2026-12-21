@@ -19,7 +19,7 @@
 9. 광고·폼·외부 글꼴·CDN을 쓰지 않는다. 인라인 style·script도 쓰지 않는다(CSP `default-src 'none'`). 스크립트 예외는 둘(소유자 결정)이다.
    - 앱 평점 순위(`/app/`)의 `src/app-link.js`: 휴대폰에서는 기기에 맞는 스토어 버튼 하나만 남기고 PC에서는 스토어 버튼을 감춘다. 저장·전송은 하지 않는다.
    - 방문 통계 `src/ga.js`(Google Analytics 4, 소유자 요청 2026-12-21): 측정 ID는 배포 설정 `GA_ID`로 받고, 운영 주소로 빌드할 때만 `<title>` 바로 뒤에 넣는다. 이동 페이지(`/to/`)와 404에는 넣지 않고, 실행할 때 주소가 빌드한 주소와 다르면 아무것도 보내지 않는다. GTM 컨테이너는 쓰지 않는다. 무엇을 모으는지는 `/privacy/`에 밝힌다.
-   - 이벤트는 go_service·select_service·view_area 셋만 쓴다(공통 측정 표준). 매개변수는 service·placement·link_type·rank·row·area·via뿐이고, 값은 빌드가 링크에 붙이는 `data-go`·`data-sel`·`data-pl`·`data-lt`·`data-rank`·`data-row`·`data-area`에서만 온다. 새 이벤트·매개변수·값 이름을 만들지 않는다.
+   - 이벤트는 go_service·select_service·select_tab·view_area 넷만 쓴다(공통 측정 표준). 목적은 방문자가 어떤 길로 업체 홈페이지 버튼(go_service)까지 가는지 보는 것이다. select_tab은 이 사이트에서 순위 페이지로 옮겨 가는 링크(상단 메뉴, 첫 화면 순위 제목·"전체 ›", 비교 표 머리글, 상세 페이지 순위 카드, 평가 기준 제목)에 쓰고 tab과 placement를 함께 보낸다(소유자 결정). 매개변수는 service·placement·link_type·rank·row·tab·area·via뿐이고, 값은 빌드가 링크에 붙이는 `data-go`·`data-sel`·`data-tab`·`data-pl`·`data-lt`·`data-rank`·`data-row`·`data-area`에서만 온다. 새 이벤트·매개변수·값 이름을 만들지 않는다.
 
 ## 점수 (각 100점)
 `scripts/lib/score.mjs`

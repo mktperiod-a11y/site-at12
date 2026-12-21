@@ -81,6 +81,8 @@ const wordmark = (v) => {
 };
 // 측정용 표시: data-go=업체 id, data-pl=버튼 자리, data-lt=링크 종류, data-rank=그 자리에서 보이는 순위(있을 때만)
 const goAttr = (v, pl, r) => ` data-go="${v.id}" data-pl="${pl}" data-lt="${v.goUrl ? 'affiliate' : 'normal'}"${r ? ` data-rank="${r}"` : ''}`;
+// 순위 페이지(또는 전체)로 옮겨 가는 링크: data-tab=가는 곳, data-pl=누른 자리
+const tabAttr = (tab, pl) => ` data-tab="${tab}" data-pl="${pl}"`;
 const selAttr = (v, pl, row) => ` data-sel="${v.id}" data-pl="${pl}" data-row="${row}"`;
 const out = (v, label = '홈페이지', pl = '', r = 0) => `<a class="visit go" href="/to/${v.id}/"${goAttr(v, pl, r)} rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
 const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
@@ -203,7 +205,7 @@ ${script ? `<script src="/${script}" defer></script>\n` : ''}${ld.map((o) => `<s
 <a class="jump" href="#main">본문 바로가기</a>
 <header class="masthead"><div class="frame">
 <a class="logo-link" href="/"><span class="symbol" aria-hidden="true"></span><span class="wordmark">${esc(cfg.name)}</span>${cfg.tagline ? `<span class="slogan">${esc(cfg.tagline)}</span>` : ''}</a>
-<nav class="tabs" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${esc(t).replace(/ 순위$/, '<span> 순위</span>')}</a>`).join('')}</nav>
+<nav class="tabs" aria-label="주 메뉴">${nav.map(([h, t]) => `<a href="${h}"${tabAttr(h === '/' ? 'home' : h.replaceAll('/', ''), 'header_nav')}${h === path ? ' aria-current="page"' : ''}>${esc(t).replace(/ 순위$/, '<span> 순위</span>')}</a>`).join('')}</nav>
 </div></header>
 <main id="main" class="frame" tabindex="-1">
 ${bc}
@@ -284,16 +286,16 @@ function home() {
   const dotColor = { popular: '#7db7ee', app: '#5fcdb9', flat: '#b9a0f2', support: '#f2a06e' };
   const pic = (c) => `<svg class="glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20.5" cy="4" r="7.5" fill="${dotColor[c]}" stroke="none"/>${glyph[c].replaceAll('.500', '.5').replaceAll('.300', '.3').replaceAll('.700', '.7').replaceAll('.200', '.2')}</svg>`;
   const tiles = CATS.map((c) => `<section class="note k-${c}">
-<h2>${pic(c)}<a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
+<h2>${pic(c)}<a href="/${c}/"${tabAttr(c, `home_preview_${c}`)}>${esc(cfg.pages[c].h1)}</a></h2>
 <ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }, i) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/"${selAttr(v, `home_preview_${c}`, i + 1)}>${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
-<a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
+<a class="all-link" href="/${c}/"${tabAttr(c, `home_more_${c}`)}>${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
   const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="first k-${c}"><span><b>1</b>위</span></td>` : `<td><b>${p.rank}</b>위</td>`; };
   const ranksOf = (v) => CATS.map((c) => posOf(c, v.id)?.rank).filter(Boolean);
   const avg = (v) => { const r = ranksOf(v); return r.length ? r.reduce((t, x) => t + x, 0) / r.length : 99; };
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 순위 한눈에 보기</caption>
-<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">바로가기</th></tr></thead>
+<thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/"${tabAttr(c, 'home_compare')}>${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">바로가기</th></tr></thead>
 <tbody>${order.map((v, i) => `<tr><th scope="row"><a href="/w/${v.id}/"${selAttr(v, 'home_compare', i + 1)}>${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="outcol"><a class="visit go" href="/to/${v.id}/"${goAttr(v, 'home_compare')} rel="nofollow noopener" target="_blank"><span class="lbl">홈페이지</span><span class="a11y-hidden"> ${esc(v.name)} (새 창)</span> <span class="arr">↗</span></a></td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-cap">${dot(ref)} 확인 · 웹하드 ${vendors.length}곳 · 매주 갱신</p>
@@ -326,7 +328,7 @@ function vendorPage(v) {
     ['아이폰 앱', v.ios ? `★${v.ios.rating.toFixed(1)} · 평가 ${n(v.ios.ratingCount)}건 · ${dot(v.ios.updated)} 업데이트` : '<span class="off">없음</span>'],
     ['안드로이드 앱', v.play ? `${v.play.rating != null ? `★${v.play.rating.toFixed(1)} · ` : ''}설치 ${inst(v.play.installs)}${v.play.updated ? ` · ${dot(v.play.updated)} 업데이트` : ''}` : '<span class="off">없음</span>'],
   ];
-  const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="k-${c}"><a href="/${c}/">${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : '<small>이 순위에 없음</small>'}</li>`; }).join('');
+  const places = CATS.map((c) => { const p = posOf(c, v.id); return `<li class="k-${c}"><a href="/${c}/"${tabAttr(c, 'detail_ranking')}>${esc(cfg.pages[c].nav)}</a><b>${p ? `${p.rank}위` : '–'}</b>${p ? bar(p.s.total) : '<small>이 순위에 없음</small>'}</li>`; }).join('');
   const body = `<section class="intro">
 <div class="vendor-head">${icon(v, 64)}<div><p class="stamp">${dot(v.site?.checkedAt || ref)} 확인</p><h1>${esc(v.name)}</h1></div></div>
 <p class="summary">${esc(fill(P.summary, { name: v.name }))}</p>
@@ -349,7 +351,7 @@ function criteria() {
 <li>App Store</li>
 <li>Google Play</li></ul>
 <p class="hint">자료 목록이나 제목 같은 콘텐츠는 읽지도 저장하지도 않습니다.</p></section>
-${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
+${CATS.map((c) => `<section class="sect k-${c}"><h2><a href="/${c}/"${tabAttr(c, 'criteria_method')}>${esc(cfg.pages[c].h1)}</a></h2>${formula[c]}</section>`).join('\n')}
 <section class="sect"><h2>점수와 순서</h2><p>순위마다 위 지표에 비중을 달리 두어 100점 만점으로 매깁니다. 점수가 같으면 운영 상태, 이용 규모, 업체 이름 순으로 정합니다.</p></section>
 <section class="sect"><h2>반영하지 않는 것</h2><ul><li>자료 수, 최신 자료가 빨리 올라오는지 같은 콘텐츠 양</li><li>업체가 내는 광고비나 제휴 여부</li></ul></section>`;
   return page({ path: '/criteria/', title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]] });

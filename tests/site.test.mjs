@@ -206,6 +206,16 @@ test('방문 통계: 운영 주소 빌드에만, 이동·404 페이지에는 넣
     }
   }
   assert.ok(go > 30 && sel > 80);
+  // 순위 페이지로 가는 링크는 어디서 눌렀는지 싣는다
+  const tabPlaces = /^(header_nav|home_(preview|more)_(popular|app|flat|support)|home_compare|detail_ranking|criteria_method)$/;
+  const home = readFileSync('_site/index.html', 'utf8');
+  const tabs = home.match(/<a [^>]*data-tab="[^>]*>/g) || [];
+  assert.equal(tabs.length, 5 + 4 + 4 + 4);
+  for (const a of tabs) {
+    const tab = a.match(/data-tab="([^"]*)"/)[1], pl = a.match(/data-pl="([^"]*)"/)[1];
+    assert.match(pl, tabPlaces, a);
+    assert.ok(a.includes(tab === 'home' ? 'href="/"' : `href="/${tab}/"`), a);
+  }
   // 측정 ID가 없거나 운영 주소가 아니면 넣지 않는다
   for (const [base, env] of [['https://example.com', {}], ['https://someone.github.io/p', { GA_ID: 'G-TEST00000' }]]) {
     const e = { ...process.env, ...env }; if (!env.GA_ID) delete e.GA_ID;
