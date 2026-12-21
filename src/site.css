@@ -183,7 +183,7 @@ main:focus{outline:none}
 
 .site-end{border-top:1px solid var(--line);background:var(--card);color:var(--sub);font-size:13px;padding:22px 0 30px}
 .site-end p{margin:4px 0}
-.end-links{display:flex;gap:8px;margin:0 0 12px}
+.end-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .end-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
 .end-links a:hover,.end-links a[aria-current]{border-color:var(--key)}
 .summary a{white-space:nowrap}

@@ -37,6 +37,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: node scripts/build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
+        env:
+          GA_ID: ${{ vars.GA_ID || 'G-01SW2CL3R8' }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

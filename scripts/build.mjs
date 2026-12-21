@@ -9,6 +9,9 @@ const arg = process.argv.indexOf('--base-url');
 const BASE = (arg > -1 ? process.argv[arg + 1] : process.env.BASE_URL || 'https://example.invalid').replace(/\/$/, '').replace(/^http:\/\/(?!localhost|127\.)/, 'https://');
 const ROOT = new URL(BASE).pathname.replace(/\/$/, '');
 const OUT = '_site';
+// 방문 통계: 측정 ID는 배포 설정(GA_ID)에서 받고, 운영 주소로 빌드할 때만 넣는다. 미리보기·검사 빌드에는 들어가지 않는다.
+const HOST = new URL(BASE).hostname;
+const GA = /^G-[A-Z0-9]+$/.test(process.env.GA_ID || '') && !/^(localhost|127\.)|\.github\.io$|\.invalid$/.test(HOST) ? process.env.GA_ID : '';
 const read = async (f) => JSON.parse(await readFile(f, 'utf8'));
 
 const cfg = await read('data/site.json');
@@ -76,7 +79,10 @@ const wordmark = (v) => {
   const k = Math.min(28 / sz[1], 112 / sz[0]);
   return `<img class="mark" src="/wordmark/${v.id}.png" width="${Math.round(sz[0] * k)}" height="${Math.round(sz[1] * k)}" alt="${esc(v.name)}" loading="lazy">`;
 };
-const out = (v, label = '홈페이지') => `<a class="visit go" href="/to/${v.id}/" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
+// 측정용 표시: data-go=업체 id, data-pl=버튼 자리, data-lt=링크 종류, data-rank=그 자리에서 보이는 순위(있을 때만)
+const goAttr = (v, pl, r) => ` data-go="${v.id}" data-pl="${pl}" data-lt="${v.goUrl ? 'affiliate' : 'normal'}"${r ? ` data-rank="${r}"` : ''}`;
+const selAttr = (v, pl, row) => ` data-sel="${v.id}" data-pl="${pl}" data-row="${row}"`;
+const out = (v, label = '홈페이지', pl = '', r = 0) => `<a class="visit go" href="/to/${v.id}/"${goAttr(v, pl, r)} rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
 const bar = (t, unit = '') => `<span class="meter" aria-label="${t}점"><b>${t}${unit ? `<small>${unit}</small>` : ''}</b><i class="w${Math.max(0, Math.min(100, Math.round(t)))}"></i></span>`;
 const yes = (on, a, b = '확인 안 됨') => `<span class="${on ? 'on' : 'off'}">${on ? a : b}</span>`;
 
@@ -164,7 +170,8 @@ function shortHours(sp, days = true) {
   return `${days && sp.weekdayOnly ? '<small>평일</small> ' : ''}${hh(sp.hours[0])}~${hh(sp.hours[1])}`;
 }
 
-function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, script = '' }) {
+function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, script = '', track = true }) {
+  const ga = track && !noindex ? GA : '';
   const url = BASE + path;
   const full = path === '/' ? title : title + fill(cfg.titleSuffix);
   const nav = [['/', '전체'], ...CATS.map((c) => [`/${c}/`, cfg.pages[c].nav])];
@@ -174,10 +181,10 @@ function page({ path, title, desc, body, crumbs = [], ld = [], noindex = false, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${script ? "script-src 'self'; " : ''}style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${script || ga ? `script-src 'self'${ga ? ' https://www.googletagmanager.com' : ''}; ` : ''}${ga ? 'connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; ' : ''}style-src 'self'; img-src 'self'${ga ? ' https://*.google-analytics.com https://*.googletagmanager.com' : ''}; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">${path === '/' && cfg.naverVerify ? `\n<meta name="naver-site-verification" content="${esc(cfg.naverVerify)}">` : ''}
 <title>${esc(full)}</title>
-<meta name="description" content="${esc(desc)}">
+${ga ? `<script src="/ga.js" data-id="${ga}" data-host="${esc(HOST)}" defer></script>\n` : ''}<meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(cfg.name)}">
@@ -203,7 +210,7 @@ ${bc}
 ${body}
 </main>
 <footer class="site-end"><div class="frame">
-<nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a></nav>
+<nav class="end-links" aria-label="안내"><a href="/criteria/"${path === '/criteria/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.criteria.nav)}</a><a href="/terms/"${path === '/terms/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.terms.nav)}</a><a href="/privacy/"${path === '/privacy/' ? ' aria-current="page"' : ''}>${esc(cfg.pages.privacy.nav)}</a></nav>
 <p><b>${esc(cfg.name)}</b> · 순위에 콘텐츠 양은 반영하지 않습니다.</p>
 <p>자료: 업체 홈페이지, 앱 마켓, 구글 트렌드.</p>
 <p><b>면책</b> · 이 사이트의 정보는 확인일에 각 업체 홈페이지와 앱 마켓에 공개된 내용을 기준으로 정리한 참고 자료입니다. 실제 내용은 달라질 수 있으니 가입·결제 전에 해당 업체에서 직접 확인해 주세요. ${esc(cfg.name)}${josa(cfg.name, '은', '는')} 웹하드를 운영하지 않으며, 이 정보를 이용한 결과나 업체와 이용자 사이의 분쟁에 책임지지 않습니다.</p>
@@ -223,24 +230,24 @@ function catPage(c) {
   const left = vendors.filter((v) => !posOf(c, v.id));
   // 쓰임새에 맞는 버튼: 앱 순위는 스토어, 문의 응대는 전화. 홈페이지는 늘 함께 둔다.
   const link = (href, label, store = '') => `<a class="visit"${store ? ` data-store="${store}"` : ''} href="${esc(href)}" rel="nofollow noopener" target="_blank">${label}<span class="a11y-hidden"> (새 창)</span> ↗</a>`;
-  const buttons = (v) => {
+  const buttons = (v, r) => {
     const b = [];
     if (c === 'app' && v.iosAppId) b.push(link(`https://apps.apple.com/kr/app/id${v.iosAppId}`, '아이폰', 'ios'));
     if (c === 'app' && v.playId) b.push(link(`https://play.google.com/store/apps/details?id=${v.playId}`, '안드로이드', 'android'));
     const ph = v.site?.support?.phone;
     if (c === 'support' && ph) b.push(`<a class="visit" href="tel:${ph.replaceAll('-', '')}">전화 ${esc(ph)}</a>`);
-    b.push(out(v));
+    b.push(out(v, '홈페이지', `list_ranking_${c}`, r));
     return `<div class="btns">${b.join('')}</div>`;
   };
   // 1~3위는 큰 카드(칸 + 점수 내역 + 버튼), 4위부터는 같은 칸을 작게 담은 한 줄 카드
-  const rows = list.map(({ v, s, rank: r }) => {
+  const rows = list.map(({ v, s, rank: r }, i) => {
     const d = detail[c](v, s), top = r <= 3;
     return `<li class="entry${r === 1 ? ' top1' : ''}${top ? '' : ' slim'}">
 <span class="pos">${r}<small>위</small></span>
 ${icon(v, top ? 52 : 40)}
-<div class="info-col"><h2><a href="/w/${v.id}/">${esc(v.name)}</a></h2>
+<div class="info-col"><h2><a href="/w/${v.id}/"${selAttr(v, `list_ranking_${c}`, i + 1)}>${esc(v.name)}</a></h2>
 ${fieldList(d.rows, top ? '' : ' mini')}</div>
-<div class="act">${bar(s.total, '점')}${top ? buttons(v) : ''}</div>
+<div class="act">${bar(s.total, '점')}${top ? buttons(v, r) : ''}</div>
 </li>`;
   }).join('\n');
   const body = `<section class="intro k-${c}">
@@ -249,7 +256,7 @@ ${fieldList(d.rows, top ? '' : ' mini')}</div>
 <p class="summary">${esc(P.summary)} <a href="/criteria/">${esc(cfg.pages.criteria.nav)} ›</a></p>
 </section>
 <ol class="board k-${c}">${rows}</ol>
-${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${left.map((v) => `<a href="/w/${v.id}/">${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
+${left.length ? `<section class="missing"><h2>이 순위에 없는 곳</h2><p>${left.map((v, i) => `<a href="/w/${v.id}/"${selAttr(v, `list_missing_${c}`, i + 1)}>${esc(v.name)}</a>`).join(', ')}</p></section>` : ''}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: fill(P.title), itemListElement: list.map(({ v, rank: r }) => ({ '@type': 'ListItem', position: r, name: v.name, url: `${BASE}/w/${v.id}/` })) }];
   // 스크립트는 앱 평점 순위에서만 허용한다(우리 파일 하나, 기기에 맞는 스토어 버튼 고르기)
   return page({ path: `/${c}/`, title: fill(P.title), desc: P.desc, body, crumbs: [[null, P.nav]], ld, script: c === 'app' ? 'app-link.js' : '' });
@@ -278,7 +285,7 @@ function home() {
   const pic = (c) => `<svg class="glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20.5" cy="4" r="7.5" fill="${dotColor[c]}" stroke="none"/>${glyph[c].replaceAll('.500', '.5').replaceAll('.300', '.3').replaceAll('.700', '.7').replaceAll('.200', '.2')}</svg>`;
   const tiles = CATS.map((c) => `<section class="note k-${c}">
 <h2>${pic(c)}<a href="/${c}/">${esc(cfg.pages[c].h1)}</a></h2>
-<ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/">${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
+<ol>${rank[c].slice(0, 3).map(({ v, s, rank: r }, i) => `<li><span class="pos">${r}</span>${icon(v, 36)}<a href="/w/${v.id}/"${selAttr(v, `home_preview_${c}`, i + 1)}>${esc(v.name)}</a><b>${s.total}</b></li>`).join('')}</ol>
 <a class="all-link" href="/${c}/">${esc(cfg.pages[c].nav)} 전체 ›</a>
 </section>`).join('\n');
   const cell = (c, v) => { const p = posOf(c, v.id); return !p ? '<td class="none">–</td>' : p.rank === 1 ? `<td class="first k-${c}"><span><b>1</b>위</span></td>` : `<td><b>${p.rank}</b>위</td>`; };
@@ -287,16 +294,16 @@ function home() {
   const order = [...vendors].sort((a, b) => ranksOf(b).length - ranksOf(a).length || avg(a) - avg(b) || a.name.localeCompare(b.name, 'ko'));
   const table = `<div class="scroll-x" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="grid-cmp"><caption id="cmp-cap">업체별 순위 한눈에 보기</caption>
 <thead><tr><th scope="col">업체</th>${CATS.map((c) => `<th scope="col"><a href="/${c}/">${esc(cfg.pages[c].short)}</a></th>`).join('')}<th scope="col">바로가기</th></tr></thead>
-<tbody>${order.map((v) => `<tr><th scope="row"><a href="/w/${v.id}/">${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="outcol"><a class="visit go" href="/to/${v.id}/" rel="nofollow noopener" target="_blank"><span class="lbl">홈페이지</span><span class="a11y-hidden"> ${esc(v.name)} (새 창)</span> <span class="arr">↗</span></a></td></tr>`).join('\n')}</tbody></table></div>`;
+<tbody>${order.map((v, i) => `<tr><th scope="row"><a href="/w/${v.id}/"${selAttr(v, 'home_compare', i + 1)}>${wordmark(v)}</a></th>${CATS.map((c) => cell(c, v)).join('')}<td class="outcol"><a class="visit go" href="/to/${v.id}/"${goAttr(v, 'home_compare')} rel="nofollow noopener" target="_blank"><span class="lbl">홈페이지</span><span class="a11y-hidden"> ${esc(v.name)} (새 창)</span> <span class="arr">↗</span></a></td></tr>`).join('\n')}</tbody></table></div>`;
   const body = `<section class="intro cover">
 <p class="doc-cap">${dot(ref)} 확인 · 웹하드 ${vendors.length}곳 · 매주 갱신</p>
 <dl class="doc-meta"><div><dt>확인일</dt><dd>${dot(ref)}</dd></div><div><dt>대상</dt><dd>웹하드 ${vendors.length}곳</dd></div><div><dt>근거</dt><dd>업체 홈페이지·앱 마켓·구글 트렌드</dd></div><div><dt>갱신</dt><dd>매주</dd></div></dl>
 <h1>${esc(P.h1)}</h1>
 <p class="summary">${esc(P.summary)}</p>
 </section>
-<div class="notes">${tiles}</div>
-<section class="sect sheet"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.</p>${table}</section>
-<section class="sect why"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
+<div class="notes" data-area="home_preview">${tiles}</div>
+<section class="sect sheet" data-area="home_compare"><h2>한눈에 비교</h2><p class="hint">–는 해당 순위에 없다는 뜻입니다.</p>${table}</section>
+<section class="sect why" data-area="home_method"><h2>콘텐츠 양으로 고르지 않는 이유</h2>
 <p>웹하드에 올라오는 자료는 매일 바뀝니다. 그래서 자료 수보다 오래 편하게 쓸 수 있는지를 봅니다. 많은 사람이 쓰는지, 앱이 잘 관리되는지, 정액제가 있는지, 문의할 곳이 있는지 확인해 보세요.</p></section>`;
   return page({ path: '/', title: fill(P.title), desc: fill(P.desc), body, ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, url: BASE + '/' }] });
 }
@@ -323,7 +330,7 @@ function vendorPage(v) {
   const body = `<section class="intro">
 <div class="vendor-head">${icon(v, 64)}<div><p class="stamp">${dot(v.site?.checkedAt || ref)} 확인</p><h1>${esc(v.name)}</h1></div></div>
 <p class="summary">${esc(fill(P.summary, { name: v.name }))}</p>
-<p>${out(v, `${v.name} 공식 홈페이지`)}</p>
+<p>${out(v, `${v.name} 공식 홈페이지`, 'detail_main')}</p>
 </section>
 <section class="sect"><h2>${esc(v.name)} 순위</h2><ul class="standings">${places}</ul></section>
 <section class="sect"><h2>서비스 정보</h2>
@@ -389,8 +396,34 @@ ${sec('8. 약관의 변경', [
   return page({ path: '/terms/', title: fill(P.title), desc: fill(P.desc), body, crumbs: [[null, P.nav]] });
 }
 
+function privacy() {
+  const P = cfg.pages.privacy, N = esc(cfg.name), un = josa(cfg.name, '은', '는');
+  const sec = (h, items) => `<section class="sect"><h2>${h}</h2><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></section>`;
+  const body = `<section class="intro"><h1>${esc(P.h1)}</h1><p class="summary">${N}${un} 회원가입이나 문의 양식이 없어 이름·연락처 같은 정보를 받지 않습니다. 방문 통계를 내기 위해 아래 정보만 자동으로 모읍니다.</p></section>
+${sec('1. 모으는 정보와 방법', [
+    '방문 통계 도구인 Google Analytics 4(구글 애널리틱스)를 씁니다. 이 도구는 브라우저에 _ga로 시작하는 쿠키를 저장해 같은 브라우저의 방문을 구분합니다.',
+    '모으는 항목: 방문한 페이지 주소와 제목, 들어온 경로(이전 페이지 주소), 방문 일시, 브라우저·기기·운영체제 종류, 화면 크기, 언어, 접속 지역(시·도 수준), 쿠키에 담긴 임의의 식별 번호',
+    '사이트 안에서 한 행동: 어느 자리에서 어느 업체의 홈페이지 버튼이나 이름을 눌렀는지, 첫 화면의 어느 구역을 보았는지',
+    'IP 주소는 접속 지역을 가늠하는 데만 쓰이고 저장되지 않습니다. 이름, 이메일, 전화번호처럼 누구인지 알 수 있는 정보는 모으지 않습니다.',
+  ])}
+${sec('2. 쓰는 목적', ['어느 페이지와 순위를 많이 보는지 파악해 사이트를 고치는 데만 씁니다.', '광고에 쓰거나 다른 곳에 팔지 않습니다.'])}
+${sec('3. 보관 기간', ['모은 방문 기록은 14개월 동안 보관한 뒤 자동으로 지워집니다.', '_ga 쿠키는 지우지 않으면 브라우저에 최대 2년 남습니다.'])}
+${sec('4. 처리 위탁과 국외 이전', [
+    '받는 곳: Google LLC(Google Analytics)',
+    '옮겨지는 나라와 방법: 미국 등 Google이 서버를 둔 나라. 페이지를 열거나 버튼을 누를 때 인터넷을 통해 전송됩니다.',
+    '옮겨지는 항목과 보관 기간: 위 1번의 항목, 14개월',
+  ])}
+${sec('5. 거부하는 방법', [
+    '브라우저 설정에서 쿠키 저장을 막거나 저장된 쿠키를 지울 수 있습니다. 쿠키를 막아도 사이트는 그대로 이용할 수 있습니다.',
+    'Google이 제공하는 <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics 차단 브라우저 부가 기능<span class="a11y-hidden"> (새 창)</span></a>을 설치하면 방문 기록이 전송되지 않습니다.',
+  ])}
+${sec('6. 운영자', [`${esc(cfg.operator)}`])}
+${sec('7. 바뀌는 경우', ['이 방침이 바뀌면 이 페이지에 바뀐 내용과 날짜를 적습니다.', `시행일: ${dot(P.effective)}`])}`;
+  return page({ path: '/privacy/', title: P.title, desc: fill(P.desc), body, crumbs: [[null, P.nav]] });
+}
+
 // ---------- 출력 ----------
-const files = { 'index.html': home(), 'criteria/index.html': criteria(), 'terms/index.html': terms() };
+const files = { 'index.html': home(), 'criteria/index.html': criteria(), 'terms/index.html': terms(), 'privacy/index.html': privacy() };
 for (const c of CATS) files[`${c}/index.html`] = catPage(c);
 for (const v of vendors) files[`w/${v.id}/index.html`] = vendorPage(v);
 const sitemap = Object.keys(files);

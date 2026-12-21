@@ -177,3 +177,40 @@ test('업체 화면이 잠시 비어 보이면 지난 기록을 쓰고 확인일
   // 이어 쓴 지 28일이 넘으면 새 결과를 받아들인다
   assert.equal(carry({ ...kept, keptFrom: '2026-11-01' }, empty, '2026-12-15'), empty);
 });
+
+test('방문 통계: 운영 주소 빌드에만, 이동·404 페이지에는 넣지 않는다', () => {
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);
+  const tag = '<script src="/ga.js" data-id="G-TEST00000" data-host="example.com" defer></script>';
+  execFileSync('node', ['scripts/build.mjs', '--base-url', 'https://example.com'], { env: { ...process.env, GA_ID: 'G-TEST00000' } });
+  for (const f of walk('_site')) {
+    const html = readFileSync(f, 'utf8');
+    if (f.includes('/to/') || f.endsWith('404.html')) { assert.ok(!html.includes('ga.js') && !html.includes('googletagmanager'), f); continue; }
+    assert.match(html, new RegExp(`</title>\\n${tag.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}`), f);
+    for (const h of ['googletagmanager.com', 'google-analytics.com', 'analytics.google.com']) assert.ok(html.match(/Content-Security-Policy" content="([^"]+)"/)[1].includes(h), `${f} ${h}`);
+    assert.ok(!/GTM-|content_group/.test(html), f);
+  }
+  // 버튼마다 정해진 값만 싣는다
+  const ids = JSON.parse(readFileSync('data/vendors.json', 'utf8')).map((v) => v.id);
+  const places = /^(home_preview_(popular|app|flat|support)|home_compare|list_(ranking|missing)_(popular|app|flat|support)|detail_main)$/;
+  let go = 0, sel = 0;
+  for (const f of walk('_site')) {
+    const html = readFileSync(f, 'utf8');
+    for (const a of html.match(/<a [^>]*href="\/(to|w)\/[^>]*>/g) || []) {
+      const at = (k) => (a.match(new RegExp(` data-${k}="([^"]*)"`)) || [])[1];
+      const isGo = a.includes('href="/to/');
+      const id = at(isGo ? 'go' : 'sel');
+      assert.ok(ids.includes(id) && a.includes(`/${id}/`), `${f} ${a}`);
+      assert.match(at('pl') || '', places, `${f} ${a}`);
+      if (isGo) { go++; assert.equal(at('lt'), ['ondisk', 'kdisk'].includes(id) ? 'affiliate' : 'normal'); assert.ok(a.includes('target="_blank"') && a.includes('noopener')); }
+      else { sel++; assert.ok(Number(at('row')) >= 1, a); }
+    }
+  }
+  assert.ok(go > 30 && sel > 80);
+  // 측정 ID가 없거나 운영 주소가 아니면 넣지 않는다
+  for (const [base, env] of [['https://example.com', {}], ['https://someone.github.io/p', { GA_ID: 'G-TEST00000' }]]) {
+    const e = { ...process.env, ...env }; if (!env.GA_ID) delete e.GA_ID;
+    execFileSync('node', ['scripts/build.mjs', '--base-url', base], { env: e });
+    for (const f of walk('_site')) assert.ok(!readFileSync(f, 'utf8').includes('ga.js'), f);
+  }
+  assert.ok(existsSync('_site/privacy/index.html'));
+});
