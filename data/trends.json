@@ -1,81 +1,76 @@
 {
- "collectedAt": "2026-12-09",
+ "collectedAt": "2026-12-22",
  "source": "구글 트렌드(한국, 최근 3개월, 업체 이름 검색)",
  "anchor": "ondisk",
  "values": {
   "ondisk": {
    "index": 100,
-   "seenAt": "2026-12-09"
+   "seenAt": "2026-12-22"
   },
   "kdisk": {
    "index": 19.8,
-   "seenAt": "2026-12-09"
+   "seenAt": "2026-12-22"
   },
   "filebogo": {
-   "index": 3.1,
-   "seenAt": "2026-12-09"
+   "index": 3.4,
+   "seenAt": "2026-12-22"
   },
   "yesfile": {
-   "index": 48.7,
-   "seenAt": "2026-12-09"
+   "index": 46.2,
+   "seenAt": "2026-12-22"
   },
   "wedisk": {
-   "index": 19.6,
-   "seenAt": "2026-12-09"
+   "index": 20.1,
+   "seenAt": "2026-12-22"
   },
   "filenori": {
-   "index": 18.2,
-   "seenAt": "2026-12-09"
+   "index": 18.5,
+   "seenAt": "2026-12-22"
   },
   "filekuki": {
-   "index": 5.7,
-   "seenAt": "2026-12-09"
+   "index": 7.3,
+   "seenAt": "2026-12-22"
   },
   "filesun": {
-   "index": 34.4,
-   "seenAt": "2026-12-09"
+   "index": 34.8,
+   "seenAt": "2026-12-22"
   },
   "filejo": {
-   "index": 45.4,
-   "seenAt": "2026-12-09"
+   "index": 44.4,
+   "seenAt": "2026-12-22"
   },
   "filemong": {
-   "index": 19.5,
-   "seenAt": "2026-12-09"
+   "index": 19.1,
+   "seenAt": "2026-12-22"
   },
   "filemaru": {
-   "index": 1.5,
-   "seenAt": "2026-12-09"
+   "index": 1.7,
+   "seenAt": "2026-12-22"
   },
   "ssadafile": {
-   "index": 1.8,
-   "seenAt": "2026-12-09"
+   "index": 1.1,
+   "seenAt": "2026-12-22"
   },
   "filecity": {
-   "index": 5.5,
-   "seenAt": "2026-12-09"
+   "index": 4.9,
+   "seenAt": "2026-12-22"
   },
   "todisk": {
-   "index": 8.2,
-   "seenAt": "2026-12-09"
+   "index": 7.4,
+   "seenAt": "2026-12-22"
   },
   "filestar": {
-   "index": 2,
-   "seenAt": "2026-12-09"
+   "index": 2.1,
+   "seenAt": "2026-12-22"
   },
   "geniefile": {
-   "index": 4,
-   "seenAt": "2026-12-09"
+   "index": 4.4,
+   "seenAt": "2026-12-22"
   },
   "bigfile": {
    "index": 15.9,
-   "seenAt": "2026-12-09"
+   "seenAt": "2026-12-22"
   }
  },
- "failed": [
-  "kdisk·filebogo·yesfile·wedisk: 응답 429",
-  "filenori·filekuki·filesun·filejo: 응답 429",
-  "filemong·filemaru·ssadafile·filecity: 응답 429",
-  "todisk·filestar·geniefile·bigfile: 응답 429"
- ]
+ "failed": []
 }

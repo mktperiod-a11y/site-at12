@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-16",
+ "checkedAt": "2026-12-22",
  "source": "업체 홈페이지 PC·모바일 첫 화면",
  "sites": {
   "ondisk": {
@@ -20,8 +20,7 @@
     "phoneLogin": true,
     "online24": true
    },
-   "checkedAt": "2026-12-16",
-   "keptFrom": "2026-12-09"
+   "checkedAt": "2026-12-22"
   },
   "kdisk": {
    "readable": true,
@@ -41,8 +40,7 @@
     "phoneLogin": true,
     "online24": true
    },
-   "checkedAt": "2026-12-16",
-   "keptFrom": "2026-12-09"
+   "checkedAt": "2026-12-22"
   },
   "filebogo": {
    "readable": true,
@@ -65,7 +63,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "yesfile": {
    "readable": true,
@@ -88,7 +86,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "wedisk": {
    "readable": true,
@@ -108,7 +106,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filenori": {
    "readable": true,
@@ -125,7 +123,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filekuki": {
    "readable": true,
@@ -145,7 +143,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filesun": {
    "readable": true,
@@ -168,7 +166,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filejo": {
    "readable": true,
@@ -185,7 +183,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filemong": {
    "readable": true,
@@ -208,7 +206,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filemaru": {
    "readable": true,
@@ -231,7 +229,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "ssadafile": {
    "readable": true,
@@ -254,7 +252,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filecity": {
    "readable": true,
@@ -277,7 +275,7 @@
     "phoneLogin": false,
     "online24": true
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "todisk": {
    "readable": true,
@@ -294,7 +292,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "filestar": {
    "readable": true,
@@ -311,7 +309,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "geniefile": {
    "readable": true,
@@ -334,7 +332,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   },
   "bigfile": {
    "readable": true,
@@ -357,7 +355,7 @@
     "phoneLogin": false,
     "online24": false
    },
-   "checkedAt": "2026-12-16"
+   "checkedAt": "2026-12-22"
   }
  }
 }
