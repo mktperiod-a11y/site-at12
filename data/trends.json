@@ -1,75 +1,75 @@
 {
- "collectedAt": "2026-12-22",
+ "collectedAt": "2026-12-29",
  "source": "구글 트렌드(한국, 최근 3개월, 업체 이름 검색)",
  "anchor": "ondisk",
  "values": {
   "ondisk": {
    "index": 100,
-   "seenAt": "2026-12-22"
+   "seenAt": "2026-12-29"
   },
   "kdisk": {
-   "index": 19.8,
-   "seenAt": "2026-12-22"
+   "index": 19.6,
+   "seenAt": "2026-12-29"
   },
   "filebogo": {
-   "index": 3.4,
-   "seenAt": "2026-12-22"
+   "index": 3.7,
+   "seenAt": "2026-12-29"
   },
   "yesfile": {
-   "index": 46.2,
-   "seenAt": "2026-12-22"
+   "index": 45.1,
+   "seenAt": "2026-12-29"
   },
   "wedisk": {
    "index": 20.1,
-   "seenAt": "2026-12-22"
+   "seenAt": "2026-12-29"
   },
   "filenori": {
-   "index": 18.5,
-   "seenAt": "2026-12-22"
+   "index": 17.4,
+   "seenAt": "2026-12-29"
   },
   "filekuki": {
-   "index": 7.3,
-   "seenAt": "2026-12-22"
+   "index": 6.9,
+   "seenAt": "2026-12-29"
   },
   "filesun": {
-   "index": 34.8,
-   "seenAt": "2026-12-22"
+   "index": 35,
+   "seenAt": "2026-12-29"
   },
   "filejo": {
-   "index": 44.4,
-   "seenAt": "2026-12-22"
+   "index": 43.5,
+   "seenAt": "2026-12-29"
   },
   "filemong": {
-   "index": 19.1,
-   "seenAt": "2026-12-22"
+   "index": 18,
+   "seenAt": "2026-12-29"
   },
   "filemaru": {
-   "index": 1.7,
-   "seenAt": "2026-12-22"
+   "index": 1.5,
+   "seenAt": "2026-12-29"
   },
   "ssadafile": {
-   "index": 1.1,
-   "seenAt": "2026-12-22"
+   "index": 0.9,
+   "seenAt": "2026-12-29"
   },
   "filecity": {
-   "index": 4.9,
-   "seenAt": "2026-12-22"
+   "index": 3.8,
+   "seenAt": "2026-12-29"
   },
   "todisk": {
-   "index": 7.4,
-   "seenAt": "2026-12-22"
+   "index": 7.9,
+   "seenAt": "2026-12-29"
   },
   "filestar": {
-   "index": 2.1,
-   "seenAt": "2026-12-22"
+   "index": 1.8,
+   "seenAt": "2026-12-29"
   },
   "geniefile": {
-   "index": 4.4,
-   "seenAt": "2026-12-22"
+   "index": 3.6,
+   "seenAt": "2026-12-29"
   },
   "bigfile": {
-   "index": 15.9,
-   "seenAt": "2026-12-22"
+   "index": 14.9,
+   "seenAt": "2026-12-29"
   }
  },
  "failed": []
